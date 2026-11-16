@@ -10,7 +10,9 @@ calls differ: payload.json, the partitions and the per-rank results are files.
              partition the rank loads the model once and calls run_inference once per
              partition, like a run of warm Lambda invocations, writing one record each.
              --device cuda waits for the GPU after each run_inference call and records
-             that wait as device_sync_s, since the Lambda timers stop before queued GPU work does
+             that wait as device_sync_s, since the Lambda timers stop before queued GPU work does.
+             It also records device_peak_reserved_mb (this rank's torch allocator peak) and
+             device_used_mb (the whole GPU, every rank on it included); both are null on cpu
   summarize  concatenate the rank results, as summarizer.lambda_handler does
 """
 
@@ -68,6 +70,16 @@ def _synchronize(device):
     if device is Device.CUDA:
         torch.cuda.synchronize()
     return time.time() - t_sync
+
+
+def _device_memory(device):
+    import torch
+
+    if device is not Device.CUDA:
+        return {"device_peak_reserved_mb": None, "device_used_mb": None}
+    free_bytes, total_bytes = torch.cuda.mem_get_info()
+    return {"device_peak_reserved_mb": torch.cuda.max_memory_reserved() / 2**20,
+            "device_used_mb": (total_bytes - free_bytes) / 2**20}
 
 
 def partition_names(data_dir):
@@ -147,6 +159,7 @@ def run_worker(payload_path, data_dir, model_path, code_dir, rank, device, lambd
         "code_fetch_s": None, "cold_start": None, "init_s": None, "device_sync_s": device_sync_s,
         "payload_fetch_s": payload_fetch_s, "scatter_s": scatter_s, "model_load_s": model_load_s,
         "comm_init_s": 0.0, "barrier_s": 0.0, "publish_s": None, "total_s": None,
+        **_device_memory(device),
     })
 
     t_publish = time.time()
@@ -184,6 +197,7 @@ def _run_each_partition(inference, data_dir, data_path, model_path, device, batc
             "publish_s": None,
             "total_s": time.time() - t_partition + (model_load_s + payload_fetch_s if first else 0.0),
             "rank_elapsed_s": time.time() - process_start_ts,
+            **_device_memory(device),
         })
         records.append(info)
 

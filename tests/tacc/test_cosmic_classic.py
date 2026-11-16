@@ -283,3 +283,18 @@ def test_every_record_names_its_device_and_counts_the_device_sync_in_its_total(t
         assert record["device"] == "cpu"
         assert record["device_sync_s"] >= 0.0
         assert record["total_s"] >= record["inference_s"] + record["device_sync_s"]
+
+
+@pytest.mark.parametrize("unit", ["rank", "partition"])
+def test_cpu_records_carry_empty_gpu_memory_fields(tmp_path, data_dir, unit):
+    run_dir = str(tmp_path / "run")
+    cosmic_classic.main(["init", "--data-dir", data_dir, "--file-limit", "3", "--world-size", "1",
+                         "--batch-size", "512", "--run-dir", run_dir, "--partitions", "2",
+                         "--inference-unit", unit])
+
+    result = _worker(run_dir, data_dir, 0)
+
+    records = result if isinstance(result, list) else [result]
+    for record in records:
+        assert record["device_peak_reserved_mb"] is None
+        assert record["device_used_mb"] is None
