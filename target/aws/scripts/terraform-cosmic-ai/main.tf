@@ -192,6 +192,45 @@ resource "aws_lambda_function" "summarize" {
   memory_size      = var.summarize_memory_mb
   timeout          = var.init_timeout
 
+  environment {
+    variables = {
+      SUMMARIZER_FETCH_THREADS        = tostring(var.summarizer_fetch_threads)
+      SUMMARIZER_MAX_POOL_CONNECTIONS = tostring(var.summarizer_max_pool_connections)
+    }
+  }
+
+  dynamic "vpc_config" {
+    for_each = length(var.subnet_ids) > 0 ? [1] : []
+    content {
+      subnet_ids         = var.subnet_ids
+      security_group_ids = var.security_group_ids
+    }
+  }
+
+  tags       = local.common_tags
+  depends_on = [terraform_data.account_guard]
+}
+
+resource "aws_lambda_function" "summarize_replay" {
+  for_each = { for cell in var.summarizer_replay_cells : "m${cell.memory_mb}-t${cell.fetch_threads}-p${cell.max_pool_connections}" => cell }
+
+  function_name    = "${var.project_name}-summarize-replay-${each.key}"
+  role             = aws_iam_role.lambda_execution.arn
+  package_type     = "Zip"
+  filename         = data.archive_file.summarize_zip.output_path
+  source_code_hash = data.archive_file.summarize_zip.output_base64sha256
+  handler          = "summarizer.lambda_handler"
+  runtime          = var.python_runtime
+  memory_size      = each.value.memory_mb
+  timeout          = var.init_timeout
+
+  environment {
+    variables = {
+      SUMMARIZER_FETCH_THREADS        = tostring(each.value.fetch_threads)
+      SUMMARIZER_MAX_POOL_CONNECTIONS = tostring(each.value.max_pool_connections)
+    }
+  }
+
   dynamic "vpc_config" {
     for_each = length(var.subnet_ids) > 0 ? [1] : []
     content {

@@ -9,7 +9,7 @@ plans_<arm>_<mode>/plan_metrics.json files written by cosmic_campaign_exp2.py me
 Usage:
     python -m results.chart_cosmic_comparison --summary exp2_summary.csv \
         --published total_execution_time.csv --plans-root results/cosmic_exp2 \
-        --output docs/cosmic_campaign/exp2 [--format png] [--dpi 300]
+        --output docs/cosmic_campaign/exp2 [--format png] [--dpi 300] [--no-errorbars]
 """
 
 import argparse
@@ -108,7 +108,7 @@ def planning_table(plans_root):
     return pd.DataFrame(rows)
 
 
-def chart_execution_time(joined, published, output_dir, chart_format, dpi):
+def chart_execution_time(joined, published, output_dir, chart_format, dpi, errorbars=True):
     """End to end time against dataset size for the published runs, Arm A and Arm B, one panel per partition
     size, error bars the sample std across measured runs."""
     rows = joined[joined.series == "scaling"].merge(
@@ -117,10 +117,11 @@ def chart_execution_time(joined, published, output_dir, chart_format, dpi):
     return partition_panels(rows, [("published", "published_mean_s", "published_std_s"), ("A", "a_mean_s", "a_std_s"),
                                    ("B", "b_mean_s", "b_std_s")], "End to end time (s)",
                             f"Cosmic AI on Lambda, S3 ({subexperiment('A')}) against direct communication "
-                            f"({subexperiment('B')})", output_dir, "exp2_execution_time_vs_workers", chart_format, dpi)
+                            f"({subexperiment('B')})", output_dir, "exp2_execution_time_vs_workers", chart_format, dpi,
+                            errorbars=errorbars)
 
 
-def chart_speedup(joined, output_dir, chart_format, dpi):
+def chart_speedup(joined, output_dir, chart_format, dpi, errorbars=True):
     """Speedup of Arm B over Arm A against dataset size, one panel per partition size: the mean over run groups
     with the sample std across them when per-run results are available, the ratio of means otherwise."""
     rows = joined[joined.series == "scaling"]
@@ -129,14 +130,14 @@ def chart_speedup(joined, output_dir, chart_format, dpi):
                                     "run_speedup_std" if per_run else None)],
                             "Speedup (A time / B time)",
                             f"Speedup of {subexperiment('B')} (direct communication) over {subexperiment('A')} (S3)",
-                            output_dir, "exp2_speedup", chart_format, dpi)
+                            output_dir, "exp2_speedup", chart_format, dpi, errorbars=errorbars)
 
 
 EXPERIMENT_LINES = {"exp1": ("Experiment 1 (hand-built inputs)", "-", "o"),
                     "exp2": ("Experiment 2 (agent-planned inputs)", "--", "s")}
 
 
-def chart_agent_cost(experiments, arm, output_dir, chart_format, dpi):
+def chart_agent_cost(experiments, arm, output_dir, chart_format, dpi, errorbars=True):
     """Arm `arm` with hand-built against agent-planned inputs, one plot: color is the partition size, line
     style and marker the experiment."""
     rows = experiments[experiments.series == "scaling"]
@@ -144,7 +145,7 @@ def chart_agent_cost(experiments, arm, output_dir, chart_format, dpi):
                           partition_series(rows, EXPERIMENT_LINES["exp2"], "exp2_mean_s", "exp2_std_s"))
     return line_chart(series, "Workers (log2)", "Execution time (s)",
                       f"With and without the planning agent ({subexperiment(arm)})", output_dir, f"exp1_vs_exp2_arm{arm}",
-                      chart_format, dpi)
+                      chart_format, dpi, errorbars=errorbars)
 
 
 PLANNING_CHARTS = (("llm_calls_total", "LLM calls", "exp2_planning_llm_calls"),
@@ -212,7 +213,8 @@ def _write_csv(frame, output_dir, name):
     return name
 
 
-def render_all(summary, published, plans_root, output_dir, chart_format, dpi, pair_latency=None, runs=None):
+def render_all(summary, published, plans_root, output_dir, chart_format, dpi, pair_latency=None, runs=None,
+               errorbars=True):
     arms = compare_arms(summary, runs=runs)
     experiments = compare_experiments(summary, arm="A")
     table = planning_table(plans_root)
@@ -220,10 +222,10 @@ def render_all(summary, published, plans_root, output_dir, chart_format, dpi, pa
              _write_csv(experiments, output_dir, "exp1_vs_exp2_armA.csv"),
              _write_csv(table, output_dir, "exp2_planning_metrics.csv")]
     if (arms.series == "scaling").any():
-        files.append(chart_execution_time(arms, published, output_dir, chart_format, dpi))
-        files.append(chart_speedup(arms, output_dir, chart_format, dpi))
+        files.append(chart_execution_time(arms, published, output_dir, chart_format, dpi, errorbars))
+        files.append(chart_speedup(arms, output_dir, chart_format, dpi, errorbars))
     if (experiments.series == "scaling").any():
-        files.append(chart_agent_cost(experiments, "A", output_dir, chart_format, dpi))
+        files.append(chart_agent_cost(experiments, "A", output_dir, chart_format, dpi, errorbars))
     if len(table):
         files += chart_planning(table, output_dir, chart_format, dpi)
     if pair_latency is not None and len(pair_latency):
@@ -243,11 +245,14 @@ def main(argv=None):
     p.add_argument("--output", required=True)
     p.add_argument("--format", default="png")
     p.add_argument("--dpi", type=int, default=300)
+    p.add_argument("--no-errorbars", dest="errorbars", action="store_false",
+                   help="plot the means only, without the sample-std error bars on the line charts")
     args = p.parse_args(argv)
     pair_latency = pd.read_csv(args.pair_latency) if args.pair_latency else None
     runs = pd.read_csv(args.runs) if args.runs else None
     for name in render_all(pd.read_csv(args.summary), pd.read_csv(args.published), args.plans_root,
-                           args.output, args.format, args.dpi, pair_latency=pair_latency, runs=runs):
+                           args.output, args.format, args.dpi, pair_latency=pair_latency, runs=runs,
+                           errorbars=args.errorbars):
         print(os.path.join(args.output, name))
 
 

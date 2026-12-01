@@ -3,16 +3,6 @@
 /* BEGIN: Cython Metadata
 {
     "distutils": {
-        "define_macros": [
-            [
-                "BUILD_CYLON_REDIS",
-                "1"
-            ],
-            [
-                "BUILD_CYLON_FMI",
-                "1"
-            ]
-        ],
         "depends": [
             "/home/parallels/cylon/cpp/src/cylon/code.hpp",
             "/home/parallels/cylon/cpp/src/cylon/column.hpp",
@@ -1563,7 +1553,6 @@ static int __Pyx_init_co_variables(void) {
 #include "../../../../cpp/src/cylon/indexing/indexer.hpp"
 #include "../../../../cpp/src/cylon/table.hpp"
 #include "../../../../cpp/src/cylon/column.hpp"
-#include "../../../../cpp/src/cylon/net/fmi/fmi_communicator.hpp"
 #include "../../../../cpp/src/cylon/io/csv_read_config.hpp"
 #include <stdlib.h>
 #ifdef _OPENMP
@@ -1802,8 +1791,6 @@ static const char* const __pyx_f[] = {
   "pycylon/indexing/cyindex.pxd",
   "pycylon/data/table.pxd",
   "pycylon/data/column.pxd",
-  "pycylon/net/fmi_config.pxd",
-  "pycylon/net/fmi_communicator.pxd",
   "pycylon/net/mpi_communicator.pxd",
   "pycylon/io/csv_read_config.pxd",
 };
@@ -2165,8 +2152,6 @@ struct __pyx_obj_7pycylon_8indexing_7cyindex_ArrowILocIndexer;
 struct __pyx_obj_7pycylon_4data_5table_SortOptions;
 struct __pyx_obj_7pycylon_4data_5table_Table;
 struct __pyx_obj_7pycylon_4data_6column_Column;
-struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig;
-struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator;
 struct __pyx_obj_7pycylon_3net_16mpi_communicator_MPICommunicator;
 struct __pyx_obj_7pycylon_2io_15csv_read_config_CSVReadOptions;
 struct __pyx_obj_12cylon_armada_13context_table_ContextTable;
@@ -3699,33 +3684,6 @@ struct __pyx_obj_7pycylon_4data_6column_Column {
 };
 
 
-/* "pycylon/net/fmi_config.pxd":64
- * 
- * 
- *     cdef class FMIConfig(CommConfig):             # <<<<<<<<<<<<<<
- *         cdef:
- *             shared_ptr[CFMIConfig] fmi_config_shd_ptr
-*/
-struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig {
-  struct __pyx_obj_7pycylon_3net_11comm_config_CommConfig __pyx_base;
-  std::shared_ptr<cylon::net::FMIConfig>  fmi_config_shd_ptr;
-};
-
-
-/* "pycylon/net/fmi_communicator.pxd":36
- * 
- * 
- *     cdef class FMICommunicator(Communicator):             # <<<<<<<<<<<<<<
- *         cdef:
- *             shared_ptr[CFMICommunicator] fmi_comm_shd_ptr
-*/
-struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator {
-  struct __pyx_obj_7pycylon_3net_12communicator_Communicator __pyx_base;
-  struct __pyx_vtabstruct_7pycylon_3net_16fmi_communicator_FMICommunicator *__pyx_vtab;
-  std::shared_ptr<cylon::net::FMICommunicator>  fmi_comm_shd_ptr;
-};
-
-
 /* "pycylon/net/mpi_communicator.pxd":37
  * 
  * 
@@ -3754,7 +3712,7 @@ struct __pyx_obj_7pycylon_2io_15csv_read_config_CSVReadOptions {
 };
 
 
-/* "cylon_armada/context_table.pxd":111
+/* "cylon_armada/context_table.pxd":115
  * 
  * 
  * cdef class ContextTable:             # <<<<<<<<<<<<<<
@@ -5099,20 +5057,6 @@ struct __pyx_vtabstruct_7pycylon_4data_6column_Column {
 static struct __pyx_vtabstruct_7pycylon_4data_6column_Column *__pyx_vtabptr_7pycylon_4data_6column_Column;
 
 
-/* "pycylon/net/fmi_communicator.pxd":36
- * 
- * 
- *     cdef class FMICommunicator(Communicator):             # <<<<<<<<<<<<<<
- *         cdef:
- *             shared_ptr[CFMICommunicator] fmi_comm_shd_ptr
-*/
-
-struct __pyx_vtabstruct_7pycylon_3net_16fmi_communicator_FMICommunicator {
-  void (*init)(struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator *, std::shared_ptr<cylon::net::FMICommunicator>  const &);
-};
-static struct __pyx_vtabstruct_7pycylon_3net_16fmi_communicator_FMICommunicator *__pyx_vtabptr_7pycylon_3net_16fmi_communicator_FMICommunicator;
-
-
 /* "pycylon/net/mpi_communicator.pxd":37
  * 
  * 
@@ -5893,6 +5837,22 @@ static CYTHON_INLINE PyObject* __Pyx_decode_cpp_string(
         cppstring.data(), (Py_ssize_t) cppstring.size(), start, stop, encoding, errors, decode_func);
 }
 
+/* PyObjectDelAttr.proto (used by PyObjectSetAttrStr) */
+#if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030d0000
+#define __Pyx_PyObject_DelAttr(o, n) PyObject_SetAttr(o, n, NULL)
+#else
+#define __Pyx_PyObject_DelAttr(o, n) PyObject_DelAttr(o, n)
+#endif
+
+/* PyObjectSetAttrStr.proto */
+#if CYTHON_USE_TYPE_SLOTS
+#define __Pyx_PyObject_DelAttrStr(o,n) __Pyx_PyObject_SetAttrStr(o, n, NULL)
+static CYTHON_INLINE int __Pyx_PyObject_SetAttrStr(PyObject* obj, PyObject* attr_name, PyObject* value);
+#else
+#define __Pyx_PyObject_DelAttrStr(o,n)   __Pyx_PyObject_DelAttr(o,n)
+#define __Pyx_PyObject_SetAttrStr(o,n,v) PyObject_SetAttr(o,n,v)
+#endif
+
 /* MoveIfSupported.proto */
 #if CYTHON_USE_CPP_STD_MOVE
   #include <utility>
@@ -6257,13 +6217,13 @@ static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *);
 static CYTHON_INLINE int64_t __Pyx_PyLong_As_int64_t(PyObject *);
 
 /* CIntToPy.proto */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value);
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int64_t(int64_t value);
 
 /* CIntFromPy.proto */
 static CYTHON_INLINE unsigned PY_LONG_LONG __Pyx_PyLong_As_unsigned_PY_LONG_LONG(PyObject *);
 
 /* CIntToPy.proto */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int64_t(int64_t value);
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value);
 
 /* CppExceptionConversion.proto */
 #ifndef __Pyx_CppExn2PyErr
@@ -6630,10 +6590,6 @@ static std::shared_ptr< arrow::Table>  (*__pyx_f_7pyarrow_3lib_pyarrow_unwrap_ta
 
 /* Module declarations from "pycylon.data.column" */
 
-/* Module declarations from "pycylon.net.fmi_config" */
-
-/* Module declarations from "pycylon.net.fmi_communicator" */
-
 /* Module declarations from "pycylon.net.mpi_communicator" */
 
 /* Module declarations from "pycylon.io.csv_read_config" */
@@ -6642,8 +6598,6 @@ static std::shared_ptr< arrow::Table>  (*__pyx_f_7pyarrow_3lib_pyarrow_unwrap_ta
 static int (*__pyx_f_7pycylon_3api_3lib_pyclon_is_context)(PyObject *); /*proto*/
 static std::shared_ptr<cylon::CylonContext>  (*__pyx_f_7pycylon_3api_3lib_pycylon_unwrap_context)(PyObject *); /*proto*/
 static std::shared_ptr<cylon::net::MPIConfig>  (*__pyx_f_7pycylon_3api_3lib_pycylon_unwrap_mpi_config)(PyObject *); /*proto*/
-static std::shared_ptr<cylon::net::FMIConfig>  (*__pyx_f_7pycylon_3api_3lib_pycylon_unwrap_fmi_config)(PyObject *); /*proto*/
-static PyObject *(*__pyx_f_7pycylon_3api_3lib_pycylon_wrap_fmi_communicator)(std::shared_ptr<cylon::net::FMICommunicator>  const &); /*proto*/
 static PyObject *(*__pyx_f_7pycylon_3api_3lib_pycylon_wrap_mci_communicator)(std::shared_ptr<cylon::net::MPICommunicator>  const &); /*proto*/
 static std::shared_ptr<cylon::Table>  (*__pyx_f_7pycylon_3api_3lib_pycylon_unwrap_table)(PyObject *); /*proto*/
 static std::shared_ptr<cylon::DataType>  (*__pyx_f_7pycylon_3api_3lib_pycylon_unwrap_data_type)(PyObject *); /*proto*/
@@ -6774,7 +6728,10 @@ static void __pyx_memoryviewslice___pyx_pf_15View_dot_MemoryView_16_memoryviewsl
 static PyObject *__pyx_pf___pyx_memoryviewslice___reduce_cython__(CYTHON_UNUSED struct __pyx_memoryviewslice_obj *__pyx_v_self); /* proto */
 static PyObject *__pyx_pf___pyx_memoryviewslice_2__setstate_cython__(CYTHON_UNUSED struct __pyx_memoryviewslice_obj *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
 static PyObject *__pyx_pf_15View_dot_MemoryView___pyx_unpickle_Enum(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v___pyx_type, long __pyx_v___pyx_checksum, PyObject *__pyx_v___pyx_state); /* proto */
-static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, int __pyx_v_embedding_dim); /* proto */
+static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, int __pyx_v_embedding_dim, int64_t __pyx_v_capacity); /* proto */
+static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8capacity___get__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self); /* proto */
+static int __pyx_pf_12cylon_armada_13context_table_12ContextTable_8capacity_2__set__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, int64_t __pyx_v_value); /* proto */
+static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_9evictions___get__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self); /* proto */
 static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, PyObject *__pyx_v_context_id, PyObject *__pyx_v_embedding, PyObject *__pyx_v_workflow_id, PyObject *__pyx_v_response, PyObject *__pyx_v_model_id, int64_t __pyx_v_input_tokens, int64_t __pyx_v_output_tokens, double __pyx_v_cost_usd); /* proto */
 static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, PyObject *__pyx_v_context_id); /* proto */
 static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, PyObject *__pyx_v_context_id); /* proto */
@@ -6792,10 +6749,6 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
 static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_gather(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, struct __pyx_obj_7pycylon_3ctx_7context_CylonContext *__pyx_v_ctx); /* proto */
 static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_26__reduce_cython__(CYTHON_UNUSED struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self); /* proto */
 static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_28__setstate_cython__(CYTHON_UNUSED struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
-static PyObject *__pyx_pf_12cylon_armada_13context_table_save_context_to_redis(CYTHON_UNUSED PyObject *__pyx_self, struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table, PyObject *__pyx_v_key, PyObject *__pyx_v_redis_addr, int __pyx_v_ttl_seconds); /* proto */
-static PyObject *__pyx_pf_12cylon_armada_13context_table_2load_context_from_redis(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_key, PyObject *__pyx_v_redis_addr); /* proto */
-static PyObject *__pyx_pf_12cylon_armada_13context_table_4save_context_to_s3(CYTHON_UNUSED PyObject *__pyx_self, struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table, PyObject *__pyx_v_bucket, PyObject *__pyx_v_key, PyObject *__pyx_v_region); /* proto */
-static PyObject *__pyx_pf_12cylon_armada_13context_table_6load_context_from_s3(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_bucket, PyObject *__pyx_v_key, PyObject *__pyx_v_region); /* proto */
 static PyObject *__pyx_tp_new_12cylon_armada_13context_table_ContextTable(PyTypeObject *t, PyObject *a, PyObject *k); /*proto*/
 static PyObject *__pyx_tp_new_array(PyTypeObject *t, PyObject *a, PyObject *k); /*proto*/
 static PyObject *__pyx_tp_new_Enum(PyTypeObject *t, PyObject *a, PyObject *k); /*proto*/
@@ -6934,8 +6887,6 @@ typedef struct {
   PyTypeObject *__pyx_ptype_7pycylon_4data_5table_SortOptions;
   PyTypeObject *__pyx_ptype_7pycylon_4data_5table_Table;
   PyTypeObject *__pyx_ptype_7pycylon_4data_6column_Column;
-  PyTypeObject *__pyx_ptype_7pycylon_3net_10fmi_config_FMIConfig;
-  PyTypeObject *__pyx_ptype_7pycylon_3net_16fmi_communicator_FMICommunicator;
   PyTypeObject *__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator;
   PyTypeObject *__pyx_ptype_7pycylon_2io_15csv_read_config_CSVReadOptions;
   PyObject *__pyx_type_12cylon_armada_13context_table_ContextTable;
@@ -6952,9 +6903,9 @@ typedef struct {
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_pop;
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_values;
   PyObject *__pyx_slice[1];
-  PyObject *__pyx_tuple[6];
-  PyObject *__pyx_codeobj_tab[18];
-  PyObject *__pyx_string_tab[236];
+  PyObject *__pyx_tuple[4];
+  PyObject *__pyx_codeobj_tab[14];
+  PyObject *__pyx_string_tab[218];
   PyObject *__pyx_number_tab[7];
 /* #### Code section: module_state_contents ### */
 /* CommonTypesMetaclass.module_state_decls */
@@ -7017,221 +6968,203 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_kp_u_Indirect_dimensions_not_supporte __pyx_string_tab[18]
 #define __pyx_kp_u_Invalid_mode_expected_c_or_fortr __pyx_string_tab[19]
 #define __pyx_kp_u_Invalid_shape_in_axis __pyx_string_tab[20]
-#define __pyx_kp_u_LoadFromRedis_failed __pyx_string_tab[21]
-#define __pyx_kp_u_LoadFromS3_failed __pyx_string_tab[22]
-#define __pyx_kp_u_MemoryView_of __pyx_string_tab[23]
-#define __pyx_kp_u_Note_that_Cython_is_deliberately __pyx_string_tab[24]
-#define __pyx_kp_u_Out_of_bounds_on_buffer_access_a __pyx_string_tab[25]
-#define __pyx_kp_u_Put_failed __pyx_string_tab[26]
-#define __pyx_kp_u_Remove_failed __pyx_string_tab[27]
-#define __pyx_kp_u_SaveToRedis_failed __pyx_string_tab[28]
-#define __pyx_kp_u_SaveToS3_failed __pyx_string_tab[29]
-#define __pyx_kp_u_Step_may_not_be_zero_axis_d __pyx_string_tab[30]
-#define __pyx_kp_u_ToIpcInto_failed __pyx_string_tab[31]
-#define __pyx_kp_u_ToIpc_failed __pyx_string_tab[32]
-#define __pyx_kp_u_Unable_to_convert_item_to_object __pyx_string_tab[33]
-#define __pyx_kp_u__2 __pyx_string_tab[34]
-#define __pyx_kp_u__3 __pyx_string_tab[35]
-#define __pyx_kp_u__4 __pyx_string_tab[36]
-#define __pyx_kp_u__5 __pyx_string_tab[37]
-#define __pyx_kp_u__6 __pyx_string_tab[38]
-#define __pyx_kp_u__7 __pyx_string_tab[39]
-#define __pyx_kp_u_add_note __pyx_string_tab[40]
-#define __pyx_kp_u_and __pyx_string_tab[41]
-#define __pyx_kp_u_at_0x __pyx_string_tab[42]
-#define __pyx_kp_u_collections_abc __pyx_string_tab[43]
-#define __pyx_kp_u_contiguous_and_direct __pyx_string_tab[44]
-#define __pyx_kp_u_contiguous_and_indirect __pyx_string_tab[45]
-#define __pyx_kp_u_cylon_armada_context_table_pyx __pyx_string_tab[46]
-#define __pyx_kp_u_disable __pyx_string_tab[47]
-#define __pyx_kp_u_embedding_must_be_a_1_D_array __pyx_string_tab[48]
-#define __pyx_kp_u_enable __pyx_string_tab[49]
-#define __pyx_kp_u_gc __pyx_string_tab[50]
-#define __pyx_kp_u_got __pyx_string_tab[51]
-#define __pyx_kp_u_got_differing_extents_in_dimensi __pyx_string_tab[52]
-#define __pyx_kp_u_isenabled __pyx_string_tab[53]
-#define __pyx_kp_u_itemsize_0_for_cython_array __pyx_string_tab[54]
-#define __pyx_kp_u_no_default___reduce___due_to_non __pyx_string_tab[55]
-#define __pyx_kp_u_object __pyx_string_tab[56]
-#define __pyx_kp_u_query_must_be_a_1_D_array __pyx_string_tab[57]
-#define __pyx_kp_u_strided_and_direct __pyx_string_tab[58]
-#define __pyx_kp_u_strided_and_direct_or_indirect __pyx_string_tab[59]
-#define __pyx_kp_u_strided_and_indirect __pyx_string_tab[60]
-#define __pyx_kp_u_stringsource __pyx_string_tab[61]
-#define __pyx_kp_u_tcp_localhost_6379 __pyx_string_tab[62]
-#define __pyx_kp_u_unable_to_allocate_array_data __pyx_string_tab[63]
-#define __pyx_kp_u_unable_to_allocate_shape_and_str __pyx_string_tab[64]
-#define __pyx_kp_u_us_east_1 __pyx_string_tab[65]
-#define __pyx_n_u_ASCII __pyx_string_tab[66]
-#define __pyx_n_u_B __pyx_string_tab[67]
-#define __pyx_n_u_Buffer __pyx_string_tab[68]
-#define __pyx_n_u_ContextTable __pyx_string_tab[69]
-#define __pyx_n_u_ContextTable___reduce_cython __pyx_string_tab[70]
-#define __pyx_n_u_ContextTable___setstate_cython __pyx_string_tab[71]
-#define __pyx_n_u_ContextTable_all_gather __pyx_string_tab[72]
-#define __pyx_n_u_ContextTable_broadcast __pyx_string_tab[73]
-#define __pyx_n_u_ContextTable_compact __pyx_string_tab[74]
-#define __pyx_n_u_ContextTable_from_ipc __pyx_string_tab[75]
-#define __pyx_n_u_ContextTable_get __pyx_string_tab[76]
-#define __pyx_n_u_ContextTable_get_workflow __pyx_string_tab[77]
-#define __pyx_n_u_ContextTable_put __pyx_string_tab[78]
-#define __pyx_n_u_ContextTable_remove __pyx_string_tab[79]
-#define __pyx_n_u_ContextTable_search __pyx_string_tab[80]
-#define __pyx_n_u_ContextTable_to_arrow __pyx_string_tab[81]
-#define __pyx_n_u_ContextTable_to_ipc __pyx_string_tab[82]
-#define __pyx_n_u_ContextTable_to_ipc_into __pyx_string_tab[83]
-#define __pyx_n_u_Ellipsis __pyx_string_tab[84]
-#define __pyx_n_u_Pyx_PyDict_NextRef __pyx_string_tab[85]
-#define __pyx_n_u_Sequence __pyx_string_tab[86]
-#define __pyx_n_u_View_MemoryView __pyx_string_tab[87]
-#define __pyx_n_u_abc __pyx_string_tab[88]
-#define __pyx_n_u_all_gather __pyx_string_tab[89]
-#define __pyx_n_u_allocate_buffer __pyx_string_tab[90]
-#define __pyx_n_u_ascontiguousarray __pyx_string_tab[91]
-#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[92]
-#define __pyx_n_u_base __pyx_string_tab[93]
-#define __pyx_n_u_batch __pyx_string_tab[94]
-#define __pyx_n_u_broadcast __pyx_string_tab[95]
-#define __pyx_n_u_bucket __pyx_string_tab[96]
-#define __pyx_n_u_buf __pyx_string_tab[97]
-#define __pyx_n_u_c __pyx_string_tab[98]
-#define __pyx_n_u_c_table __pyx_string_tab[99]
-#define __pyx_n_u_cast __pyx_string_tab[100]
-#define __pyx_n_u_cbuf __pyx_string_tab[101]
-#define __pyx_n_u_class __pyx_string_tab[102]
-#define __pyx_n_u_class_getitem __pyx_string_tab[103]
-#define __pyx_n_u_cline_in_traceback __pyx_string_tab[104]
-#define __pyx_n_u_compact __pyx_string_tab[105]
-#define __pyx_n_u_context_id __pyx_string_tab[106]
-#define __pyx_n_u_cost_usd __pyx_string_tab[107]
-#define __pyx_n_u_count __pyx_string_tab[108]
-#define __pyx_n_u_ctx __pyx_string_tab[109]
-#define __pyx_n_u_ctx_ptr __pyx_string_tab[110]
-#define __pyx_n_u_ctypes __pyx_string_tab[111]
-#define __pyx_n_u_cylon_armada_context_table __pyx_string_tab[112]
-#define __pyx_n_u_data __pyx_string_tab[113]
-#define __pyx_n_u_dict __pyx_string_tab[114]
-#define __pyx_n_u_dim __pyx_string_tab[115]
-#define __pyx_n_u_dtype __pyx_string_tab[116]
-#define __pyx_n_u_dtype_is_object __pyx_string_tab[117]
-#define __pyx_n_u_emb_ptr __pyx_string_tab[118]
-#define __pyx_n_u_embedding __pyx_string_tab[119]
-#define __pyx_n_u_embedding_dim __pyx_string_tab[120]
-#define __pyx_n_u_encode __pyx_string_tab[121]
-#define __pyx_n_u_enumerate __pyx_string_tab[122]
-#define __pyx_n_u_error __pyx_string_tab[123]
-#define __pyx_n_u_flags __pyx_string_tab[124]
-#define __pyx_n_u_float32 __pyx_string_tab[125]
-#define __pyx_n_u_format __pyx_string_tab[126]
-#define __pyx_n_u_fortran __pyx_string_tab[127]
-#define __pyx_n_u_from_ipc __pyx_string_tab[128]
-#define __pyx_n_u_func __pyx_string_tab[129]
-#define __pyx_n_u_get __pyx_string_tab[130]
-#define __pyx_n_u_get_workflow __pyx_string_tab[131]
-#define __pyx_n_u_getstate __pyx_string_tab[132]
-#define __pyx_n_u_id __pyx_string_tab[133]
-#define __pyx_n_u_import __pyx_string_tab[134]
-#define __pyx_n_u_index __pyx_string_tab[135]
-#define __pyx_n_u_input_tokens __pyx_string_tab[136]
-#define __pyx_n_u_is_coroutine __pyx_string_tab[137]
-#define __pyx_n_u_items __pyx_string_tab[138]
-#define __pyx_n_u_itemsize __pyx_string_tab[139]
-#define __pyx_n_u_key __pyx_string_tab[140]
-#define __pyx_n_u_load_context_from_redis __pyx_string_tab[141]
-#define __pyx_n_u_load_context_from_s3 __pyx_string_tab[142]
-#define __pyx_n_u_main __pyx_string_tab[143]
-#define __pyx_n_u_memview __pyx_string_tab[144]
-#define __pyx_n_u_meta __pyx_string_tab[145]
-#define __pyx_n_u_mode __pyx_string_tab[146]
-#define __pyx_n_u_model_id __pyx_string_tab[147]
-#define __pyx_n_u_module __pyx_string_tab[148]
-#define __pyx_n_u_name __pyx_string_tab[149]
-#define __pyx_n_u_name_2 __pyx_string_tab[150]
-#define __pyx_n_u_ndim __pyx_string_tab[151]
-#define __pyx_n_u_new __pyx_string_tab[152]
-#define __pyx_n_u_np __pyx_string_tab[153]
-#define __pyx_n_u_numpy __pyx_string_tab[154]
-#define __pyx_n_u_obj __pyx_string_tab[155]
-#define __pyx_n_u_out __pyx_string_tab[156]
-#define __pyx_n_u_output_tokens __pyx_string_tab[157]
-#define __pyx_n_u_pa __pyx_string_tab[158]
-#define __pyx_n_u_pack __pyx_string_tab[159]
-#define __pyx_n_u_pop __pyx_string_tab[160]
-#define __pyx_n_u_put __pyx_string_tab[161]
-#define __pyx_n_u_pyarrow __pyx_string_tab[162]
-#define __pyx_n_u_pyx_checksum __pyx_string_tab[163]
-#define __pyx_n_u_pyx_state __pyx_string_tab[164]
-#define __pyx_n_u_pyx_type __pyx_string_tab[165]
-#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[166]
-#define __pyx_n_u_pyx_vtable __pyx_string_tab[167]
-#define __pyx_n_u_q_ptr __pyx_string_tab[168]
-#define __pyx_n_u_qualname __pyx_string_tab[169]
-#define __pyx_n_u_query __pyx_string_tab[170]
-#define __pyx_n_u_r __pyx_string_tab[171]
-#define __pyx_n_u_ravel __pyx_string_tab[172]
-#define __pyx_n_u_redis_addr __pyx_string_tab[173]
-#define __pyx_n_u_reduce __pyx_string_tab[174]
-#define __pyx_n_u_reduce_cython __pyx_string_tab[175]
-#define __pyx_n_u_reduce_ex __pyx_string_tab[176]
-#define __pyx_n_u_region __pyx_string_tab[177]
-#define __pyx_n_u_register __pyx_string_tab[178]
-#define __pyx_n_u_remove __pyx_string_tab[179]
-#define __pyx_n_u_response __pyx_string_tab[180]
-#define __pyx_n_u_results __pyx_string_tab[181]
-#define __pyx_n_u_root __pyx_string_tab[182]
-#define __pyx_n_u_save_context_to_redis __pyx_string_tab[183]
-#define __pyx_n_u_save_context_to_s3 __pyx_string_tab[184]
-#define __pyx_n_u_scratch __pyx_string_tab[185]
-#define __pyx_n_u_search __pyx_string_tab[186]
-#define __pyx_n_u_self __pyx_string_tab[187]
-#define __pyx_n_u_set_name __pyx_string_tab[188]
-#define __pyx_n_u_setdefault __pyx_string_tab[189]
-#define __pyx_n_u_setstate __pyx_string_tab[190]
-#define __pyx_n_u_setstate_cython __pyx_string_tab[191]
-#define __pyx_n_u_shape __pyx_string_tab[192]
-#define __pyx_n_u_similarity __pyx_string_tab[193]
-#define __pyx_n_u_size __pyx_string_tab[194]
-#define __pyx_n_u_start __pyx_string_tab[195]
-#define __pyx_n_u_staticmethod __pyx_string_tab[196]
-#define __pyx_n_u_status __pyx_string_tab[197]
-#define __pyx_n_u_step __pyx_string_tab[198]
-#define __pyx_n_u_stop __pyx_string_tab[199]
-#define __pyx_n_u_struct __pyx_string_tab[200]
-#define __pyx_n_u_table __pyx_string_tab[201]
-#define __pyx_n_u_test __pyx_string_tab[202]
-#define __pyx_n_u_threshold __pyx_string_tab[203]
-#define __pyx_n_u_to_arrow __pyx_string_tab[204]
-#define __pyx_n_u_to_ipc __pyx_string_tab[205]
-#define __pyx_n_u_to_ipc_into __pyx_string_tab[206]
-#define __pyx_n_u_top_k __pyx_string_tab[207]
-#define __pyx_n_u_ttl_seconds __pyx_string_tab[208]
-#define __pyx_n_u_unpack __pyx_string_tab[209]
-#define __pyx_n_u_update __pyx_string_tab[210]
-#define __pyx_n_u_values __pyx_string_tab[211]
-#define __pyx_n_u_view __pyx_string_tab[212]
-#define __pyx_n_u_wf __pyx_string_tab[213]
-#define __pyx_n_u_workflow_id __pyx_string_tab[214]
-#define __pyx_n_u_x __pyx_string_tab[215]
-#define __pyx_kp_b_PyObject_std_shared_ptr_arrow_Bu __pyx_string_tab[216]
-#define __pyx_kp_b_iso88591_A_21Gq_d_D_AQ_4vV1_1_1_xr __pyx_string_tab[217]
-#define __pyx_kp_b_iso88591_A_21Gq_d_D_AYa_4vV1_1_1_xr __pyx_string_tab[218]
-#define __pyx_kp_b_iso88591_A_AWF_IV1_5_c_AQ_s_1_22GuGST_G1 __pyx_string_tab[219]
-#define __pyx_kp_b_iso88591_A_O_gQ_L_q_L_q_A_Q_L_B_F_IV1_9F __pyx_string_tab[220]
-#define __pyx_kp_b_iso88591_A_Qa_A_d_D_AV1A_4vV1_1_1_xr_q __pyx_string_tab[221]
-#define __pyx_kp_b_iso88591_A_QfBa_4AV1A_Qe5_4vQa_uCq_iq_aq __pyx_string_tab[222]
-#define __pyx_kp_b_iso88591_A_d_D_4uD_1 __pyx_string_tab[223]
-#define __pyx_kp_b_iso88591_A_d_D_4vV1_1_vXRwa __pyx_string_tab[224]
-#define __pyx_kp_b_iso88591_A_d_D_G1_4vV1_V82WA __pyx_string_tab[225]
-#define __pyx_kp_b_iso88591_A_d_D_a_wa_4uD_1 __pyx_string_tab[226]
-#define __pyx_kp_b_iso88591_A_d_D_aq_4vV1_1_V82WA_1 __pyx_string_tab[227]
-#define __pyx_kp_b_iso88591_A_d_D_gT_4vV1_1O6_7_4s_a_1 __pyx_string_tab[228]
-#define __pyx_kp_b_iso88591_A_iq_V7_c_F_4vV1_1_0_hb_q __pyx_string_tab[229]
-#define __pyx_kp_b_iso88591_A_k_S_t6_AQ_4vV1_1_2_ha_R_A_q __pyx_string_tab[230]
-#define __pyx_kp_b_iso88591_A_l_S_t_WD_4vV1_1_36_7 __pyx_string_tab[231]
-#define __pyx_kp_b_iso88591_A_nA_wd_G4q_4vV1_1_5V82WA_4wd_1 __pyx_string_tab[232]
-#define __pyx_kp_b_iso88591_Q __pyx_string_tab[233]
-#define __pyx_kp_b_std_shared_ptr_cylon_CylonContex __pyx_string_tab[234]
-#define __pyx_n_b_O __pyx_string_tab[235]
+#define __pyx_kp_u_MemoryView_of __pyx_string_tab[21]
+#define __pyx_kp_u_Note_that_Cython_is_deliberately __pyx_string_tab[22]
+#define __pyx_kp_u_Out_of_bounds_on_buffer_access_a __pyx_string_tab[23]
+#define __pyx_kp_u_Put_failed __pyx_string_tab[24]
+#define __pyx_kp_u_Remove_failed __pyx_string_tab[25]
+#define __pyx_kp_u_Step_may_not_be_zero_axis_d __pyx_string_tab[26]
+#define __pyx_kp_u_ToIpcInto_failed __pyx_string_tab[27]
+#define __pyx_kp_u_ToIpc_failed __pyx_string_tab[28]
+#define __pyx_kp_u_Unable_to_convert_item_to_object __pyx_string_tab[29]
+#define __pyx_kp_u__2 __pyx_string_tab[30]
+#define __pyx_kp_u__3 __pyx_string_tab[31]
+#define __pyx_kp_u__4 __pyx_string_tab[32]
+#define __pyx_kp_u__5 __pyx_string_tab[33]
+#define __pyx_kp_u__6 __pyx_string_tab[34]
+#define __pyx_kp_u__7 __pyx_string_tab[35]
+#define __pyx_kp_u_add_note __pyx_string_tab[36]
+#define __pyx_kp_u_and __pyx_string_tab[37]
+#define __pyx_kp_u_at_0x __pyx_string_tab[38]
+#define __pyx_kp_u_collections_abc __pyx_string_tab[39]
+#define __pyx_kp_u_contiguous_and_direct __pyx_string_tab[40]
+#define __pyx_kp_u_contiguous_and_indirect __pyx_string_tab[41]
+#define __pyx_kp_u_cylon_armada_context_table_pyx __pyx_string_tab[42]
+#define __pyx_kp_u_disable __pyx_string_tab[43]
+#define __pyx_kp_u_embedding_must_be_a_1_D_array __pyx_string_tab[44]
+#define __pyx_kp_u_enable __pyx_string_tab[45]
+#define __pyx_kp_u_gc __pyx_string_tab[46]
+#define __pyx_kp_u_got __pyx_string_tab[47]
+#define __pyx_kp_u_got_differing_extents_in_dimensi __pyx_string_tab[48]
+#define __pyx_kp_u_isenabled __pyx_string_tab[49]
+#define __pyx_kp_u_itemsize_0_for_cython_array __pyx_string_tab[50]
+#define __pyx_kp_u_no_default___reduce___due_to_non __pyx_string_tab[51]
+#define __pyx_kp_u_object __pyx_string_tab[52]
+#define __pyx_kp_u_query_must_be_a_1_D_array __pyx_string_tab[53]
+#define __pyx_kp_u_strided_and_direct __pyx_string_tab[54]
+#define __pyx_kp_u_strided_and_direct_or_indirect __pyx_string_tab[55]
+#define __pyx_kp_u_strided_and_indirect __pyx_string_tab[56]
+#define __pyx_kp_u_stringsource __pyx_string_tab[57]
+#define __pyx_kp_u_unable_to_allocate_array_data __pyx_string_tab[58]
+#define __pyx_kp_u_unable_to_allocate_shape_and_str __pyx_string_tab[59]
+#define __pyx_n_u_ASCII __pyx_string_tab[60]
+#define __pyx_n_u_B __pyx_string_tab[61]
+#define __pyx_n_u_Buffer __pyx_string_tab[62]
+#define __pyx_n_u_ContextTable __pyx_string_tab[63]
+#define __pyx_n_u_ContextTable___reduce_cython __pyx_string_tab[64]
+#define __pyx_n_u_ContextTable___setstate_cython __pyx_string_tab[65]
+#define __pyx_n_u_ContextTable_all_gather __pyx_string_tab[66]
+#define __pyx_n_u_ContextTable_broadcast __pyx_string_tab[67]
+#define __pyx_n_u_ContextTable_compact __pyx_string_tab[68]
+#define __pyx_n_u_ContextTable_from_ipc __pyx_string_tab[69]
+#define __pyx_n_u_ContextTable_get __pyx_string_tab[70]
+#define __pyx_n_u_ContextTable_get_workflow __pyx_string_tab[71]
+#define __pyx_n_u_ContextTable_put __pyx_string_tab[72]
+#define __pyx_n_u_ContextTable_remove __pyx_string_tab[73]
+#define __pyx_n_u_ContextTable_search __pyx_string_tab[74]
+#define __pyx_n_u_ContextTable_to_arrow __pyx_string_tab[75]
+#define __pyx_n_u_ContextTable_to_ipc __pyx_string_tab[76]
+#define __pyx_n_u_ContextTable_to_ipc_into __pyx_string_tab[77]
+#define __pyx_n_u_Ellipsis __pyx_string_tab[78]
+#define __pyx_n_u_Pyx_PyDict_NextRef __pyx_string_tab[79]
+#define __pyx_n_u_Sequence __pyx_string_tab[80]
+#define __pyx_n_u_View_MemoryView __pyx_string_tab[81]
+#define __pyx_n_u_abc __pyx_string_tab[82]
+#define __pyx_n_u_all_gather __pyx_string_tab[83]
+#define __pyx_n_u_allocate_buffer __pyx_string_tab[84]
+#define __pyx_n_u_ascontiguousarray __pyx_string_tab[85]
+#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[86]
+#define __pyx_n_u_base __pyx_string_tab[87]
+#define __pyx_n_u_batch __pyx_string_tab[88]
+#define __pyx_n_u_broadcast __pyx_string_tab[89]
+#define __pyx_n_u_buf __pyx_string_tab[90]
+#define __pyx_n_u_c __pyx_string_tab[91]
+#define __pyx_n_u_c_table __pyx_string_tab[92]
+#define __pyx_n_u_capacity __pyx_string_tab[93]
+#define __pyx_n_u_cast __pyx_string_tab[94]
+#define __pyx_n_u_cbuf __pyx_string_tab[95]
+#define __pyx_n_u_class __pyx_string_tab[96]
+#define __pyx_n_u_class_getitem __pyx_string_tab[97]
+#define __pyx_n_u_cline_in_traceback __pyx_string_tab[98]
+#define __pyx_n_u_compact __pyx_string_tab[99]
+#define __pyx_n_u_context_id __pyx_string_tab[100]
+#define __pyx_n_u_cost_usd __pyx_string_tab[101]
+#define __pyx_n_u_count __pyx_string_tab[102]
+#define __pyx_n_u_ctx __pyx_string_tab[103]
+#define __pyx_n_u_ctx_ptr __pyx_string_tab[104]
+#define __pyx_n_u_ctypes __pyx_string_tab[105]
+#define __pyx_n_u_cylon_armada_context_table __pyx_string_tab[106]
+#define __pyx_n_u_data __pyx_string_tab[107]
+#define __pyx_n_u_dict __pyx_string_tab[108]
+#define __pyx_n_u_dim __pyx_string_tab[109]
+#define __pyx_n_u_dtype __pyx_string_tab[110]
+#define __pyx_n_u_dtype_is_object __pyx_string_tab[111]
+#define __pyx_n_u_emb_ptr __pyx_string_tab[112]
+#define __pyx_n_u_embedding __pyx_string_tab[113]
+#define __pyx_n_u_embedding_dim __pyx_string_tab[114]
+#define __pyx_n_u_encode __pyx_string_tab[115]
+#define __pyx_n_u_enumerate __pyx_string_tab[116]
+#define __pyx_n_u_error __pyx_string_tab[117]
+#define __pyx_n_u_flags __pyx_string_tab[118]
+#define __pyx_n_u_float32 __pyx_string_tab[119]
+#define __pyx_n_u_format __pyx_string_tab[120]
+#define __pyx_n_u_fortran __pyx_string_tab[121]
+#define __pyx_n_u_from_ipc __pyx_string_tab[122]
+#define __pyx_n_u_func __pyx_string_tab[123]
+#define __pyx_n_u_get __pyx_string_tab[124]
+#define __pyx_n_u_get_workflow __pyx_string_tab[125]
+#define __pyx_n_u_getstate __pyx_string_tab[126]
+#define __pyx_n_u_id __pyx_string_tab[127]
+#define __pyx_n_u_import __pyx_string_tab[128]
+#define __pyx_n_u_index __pyx_string_tab[129]
+#define __pyx_n_u_input_tokens __pyx_string_tab[130]
+#define __pyx_n_u_is_coroutine __pyx_string_tab[131]
+#define __pyx_n_u_items __pyx_string_tab[132]
+#define __pyx_n_u_itemsize __pyx_string_tab[133]
+#define __pyx_n_u_main __pyx_string_tab[134]
+#define __pyx_n_u_memview __pyx_string_tab[135]
+#define __pyx_n_u_meta __pyx_string_tab[136]
+#define __pyx_n_u_mode __pyx_string_tab[137]
+#define __pyx_n_u_model_id __pyx_string_tab[138]
+#define __pyx_n_u_module __pyx_string_tab[139]
+#define __pyx_n_u_name __pyx_string_tab[140]
+#define __pyx_n_u_name_2 __pyx_string_tab[141]
+#define __pyx_n_u_ndim __pyx_string_tab[142]
+#define __pyx_n_u_new __pyx_string_tab[143]
+#define __pyx_n_u_np __pyx_string_tab[144]
+#define __pyx_n_u_numpy __pyx_string_tab[145]
+#define __pyx_n_u_obj __pyx_string_tab[146]
+#define __pyx_n_u_out __pyx_string_tab[147]
+#define __pyx_n_u_output_tokens __pyx_string_tab[148]
+#define __pyx_n_u_pa __pyx_string_tab[149]
+#define __pyx_n_u_pack __pyx_string_tab[150]
+#define __pyx_n_u_pop __pyx_string_tab[151]
+#define __pyx_n_u_put __pyx_string_tab[152]
+#define __pyx_n_u_pyarrow __pyx_string_tab[153]
+#define __pyx_n_u_pyx_checksum __pyx_string_tab[154]
+#define __pyx_n_u_pyx_state __pyx_string_tab[155]
+#define __pyx_n_u_pyx_type __pyx_string_tab[156]
+#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[157]
+#define __pyx_n_u_pyx_vtable __pyx_string_tab[158]
+#define __pyx_n_u_q_ptr __pyx_string_tab[159]
+#define __pyx_n_u_qualname __pyx_string_tab[160]
+#define __pyx_n_u_query __pyx_string_tab[161]
+#define __pyx_n_u_r __pyx_string_tab[162]
+#define __pyx_n_u_ravel __pyx_string_tab[163]
+#define __pyx_n_u_reduce __pyx_string_tab[164]
+#define __pyx_n_u_reduce_cython __pyx_string_tab[165]
+#define __pyx_n_u_reduce_ex __pyx_string_tab[166]
+#define __pyx_n_u_register __pyx_string_tab[167]
+#define __pyx_n_u_remove __pyx_string_tab[168]
+#define __pyx_n_u_response __pyx_string_tab[169]
+#define __pyx_n_u_results __pyx_string_tab[170]
+#define __pyx_n_u_root __pyx_string_tab[171]
+#define __pyx_n_u_scratch __pyx_string_tab[172]
+#define __pyx_n_u_search __pyx_string_tab[173]
+#define __pyx_n_u_self __pyx_string_tab[174]
+#define __pyx_n_u_set_name __pyx_string_tab[175]
+#define __pyx_n_u_setdefault __pyx_string_tab[176]
+#define __pyx_n_u_setstate __pyx_string_tab[177]
+#define __pyx_n_u_setstate_cython __pyx_string_tab[178]
+#define __pyx_n_u_shape __pyx_string_tab[179]
+#define __pyx_n_u_similarity __pyx_string_tab[180]
+#define __pyx_n_u_size __pyx_string_tab[181]
+#define __pyx_n_u_start __pyx_string_tab[182]
+#define __pyx_n_u_staticmethod __pyx_string_tab[183]
+#define __pyx_n_u_status __pyx_string_tab[184]
+#define __pyx_n_u_step __pyx_string_tab[185]
+#define __pyx_n_u_stop __pyx_string_tab[186]
+#define __pyx_n_u_struct __pyx_string_tab[187]
+#define __pyx_n_u_table __pyx_string_tab[188]
+#define __pyx_n_u_test __pyx_string_tab[189]
+#define __pyx_n_u_threshold __pyx_string_tab[190]
+#define __pyx_n_u_to_arrow __pyx_string_tab[191]
+#define __pyx_n_u_to_ipc __pyx_string_tab[192]
+#define __pyx_n_u_to_ipc_into __pyx_string_tab[193]
+#define __pyx_n_u_top_k __pyx_string_tab[194]
+#define __pyx_n_u_unpack __pyx_string_tab[195]
+#define __pyx_n_u_update __pyx_string_tab[196]
+#define __pyx_n_u_values __pyx_string_tab[197]
+#define __pyx_n_u_view __pyx_string_tab[198]
+#define __pyx_n_u_wf __pyx_string_tab[199]
+#define __pyx_n_u_workflow_id __pyx_string_tab[200]
+#define __pyx_n_u_x __pyx_string_tab[201]
+#define __pyx_kp_b_PyObject_std_shared_ptr_arrow_Bu __pyx_string_tab[202]
+#define __pyx_kp_b_iso88591_A_21Gq_d_D_AQ_4vV1_1_1_xr __pyx_string_tab[203]
+#define __pyx_kp_b_iso88591_A_21Gq_d_D_AYa_4vV1_1_1_xr __pyx_string_tab[204]
+#define __pyx_kp_b_iso88591_A_AWF_IV1_5_c_AQ_s_1_22GuGST_G1 __pyx_string_tab[205]
+#define __pyx_kp_b_iso88591_A_O_gQ_L_q_L_q_A_Q_L_B_F_IV1_9F __pyx_string_tab[206]
+#define __pyx_kp_b_iso88591_A_Qa_A_d_D_AV1A_4vV1_1_1_xr_q __pyx_string_tab[207]
+#define __pyx_kp_b_iso88591_A_QfBa_4AV1A_Qe5_4vQa_uCq_iq_aq __pyx_string_tab[208]
+#define __pyx_kp_b_iso88591_A_d_D_4uD_1 __pyx_string_tab[209]
+#define __pyx_kp_b_iso88591_A_d_D_4vV1_1_vXRwa __pyx_string_tab[210]
+#define __pyx_kp_b_iso88591_A_d_D_G1_4vV1_V82WA __pyx_string_tab[211]
+#define __pyx_kp_b_iso88591_A_d_D_a_wa_4uD_1 __pyx_string_tab[212]
+#define __pyx_kp_b_iso88591_A_d_D_aq_4vV1_1_V82WA_1 __pyx_string_tab[213]
+#define __pyx_kp_b_iso88591_A_d_D_gT_4vV1_1O6_7_4s_a_1 __pyx_string_tab[214]
+#define __pyx_kp_b_iso88591_Q __pyx_string_tab[215]
+#define __pyx_kp_b_std_shared_ptr_cylon_CylonContex __pyx_string_tab[216]
+#define __pyx_n_b_O __pyx_string_tab[217]
 #define __pyx_float_0_0 __pyx_number_tab[0]
 #define __pyx_float_0_85 __pyx_number_tab[1]
 #define __pyx_int_0 __pyx_number_tab[2]
@@ -7366,8 +7299,6 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_ptype_7pycylon_4data_5table_SortOptions);
   Py_CLEAR(clear_module_state->__pyx_ptype_7pycylon_4data_5table_Table);
   Py_CLEAR(clear_module_state->__pyx_ptype_7pycylon_4data_6column_Column);
-  Py_CLEAR(clear_module_state->__pyx_ptype_7pycylon_3net_10fmi_config_FMIConfig);
-  Py_CLEAR(clear_module_state->__pyx_ptype_7pycylon_3net_16fmi_communicator_FMICommunicator);
   Py_CLEAR(clear_module_state->__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator);
   Py_CLEAR(clear_module_state->__pyx_ptype_7pycylon_2io_15csv_read_config_CSVReadOptions);
   Py_CLEAR(clear_module_state->__pyx_ptype_12cylon_armada_13context_table_ContextTable);
@@ -7381,9 +7312,9 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_memoryviewslice_type);
   Py_CLEAR(clear_module_state->__pyx_type___pyx_memoryviewslice);
   for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_slice[i]); }
-  for (int i=0; i<6; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
-  for (int i=0; i<18; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<236; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<4; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
+  for (int i=0; i<14; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<218; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
   for (int i=0; i<7; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* CommonTypesMetaclass.module_state_clear */
@@ -7520,8 +7451,6 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   Py_VISIT(traverse_module_state->__pyx_ptype_7pycylon_4data_5table_SortOptions);
   Py_VISIT(traverse_module_state->__pyx_ptype_7pycylon_4data_5table_Table);
   Py_VISIT(traverse_module_state->__pyx_ptype_7pycylon_4data_6column_Column);
-  Py_VISIT(traverse_module_state->__pyx_ptype_7pycylon_3net_10fmi_config_FMIConfig);
-  Py_VISIT(traverse_module_state->__pyx_ptype_7pycylon_3net_16fmi_communicator_FMICommunicator);
   Py_VISIT(traverse_module_state->__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator);
   Py_VISIT(traverse_module_state->__pyx_ptype_7pycylon_2io_15csv_read_config_CSVReadOptions);
   Py_VISIT(traverse_module_state->__pyx_ptype_12cylon_armada_13context_table_ContextTable);
@@ -7535,9 +7464,9 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   Py_VISIT(traverse_module_state->__pyx_memoryviewslice_type);
   Py_VISIT(traverse_module_state->__pyx_type___pyx_memoryviewslice);
   for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_slice[i]); }
-  for (int i=0; i<6; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
-  for (int i=0; i<18; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<236; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<4; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
+  for (int i=0; i<14; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<218; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
   for (int i=0; i<7; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* CommonTypesMetaclass.module_state_traverse */
@@ -23604,7 +23533,7 @@ static CYTHON_INLINE PyObject *__pyx_f_7pyarrow_8includes_6common_PyObject_to_ob
 /* "cylon_armada/context_table.pyx":47
  *     """
  * 
- *     def __cinit__(self, int embedding_dim):             # <<<<<<<<<<<<<<
+ *     def __cinit__(self, int embedding_dim, int64_t capacity=0):             # <<<<<<<<<<<<<<
  *         cdef CStatus status = CContextTable.MakeEmpty(
  *             embedding_dim, &self.table_ptr)
 */
@@ -23613,9 +23542,10 @@ static CYTHON_INLINE PyObject *__pyx_f_7pyarrow_8includes_6common_PyObject_to_ob
 static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_1__cinit__(PyObject *__pyx_v_self, PyObject *__pyx_args, PyObject *__pyx_kwds); /*proto*/
 static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_1__cinit__(PyObject *__pyx_v_self, PyObject *__pyx_args, PyObject *__pyx_kwds) {
   int __pyx_v_embedding_dim;
+  int64_t __pyx_v_capacity;
   CYTHON_UNUSED Py_ssize_t __pyx_nargs;
   CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[1] = {0};
+  PyObject* values[2] = {0,0};
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -23629,11 +23559,15 @@ static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_1__cinit__(PyO
   #endif
   __pyx_kwvalues = __Pyx_KwValues_VARARGS(__pyx_args, __pyx_nargs);
   {
-    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_embedding_dim,0};
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_embedding_dim,&__pyx_mstate_global->__pyx_n_u_capacity,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_VARARGS(__pyx_kwds) : 0;
     if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 47, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
+        case  2:
+        values[1] = __Pyx_ArgRef_VARARGS(__pyx_args, 1);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 47, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_VARARGS(__pyx_args, 0);
         if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 47, __pyx_L3_error)
@@ -23644,19 +23578,31 @@ static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_1__cinit__(PyO
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
       if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "__cinit__", 0) < (0)) __PYX_ERR(0, 47, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("__cinit__", 1, 1, 1, i); __PYX_ERR(0, 47, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("__cinit__", 0, 1, 2, i); __PYX_ERR(0, 47, __pyx_L3_error) }
       }
-    } else if (unlikely(__pyx_nargs != 1)) {
-      goto __pyx_L5_argtuple_error;
     } else {
-      values[0] = __Pyx_ArgRef_VARARGS(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 47, __pyx_L3_error)
+      switch (__pyx_nargs) {
+        case  2:
+        values[1] = __Pyx_ArgRef_VARARGS(__pyx_args, 1);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 47, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  1:
+        values[0] = __Pyx_ArgRef_VARARGS(__pyx_args, 0);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 47, __pyx_L3_error)
+        break;
+        default: goto __pyx_L5_argtuple_error;
+      }
     }
     __pyx_v_embedding_dim = __Pyx_PyLong_As_int(values[0]); if (unlikely((__pyx_v_embedding_dim == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 47, __pyx_L3_error)
+    if (values[1]) {
+      __pyx_v_capacity = __Pyx_PyLong_As_int64_t(values[1]); if (unlikely((__pyx_v_capacity == ((int64_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 47, __pyx_L3_error)
+    } else {
+      __pyx_v_capacity = ((int64_t)0);
+    }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("__cinit__", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 47, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("__cinit__", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 47, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -23667,7 +23613,7 @@ static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_1__cinit__(PyO
   __Pyx_RefNannyFinishContext();
   return -1;
   __pyx_L4_argument_unpacking_done:;
-  __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_embedding_dim);
+  __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_embedding_dim, __pyx_v_capacity);
 
   /* function exit code */
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
@@ -23677,7 +23623,7 @@ static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_1__cinit__(PyO
   return __pyx_r;
 }
 
-static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, int __pyx_v_embedding_dim) {
+static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, int __pyx_v_embedding_dim, int64_t __pyx_v_capacity) {
   cylon::Status __pyx_v_status;
   int __pyx_r;
   __Pyx_RefNannyDeclarations
@@ -23694,7 +23640,7 @@ static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(stru
 
   /* "cylon_armada/context_table.pyx":48
  * 
- *     def __cinit__(self, int embedding_dim):
+ *     def __cinit__(self, int embedding_dim, int64_t capacity=0):
  *         cdef CStatus status = CContextTable.MakeEmpty(             # <<<<<<<<<<<<<<
  *             embedding_dim, &self.table_ptr)
  *         if not status.is_ok():
@@ -23716,7 +23662,7 @@ static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(stru
  *         if not status.is_ok():
  *             raise ValueError(             # <<<<<<<<<<<<<<
  *                 f"Failed to create ContextTable: {status.get_msg().decode()}")
- * 
+ *         self.capacity = capacity
 */
     __pyx_t_3 = NULL;
 
@@ -23724,8 +23670,8 @@ static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(stru
  *         if not status.is_ok():
  *             raise ValueError(
  *                 f"Failed to create ContextTable: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
+ *         self.capacity = capacity
  * 
- *     def put(self, str context_id not None,
 */
     __pyx_t_4 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 52, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
@@ -23754,10 +23700,22 @@ static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(stru
 */
   }
 
+  /* "cylon_armada/context_table.pyx":53
+ *             raise ValueError(
+ *                 f"Failed to create ContextTable: {status.get_msg().decode()}")
+ *         self.capacity = capacity             # <<<<<<<<<<<<<<
+ * 
+ *     @property
+*/
+  __pyx_t_2 = __Pyx_PyLong_From_int64_t(__pyx_v_capacity); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 53, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  if (__Pyx_PyObject_SetAttrStr(((PyObject *)__pyx_v_self), __pyx_mstate_global->__pyx_n_u_capacity, __pyx_t_2) < (0)) __PYX_ERR(0, 53, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+
   /* "cylon_armada/context_table.pyx":47
  *     """
  * 
- *     def __cinit__(self, int embedding_dim):             # <<<<<<<<<<<<<<
+ *     def __cinit__(self, int embedding_dim, int64_t capacity=0):             # <<<<<<<<<<<<<<
  *         cdef CStatus status = CContextTable.MakeEmpty(
  *             embedding_dim, &self.table_ptr)
 */
@@ -23777,8 +23735,261 @@ static int __pyx_pf_12cylon_armada_13context_table_12ContextTable___cinit__(stru
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":54
- *                 f"Failed to create ContextTable: {status.get_msg().decode()}")
+/* "cylon_armada/context_table.pyx":55
+ *         self.capacity = capacity
+ * 
+ *     @property             # <<<<<<<<<<<<<<
+ *     def capacity(self):
+ *         """Maximum live entries before least recently used eviction; 0 is unbounded."""
+*/
+
+/* Python wrapper */
+static PyObject *__pyx_pw_12cylon_armada_13context_table_12ContextTable_8capacity_1__get__(PyObject *__pyx_v_self); /*proto*/
+static PyObject *__pyx_pw_12cylon_armada_13context_table_12ContextTable_8capacity_1__get__(PyObject *__pyx_v_self) {
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("__get__ (wrapper)", 0);
+  __pyx_kwvalues = __Pyx_KwValues_VARARGS(__pyx_args, __pyx_nargs);
+  __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_8capacity___get__(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self));
+
+  /* function exit code */
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8capacity___get__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self) {
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  PyObject *__pyx_t_1 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("__get__", 0);
+
+  /* "cylon_armada/context_table.pyx":58
+ *     def capacity(self):
+ *         """Maximum live entries before least recently used eviction; 0 is unbounded."""
+ *         return self.table_ptr.get().Capacity()             # <<<<<<<<<<<<<<
+ * 
+ *     @capacity.setter
+*/
+  __Pyx_XDECREF(__pyx_r);
+  __pyx_t_1 = __Pyx_PyLong_From_int64_t(__pyx_v_self->table_ptr.get()->Capacity()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 58, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_r = __pyx_t_1;
+  __pyx_t_1 = 0;
+  goto __pyx_L0;
+
+  /* "cylon_armada/context_table.pyx":55
+ *         self.capacity = capacity
+ * 
+ *     @property             # <<<<<<<<<<<<<<
+ *     def capacity(self):
+ *         """Maximum live entries before least recently used eviction; 0 is unbounded."""
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_1);
+  __Pyx_AddTraceback("cylon_armada.context_table.ContextTable.capacity.__get__", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  __pyx_L0:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "cylon_armada/context_table.pyx":60
+ *         return self.table_ptr.get().Capacity()
+ * 
+ *     @capacity.setter             # <<<<<<<<<<<<<<
+ *     def capacity(self, int64_t value):
+ *         cdef CStatus status = self.table_ptr.get().SetCapacity(value)
+*/
+
+/* Python wrapper */
+static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_8capacity_3__set__(PyObject *__pyx_v_self, PyObject *__pyx_arg_value); /*proto*/
+static int __pyx_pw_12cylon_armada_13context_table_12ContextTable_8capacity_3__set__(PyObject *__pyx_v_self, PyObject *__pyx_arg_value) {
+  int64_t __pyx_v_value;
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("__set__ (wrapper)", 0);
+  __pyx_kwvalues = __Pyx_KwValues_VARARGS(__pyx_args, __pyx_nargs);
+  assert(__pyx_arg_value); {
+    __pyx_v_value = __Pyx_PyLong_As_int64_t(__pyx_arg_value); if (unlikely((__pyx_v_value == ((int64_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 61, __pyx_L3_error)
+  }
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  __Pyx_AddTraceback("cylon_armada.context_table.ContextTable.capacity.__set__", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return -1;
+  __pyx_L4_argument_unpacking_done:;
+  __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_8capacity_2__set__(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), ((int64_t)__pyx_v_value));
+
+  /* function exit code */
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static int __pyx_pf_12cylon_armada_13context_table_12ContextTable_8capacity_2__set__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self, int64_t __pyx_v_value) {
+  cylon::Status __pyx_v_status;
+  int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
+  PyObject *__pyx_t_4 = NULL;
+  size_t __pyx_t_5;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("__set__", 0);
+
+  /* "cylon_armada/context_table.pyx":62
+ *     @capacity.setter
+ *     def capacity(self, int64_t value):
+ *         cdef CStatus status = self.table_ptr.get().SetCapacity(value)             # <<<<<<<<<<<<<<
+ *         if not status.is_ok():
+ *             raise ValueError(status.get_msg().decode())
+*/
+  __pyx_v_status = __pyx_v_self->table_ptr.get()->SetCapacity(__pyx_v_value);
+
+  /* "cylon_armada/context_table.pyx":63
+ *     def capacity(self, int64_t value):
+ *         cdef CStatus status = self.table_ptr.get().SetCapacity(value)
+ *         if not status.is_ok():             # <<<<<<<<<<<<<<
+ *             raise ValueError(status.get_msg().decode())
+ * 
+*/
+  __pyx_t_1 = (!(__pyx_v_status.is_ok() != 0));
+  if (unlikely(__pyx_t_1)) {
+
+    /* "cylon_armada/context_table.pyx":64
+ *         cdef CStatus status = self.table_ptr.get().SetCapacity(value)
+ *         if not status.is_ok():
+ *             raise ValueError(status.get_msg().decode())             # <<<<<<<<<<<<<<
+ * 
+ *     @property
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 64, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+    __pyx_t_5 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_t_4};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 64, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 64, __pyx_L1_error)
+
+    /* "cylon_armada/context_table.pyx":63
+ *     def capacity(self, int64_t value):
+ *         cdef CStatus status = self.table_ptr.get().SetCapacity(value)
+ *         if not status.is_ok():             # <<<<<<<<<<<<<<
+ *             raise ValueError(status.get_msg().decode())
+ * 
+*/
+  }
+
+  /* "cylon_armada/context_table.pyx":60
+ *         return self.table_ptr.get().Capacity()
+ * 
+ *     @capacity.setter             # <<<<<<<<<<<<<<
+ *     def capacity(self, int64_t value):
+ *         cdef CStatus status = self.table_ptr.get().SetCapacity(value)
+*/
+
+  /* function exit code */
+  __pyx_r = 0;
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_AddTraceback("cylon_armada.context_table.ContextTable.capacity.__set__", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = -1;
+  __pyx_L0:;
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "cylon_armada/context_table.pyx":66
+ *             raise ValueError(status.get_msg().decode())
+ * 
+ *     @property             # <<<<<<<<<<<<<<
+ *     def evictions(self):
+ *         """Number of entries evicted by the capacity bound."""
+*/
+
+/* Python wrapper */
+static PyObject *__pyx_pw_12cylon_armada_13context_table_12ContextTable_9evictions_1__get__(PyObject *__pyx_v_self); /*proto*/
+static PyObject *__pyx_pw_12cylon_armada_13context_table_12ContextTable_9evictions_1__get__(PyObject *__pyx_v_self) {
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("__get__ (wrapper)", 0);
+  __pyx_kwvalues = __Pyx_KwValues_VARARGS(__pyx_args, __pyx_nargs);
+  __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_9evictions___get__(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self));
+
+  /* function exit code */
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_9evictions___get__(struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_self) {
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  PyObject *__pyx_t_1 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("__get__", 0);
+
+  /* "cylon_armada/context_table.pyx":69
+ *     def evictions(self):
+ *         """Number of entries evicted by the capacity bound."""
+ *         return self.table_ptr.get().Evictions()             # <<<<<<<<<<<<<<
+ * 
+ *     def put(self, str context_id not None,
+*/
+  __Pyx_XDECREF(__pyx_r);
+  __pyx_t_1 = __Pyx_PyLong_From_int64_t(__pyx_v_self->table_ptr.get()->Evictions()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 69, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_r = __pyx_t_1;
+  __pyx_t_1 = 0;
+  goto __pyx_L0;
+
+  /* "cylon_armada/context_table.pyx":66
+ *             raise ValueError(status.get_msg().decode())
+ * 
+ *     @property             # <<<<<<<<<<<<<<
+ *     def evictions(self):
+ *         """Number of entries evicted by the capacity bound."""
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_1);
+  __Pyx_AddTraceback("cylon_armada.context_table.ContextTable.evictions.__get__", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  __pyx_L0:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "cylon_armada/context_table.pyx":71
+ *         return self.table_ptr.get().Evictions()
  * 
  *     def put(self, str context_id not None,             # <<<<<<<<<<<<<<
  *             object embedding not None,
@@ -23832,83 +24043,83 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_context_id,&__pyx_mstate_global->__pyx_n_u_embedding,&__pyx_mstate_global->__pyx_n_u_workflow_id,&__pyx_mstate_global->__pyx_n_u_response,&__pyx_mstate_global->__pyx_n_u_model_id,&__pyx_mstate_global->__pyx_n_u_input_tokens,&__pyx_mstate_global->__pyx_n_u_output_tokens,&__pyx_mstate_global->__pyx_n_u_cost_usd,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 54, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 71, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  8:
         values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  7:
         values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  5:
         values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "put", 0) < (0)) __PYX_ERR(0, 54, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "put", 0) < (0)) __PYX_ERR(0, 71, __pyx_L3_error)
       if (!values[2]) values[2] = __Pyx_NewRef(((PyObject*)__pyx_mstate_global->__pyx_kp_u__6));
       if (!values[3]) values[3] = __Pyx_NewRef(((PyObject*)__pyx_mstate_global->__pyx_kp_u__6));
       if (!values[4]) values[4] = __Pyx_NewRef(((PyObject*)__pyx_mstate_global->__pyx_kp_u__6));
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("put", 0, 2, 8, i); __PYX_ERR(0, 54, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("put", 0, 2, 8, i); __PYX_ERR(0, 71, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
         case  8:
         values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  7:
         values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  5:
         values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 71, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 71, __pyx_L3_error)
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 54, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 71, __pyx_L3_error)
         break;
         default: goto __pyx_L5_argtuple_error;
       }
@@ -23922,24 +24133,24 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
     __pyx_v_response = ((PyObject*)values[3]);
     __pyx_v_model_id = ((PyObject*)values[4]);
     if (values[5]) {
-      __pyx_v_input_tokens = __Pyx_PyLong_As_int64_t(values[5]); if (unlikely((__pyx_v_input_tokens == ((int64_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 59, __pyx_L3_error)
+      __pyx_v_input_tokens = __Pyx_PyLong_As_int64_t(values[5]); if (unlikely((__pyx_v_input_tokens == ((int64_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 76, __pyx_L3_error)
     } else {
       __pyx_v_input_tokens = ((int64_t)0);
     }
     if (values[6]) {
-      __pyx_v_output_tokens = __Pyx_PyLong_As_int64_t(values[6]); if (unlikely((__pyx_v_output_tokens == ((int64_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 60, __pyx_L3_error)
+      __pyx_v_output_tokens = __Pyx_PyLong_As_int64_t(values[6]); if (unlikely((__pyx_v_output_tokens == ((int64_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 77, __pyx_L3_error)
     } else {
       __pyx_v_output_tokens = ((int64_t)0);
     }
     if (values[7]) {
-      __pyx_v_cost_usd = __Pyx_PyFloat_AsDouble(values[7]); if (unlikely((__pyx_v_cost_usd == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 61, __pyx_L3_error)
+      __pyx_v_cost_usd = __Pyx_PyFloat_AsDouble(values[7]); if (unlikely((__pyx_v_cost_usd == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 78, __pyx_L3_error)
     } else {
       __pyx_v_cost_usd = ((double)0.0);
     }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("put", 0, 2, 8, __pyx_nargs); __PYX_ERR(0, 54, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("put", 0, 2, 8, __pyx_nargs); __PYX_ERR(0, 71, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -23950,13 +24161,13 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context_id), (&PyUnicode_Type), 0, "context_id", 1))) __PYX_ERR(0, 54, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context_id), (&PyUnicode_Type), 0, "context_id", 1))) __PYX_ERR(0, 71, __pyx_L1_error)
   if (unlikely(((PyObject *)__pyx_v_embedding) == Py_None)) {
-    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "embedding"); __PYX_ERR(0, 55, __pyx_L1_error)
+    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "embedding"); __PYX_ERR(0, 72, __pyx_L1_error)
   }
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_workflow_id), (&PyUnicode_Type), 1, "workflow_id", 1))) __PYX_ERR(0, 56, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_response), (&PyUnicode_Type), 1, "response", 1))) __PYX_ERR(0, 57, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_model_id), (&PyUnicode_Type), 1, "model_id", 1))) __PYX_ERR(0, 58, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_workflow_id), (&PyUnicode_Type), 1, "workflow_id", 1))) __PYX_ERR(0, 73, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_response), (&PyUnicode_Type), 1, "response", 1))) __PYX_ERR(0, 74, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_model_id), (&PyUnicode_Type), 1, "model_id", 1))) __PYX_ERR(0, 75, __pyx_L1_error)
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_context_id, __pyx_v_embedding, __pyx_v_workflow_id, __pyx_v_response, __pyx_v_model_id, __pyx_v_input_tokens, __pyx_v_output_tokens, __pyx_v_cost_usd);
 
   /* function exit code */
@@ -24001,7 +24212,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
   __Pyx_RefNannySetupContext("put", 0);
   __Pyx_INCREF(__pyx_v_embedding);
 
-  /* "cylon_armada/context_table.pyx":75
+  /* "cylon_armada/context_table.pyx":92
  *         """
  *         cdef CContextMetadata meta
  *         meta.workflow_id = workflow_id.encode()             # <<<<<<<<<<<<<<
@@ -24010,15 +24221,15 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   if (unlikely(__pyx_v_workflow_id == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 75, __pyx_L1_error)
+    __PYX_ERR(0, 92, __pyx_L1_error)
   }
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_workflow_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 75, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_workflow_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 92, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 75, __pyx_L1_error)
+  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 92, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_meta.workflow_id = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_2);
 
-  /* "cylon_armada/context_table.pyx":76
+  /* "cylon_armada/context_table.pyx":93
  *         cdef CContextMetadata meta
  *         meta.workflow_id = workflow_id.encode()
  *         meta.response = response.encode()             # <<<<<<<<<<<<<<
@@ -24027,15 +24238,15 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   if (unlikely(__pyx_v_response == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 76, __pyx_L1_error)
+    __PYX_ERR(0, 93, __pyx_L1_error)
   }
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_response, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 76, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_response, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 93, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 76, __pyx_L1_error)
+  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 93, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_meta.response = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_2);
 
-  /* "cylon_armada/context_table.pyx":77
+  /* "cylon_armada/context_table.pyx":94
  *         meta.workflow_id = workflow_id.encode()
  *         meta.response = response.encode()
  *         meta.model_id = model_id.encode()             # <<<<<<<<<<<<<<
@@ -24044,15 +24255,15 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   if (unlikely(__pyx_v_model_id == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 77, __pyx_L1_error)
+    __PYX_ERR(0, 94, __pyx_L1_error)
   }
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_model_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 77, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_model_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 94, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 77, __pyx_L1_error)
+  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 94, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_meta.model_id = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_2);
 
-  /* "cylon_armada/context_table.pyx":78
+  /* "cylon_armada/context_table.pyx":95
  *         meta.response = response.encode()
  *         meta.model_id = model_id.encode()
  *         meta.input_tokens = input_tokens             # <<<<<<<<<<<<<<
@@ -24061,7 +24272,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   __pyx_v_meta.input_tokens = __pyx_v_input_tokens;
 
-  /* "cylon_armada/context_table.pyx":79
+  /* "cylon_armada/context_table.pyx":96
  *         meta.model_id = model_id.encode()
  *         meta.input_tokens = input_tokens
  *         meta.output_tokens = output_tokens             # <<<<<<<<<<<<<<
@@ -24070,7 +24281,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   __pyx_v_meta.output_tokens = __pyx_v_output_tokens;
 
-  /* "cylon_armada/context_table.pyx":80
+  /* "cylon_armada/context_table.pyx":97
  *         meta.input_tokens = input_tokens
  *         meta.output_tokens = output_tokens
  *         meta.cost_usd = cost_usd             # <<<<<<<<<<<<<<
@@ -24079,7 +24290,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   __pyx_v_meta.cost_usd = __pyx_v_cost_usd;
 
-  /* "cylon_armada/context_table.pyx":82
+  /* "cylon_armada/context_table.pyx":99
  *         meta.cost_usd = cost_usd
  * 
  *         embedding = np.ascontiguousarray(embedding, dtype=np.float32).ravel()             # <<<<<<<<<<<<<<
@@ -24087,14 +24298,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
  *             raise ValueError("embedding must be a 1-D array")
 */
   __pyx_t_5 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 82, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 99, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_ascontiguousarray); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 82, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_ascontiguousarray); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 99, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 82, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 99, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 82, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 99, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_8);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __pyx_t_9 = 1;
@@ -24111,15 +24322,15 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_5, __pyx_v_embedding};
-    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 82, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 99, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_8, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 82, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_8, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 99, __pyx_L1_error)
     __pyx_t_4 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_7, __pyx_callargs+__pyx_t_9, (2-__pyx_t_9) | (__pyx_t_9*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_6);
     __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 82, __pyx_L1_error)
+    if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 99, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
   }
   __pyx_t_3 = __pyx_t_4;
@@ -24130,26 +24341,26 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
     __pyx_t_1 = __Pyx_PyObject_FastCallMethod((PyObject*)__pyx_mstate_global->__pyx_n_u_ravel, __pyx_callargs+__pyx_t_9, (1-__pyx_t_9) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 82, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 99, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __Pyx_DECREF_SET(__pyx_v_embedding, __pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "cylon_armada/context_table.pyx":83
+  /* "cylon_armada/context_table.pyx":100
  * 
  *         embedding = np.ascontiguousarray(embedding, dtype=np.float32).ravel()
  *         if embedding.ndim != 1:             # <<<<<<<<<<<<<<
  *             raise ValueError("embedding must be a 1-D array")
  *         cdef int dim = len(embedding)
 */
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_embedding, __pyx_mstate_global->__pyx_n_u_ndim); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 83, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_embedding, __pyx_mstate_global->__pyx_n_u_ndim); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 100, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_10 = (__Pyx_PyLong_BoolNeObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0)); if (unlikely((__pyx_t_10 < 0))) __PYX_ERR(0, 83, __pyx_L1_error)
+  __pyx_t_10 = (__Pyx_PyLong_BoolNeObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0)); if (unlikely((__pyx_t_10 < 0))) __PYX_ERR(0, 100, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   if (unlikely(__pyx_t_10)) {
 
-    /* "cylon_armada/context_table.pyx":84
+    /* "cylon_armada/context_table.pyx":101
  *         embedding = np.ascontiguousarray(embedding, dtype=np.float32).ravel()
  *         if embedding.ndim != 1:
  *             raise ValueError("embedding must be a 1-D array")             # <<<<<<<<<<<<<<
@@ -24162,14 +24373,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
       PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_embedding_must_be_a_1_D_array};
       __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_9, (2-__pyx_t_9) | (__pyx_t_9*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 84, __pyx_L1_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 101, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
     __Pyx_Raise(__pyx_t_1, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 84, __pyx_L1_error)
+    __PYX_ERR(0, 101, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":83
+    /* "cylon_armada/context_table.pyx":100
  * 
  *         embedding = np.ascontiguousarray(embedding, dtype=np.float32).ravel()
  *         if embedding.ndim != 1:             # <<<<<<<<<<<<<<
@@ -24178,45 +24389,45 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   }
 
-  /* "cylon_armada/context_table.pyx":85
+  /* "cylon_armada/context_table.pyx":102
  *         if embedding.ndim != 1:
  *             raise ValueError("embedding must be a 1-D array")
  *         cdef int dim = len(embedding)             # <<<<<<<<<<<<<<
  *         cdef const float* emb_ptr = <const float*> (<unsigned long long> embedding.ctypes.data)
  *         cdef CStatus status = self.table_ptr.get().Put(
 */
-  __pyx_t_11 = PyObject_Length(__pyx_v_embedding); if (unlikely(__pyx_t_11 == ((Py_ssize_t)-1))) __PYX_ERR(0, 85, __pyx_L1_error)
+  __pyx_t_11 = PyObject_Length(__pyx_v_embedding); if (unlikely(__pyx_t_11 == ((Py_ssize_t)-1))) __PYX_ERR(0, 102, __pyx_L1_error)
   __pyx_v_dim = __pyx_t_11;
 
-  /* "cylon_armada/context_table.pyx":86
+  /* "cylon_armada/context_table.pyx":103
  *             raise ValueError("embedding must be a 1-D array")
  *         cdef int dim = len(embedding)
  *         cdef const float* emb_ptr = <const float*> (<unsigned long long> embedding.ctypes.data)             # <<<<<<<<<<<<<<
  *         cdef CStatus status = self.table_ptr.get().Put(
  *             context_id.encode(),
 */
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_embedding, __pyx_mstate_global->__pyx_n_u_ctypes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 86, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_embedding, __pyx_mstate_global->__pyx_n_u_ctypes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 103, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_data); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 86, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_data); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 103, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_12 = __Pyx_PyLong_As_unsigned_PY_LONG_LONG(__pyx_t_4); if (unlikely((__pyx_t_12 == (unsigned PY_LONG_LONG)-1) && PyErr_Occurred())) __PYX_ERR(0, 86, __pyx_L1_error)
+  __pyx_t_12 = __Pyx_PyLong_As_unsigned_PY_LONG_LONG(__pyx_t_4); if (unlikely((__pyx_t_12 == (unsigned PY_LONG_LONG)-1) && PyErr_Occurred())) __PYX_ERR(0, 103, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   __pyx_v_emb_ptr = ((float const *)((unsigned PY_LONG_LONG)__pyx_t_12));
 
-  /* "cylon_armada/context_table.pyx":88
+  /* "cylon_armada/context_table.pyx":105
  *         cdef const float* emb_ptr = <const float*> (<unsigned long long> embedding.ctypes.data)
  *         cdef CStatus status = self.table_ptr.get().Put(
  *             context_id.encode(),             # <<<<<<<<<<<<<<
  *             emb_ptr, dim,
  *             meta)
 */
-  __pyx_t_4 = PyUnicode_AsEncodedString(__pyx_v_context_id, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 88, __pyx_L1_error)
+  __pyx_t_4 = PyUnicode_AsEncodedString(__pyx_v_context_id, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 105, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_4); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 88, __pyx_L1_error)
+  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_4); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 105, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":87
+  /* "cylon_armada/context_table.pyx":104
  *         cdef int dim = len(embedding)
  *         cdef const float* emb_ptr = <const float*> (<unsigned long long> embedding.ctypes.data)
  *         cdef CStatus status = self.table_ptr.get().Put(             # <<<<<<<<<<<<<<
@@ -24225,7 +24436,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   __pyx_v_status = __pyx_v_self->table_ptr.get()->Put(__pyx_t_2, __pyx_v_emb_ptr, __pyx_v_dim, __pyx_v_meta);
 
-  /* "cylon_armada/context_table.pyx":91
+  /* "cylon_armada/context_table.pyx":108
  *             emb_ptr, dim,
  *             meta)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -24235,7 +24446,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
   __pyx_t_10 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_10)) {
 
-    /* "cylon_armada/context_table.pyx":92
+    /* "cylon_armada/context_table.pyx":109
  *             meta)
  *         if not status.is_ok():
  *             raise Exception(f"Put failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -24243,9 +24454,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
  *     def get(self, str context_id not None):
 */
     __pyx_t_1 = NULL;
-    __pyx_t_3 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 92, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 109, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_7 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Put_failed, __pyx_t_3); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 92, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Put_failed, __pyx_t_3); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 109, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_t_9 = 1;
@@ -24254,14 +24465,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
       __pyx_t_4 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_9, (2-__pyx_t_9) | (__pyx_t_9*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 92, __pyx_L1_error)
+      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 109, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
     }
     __Pyx_Raise(__pyx_t_4, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __PYX_ERR(0, 92, __pyx_L1_error)
+    __PYX_ERR(0, 109, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":91
+    /* "cylon_armada/context_table.pyx":108
  *             emb_ptr, dim,
  *             meta)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -24270,8 +24481,8 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
 */
   }
 
-  /* "cylon_armada/context_table.pyx":54
- *                 f"Failed to create ContextTable: {status.get_msg().decode()}")
+  /* "cylon_armada/context_table.pyx":71
+ *         return self.table_ptr.get().Evictions()
  * 
  *     def put(self, str context_id not None,             # <<<<<<<<<<<<<<
  *             object embedding not None,
@@ -24298,7 +24509,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_2put(str
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":94
+/* "cylon_armada/context_table.pyx":111
  *             raise Exception(f"Put failed: {status.get_msg().decode()}")
  * 
  *     def get(self, str context_id not None):             # <<<<<<<<<<<<<<
@@ -24346,32 +24557,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_context_id,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 94, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 111, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 94, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 111, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "get", 0) < (0)) __PYX_ERR(0, 94, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "get", 0) < (0)) __PYX_ERR(0, 111, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("get", 1, 1, 1, i); __PYX_ERR(0, 94, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("get", 1, 1, 1, i); __PYX_ERR(0, 111, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 94, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 111, __pyx_L3_error)
     }
     __pyx_v_context_id = ((PyObject*)values[0]);
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("get", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 94, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("get", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 111, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -24382,7 +24593,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context_id), (&PyUnicode_Type), 0, "context_id", 1))) __PYX_ERR(0, 94, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context_id), (&PyUnicode_Type), 0, "context_id", 1))) __PYX_ERR(0, 111, __pyx_L1_error)
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_context_id);
 
   /* function exit code */
@@ -24419,19 +24630,19 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("get", 0);
 
-  /* "cylon_armada/context_table.pyx":105
+  /* "cylon_armada/context_table.pyx":122
  *         cdef shared_ptr[CRecordBatch] out
  *         cdef CStatus status = self.table_ptr.get().GetRow(
  *             context_id.encode(), &out)             # <<<<<<<<<<<<<<
  *         if not status.is_ok():
  *             raise Exception(f"Get failed: {status.get_msg().decode()}")
 */
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_context_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 105, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_context_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 122, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 105, __pyx_L1_error)
+  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 122, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "cylon_armada/context_table.pyx":104
+  /* "cylon_armada/context_table.pyx":121
  *         """
  *         cdef shared_ptr[CRecordBatch] out
  *         cdef CStatus status = self.table_ptr.get().GetRow(             # <<<<<<<<<<<<<<
@@ -24440,7 +24651,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
 */
   __pyx_v_status = __pyx_v_self->table_ptr.get()->GetRow(__pyx_t_2, (&__pyx_v_out));
 
-  /* "cylon_armada/context_table.pyx":106
+  /* "cylon_armada/context_table.pyx":123
  *         cdef CStatus status = self.table_ptr.get().GetRow(
  *             context_id.encode(), &out)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -24450,7 +24661,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
   __pyx_t_3 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_3)) {
 
-    /* "cylon_armada/context_table.pyx":107
+    /* "cylon_armada/context_table.pyx":124
  *             context_id.encode(), &out)
  *         if not status.is_ok():
  *             raise Exception(f"Get failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -24458,9 +24669,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
  *             return None
 */
     __pyx_t_4 = NULL;
-    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 107, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 124, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Get_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 107, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Get_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 124, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __pyx_t_7 = 1;
@@ -24469,14 +24680,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
       __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 107, __pyx_L1_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 124, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
     __Pyx_Raise(__pyx_t_1, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 107, __pyx_L1_error)
+    __PYX_ERR(0, 124, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":106
+    /* "cylon_armada/context_table.pyx":123
  *         cdef CStatus status = self.table_ptr.get().GetRow(
  *             context_id.encode(), &out)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -24485,7 +24696,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
 */
   }
 
-  /* "cylon_armada/context_table.pyx":108
+  /* "cylon_armada/context_table.pyx":125
  *         if not status.is_ok():
  *             raise Exception(f"Get failed: {status.get_msg().decode()}")
  *         if not out.get():             # <<<<<<<<<<<<<<
@@ -24495,7 +24706,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
   __pyx_t_3 = (!(__pyx_v_out.get() != 0));
   if (__pyx_t_3) {
 
-    /* "cylon_armada/context_table.pyx":109
+    /* "cylon_armada/context_table.pyx":126
  *             raise Exception(f"Get failed: {status.get_msg().decode()}")
  *         if not out.get():
  *             return None             # <<<<<<<<<<<<<<
@@ -24506,7 +24717,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
     __pyx_r = Py_None; __Pyx_INCREF(Py_None);
     goto __pyx_L0;
 
-    /* "cylon_armada/context_table.pyx":108
+    /* "cylon_armada/context_table.pyx":125
  *         if not status.is_ok():
  *             raise Exception(f"Get failed: {status.get_msg().decode()}")
  *         if not out.get():             # <<<<<<<<<<<<<<
@@ -24515,7 +24726,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
 */
   }
 
-  /* "cylon_armada/context_table.pyx":110
+  /* "cylon_armada/context_table.pyx":127
  *         if not out.get():
  *             return None
  *         return pyarrow_wrap_batch(out)             # <<<<<<<<<<<<<<
@@ -24523,13 +24734,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
  *     def remove(self, str context_id not None):
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_batch(__pyx_v_out); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 110, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_batch(__pyx_v_out); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 127, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":94
+  /* "cylon_armada/context_table.pyx":111
  *             raise Exception(f"Put failed: {status.get_msg().decode()}")
  * 
  *     def get(self, str context_id not None):             # <<<<<<<<<<<<<<
@@ -24551,7 +24762,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4get(str
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":112
+/* "cylon_armada/context_table.pyx":129
  *         return pyarrow_wrap_batch(out)
  * 
  *     def remove(self, str context_id not None):             # <<<<<<<<<<<<<<
@@ -24599,32 +24810,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_context_id,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 112, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 129, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 112, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 129, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "remove", 0) < (0)) __PYX_ERR(0, 112, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "remove", 0) < (0)) __PYX_ERR(0, 129, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("remove", 1, 1, 1, i); __PYX_ERR(0, 112, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("remove", 1, 1, 1, i); __PYX_ERR(0, 129, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 112, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 129, __pyx_L3_error)
     }
     __pyx_v_context_id = ((PyObject*)values[0]);
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("remove", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 112, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("remove", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 129, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -24635,7 +24846,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context_id), (&PyUnicode_Type), 0, "context_id", 1))) __PYX_ERR(0, 112, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context_id), (&PyUnicode_Type), 0, "context_id", 1))) __PYX_ERR(0, 129, __pyx_L1_error)
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_context_id);
 
   /* function exit code */
@@ -24671,20 +24882,20 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("remove", 0);
 
-  /* "cylon_armada/context_table.pyx":118
+  /* "cylon_armada/context_table.pyx":135
  *             context_id: The context ID to remove.
  *         """
  *         cdef CStatus status = self.table_ptr.get().Remove(context_id.encode())             # <<<<<<<<<<<<<<
  *         if not status.is_ok():
  *             raise KeyError(f"Remove failed: {status.get_msg().decode()}")
 */
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_context_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 118, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_context_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 118, __pyx_L1_error)
+  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_status = __pyx_v_self->table_ptr.get()->Remove(__pyx_t_2);
 
-  /* "cylon_armada/context_table.pyx":119
+  /* "cylon_armada/context_table.pyx":136
  *         """
  *         cdef CStatus status = self.table_ptr.get().Remove(context_id.encode())
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -24694,7 +24905,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(
   __pyx_t_3 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_3)) {
 
-    /* "cylon_armada/context_table.pyx":120
+    /* "cylon_armada/context_table.pyx":137
  *         cdef CStatus status = self.table_ptr.get().Remove(context_id.encode())
  *         if not status.is_ok():
  *             raise KeyError(f"Remove failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -24702,9 +24913,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(
  *     def search(self, object query not None,
 */
     __pyx_t_4 = NULL;
-    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 120, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 137, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Remove_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 120, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Remove_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __pyx_t_7 = 1;
@@ -24713,14 +24924,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(
       __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_KeyError)), __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 120, __pyx_L1_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 137, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
     __Pyx_Raise(__pyx_t_1, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 120, __pyx_L1_error)
+    __PYX_ERR(0, 137, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":119
+    /* "cylon_armada/context_table.pyx":136
  *         """
  *         cdef CStatus status = self.table_ptr.get().Remove(context_id.encode())
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -24729,7 +24940,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(
 */
   }
 
-  /* "cylon_armada/context_table.pyx":112
+  /* "cylon_armada/context_table.pyx":129
  *         return pyarrow_wrap_batch(out)
  * 
  *     def remove(self, str context_id not None):             # <<<<<<<<<<<<<<
@@ -24753,7 +24964,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_6remove(
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":122
+/* "cylon_armada/context_table.pyx":139
  *             raise KeyError(f"Remove failed: {status.get_msg().decode()}")
  * 
  *     def search(self, object query not None,             # <<<<<<<<<<<<<<
@@ -24804,51 +25015,51 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_query,&__pyx_mstate_global->__pyx_n_u_threshold,&__pyx_mstate_global->__pyx_n_u_top_k,&__pyx_mstate_global->__pyx_n_u_workflow_id,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 122, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 139, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "search", 0) < (0)) __PYX_ERR(0, 122, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "search", 0) < (0)) __PYX_ERR(0, 139, __pyx_L3_error)
       if (!values[3]) values[3] = __Pyx_NewRef(((PyObject*)__pyx_mstate_global->__pyx_kp_u__6));
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("search", 0, 1, 4, i); __PYX_ERR(0, 122, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("search", 0, 1, 4, i); __PYX_ERR(0, 139, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 122, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 139, __pyx_L3_error)
         break;
         default: goto __pyx_L5_argtuple_error;
       }
@@ -24856,12 +25067,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
     }
     __pyx_v_query = values[0];
     if (values[1]) {
-      __pyx_v_threshold = __Pyx_PyFloat_AsFloat(values[1]); if (unlikely((__pyx_v_threshold == (float)-1) && PyErr_Occurred())) __PYX_ERR(0, 123, __pyx_L3_error)
+      __pyx_v_threshold = __Pyx_PyFloat_AsFloat(values[1]); if (unlikely((__pyx_v_threshold == (float)-1) && PyErr_Occurred())) __PYX_ERR(0, 140, __pyx_L3_error)
     } else {
       __pyx_v_threshold = ((float)0.85);
     }
     if (values[2]) {
-      __pyx_v_top_k = __Pyx_PyLong_As_int(values[2]); if (unlikely((__pyx_v_top_k == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 124, __pyx_L3_error)
+      __pyx_v_top_k = __Pyx_PyLong_As_int(values[2]); if (unlikely((__pyx_v_top_k == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 141, __pyx_L3_error)
     } else {
       __pyx_v_top_k = ((int)5);
     }
@@ -24869,7 +25080,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("search", 0, 1, 4, __pyx_nargs); __PYX_ERR(0, 122, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("search", 0, 1, 4, __pyx_nargs); __PYX_ERR(0, 139, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -24881,9 +25092,9 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return NULL;
   __pyx_L4_argument_unpacking_done:;
   if (unlikely(((PyObject *)__pyx_v_query) == Py_None)) {
-    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "query"); __PYX_ERR(0, 122, __pyx_L1_error)
+    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "query"); __PYX_ERR(0, 139, __pyx_L1_error)
   }
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_workflow_id), (&PyUnicode_Type), 1, "workflow_id", 1))) __PYX_ERR(0, 125, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_workflow_id), (&PyUnicode_Type), 1, "workflow_id", 1))) __PYX_ERR(0, 142, __pyx_L1_error)
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_query, __pyx_v_threshold, __pyx_v_top_k, __pyx_v_workflow_id);
 
   /* function exit code */
@@ -24931,7 +25142,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
   __Pyx_RefNannySetupContext("search", 0);
   __Pyx_INCREF(__pyx_v_query);
 
-  /* "cylon_armada/context_table.pyx":138
+  /* "cylon_armada/context_table.pyx":155
  *             sorted by descending similarity.
  *         """
  *         query = np.ascontiguousarray(query, dtype=np.float32).ravel()             # <<<<<<<<<<<<<<
@@ -24939,14 +25150,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
  *             raise ValueError("query must be a 1-D array")
 */
   __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 155, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_ascontiguousarray); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_ascontiguousarray); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 155, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 155, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 155, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __pyx_t_8 = 1;
@@ -24963,15 +25174,15 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_v_query};
-    __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 138, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 155, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_7, __pyx_t_5, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 138, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_7, __pyx_t_5, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 155, __pyx_L1_error)
     __pyx_t_3 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_6, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_5);
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 138, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 155, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
   }
   __pyx_t_2 = __pyx_t_3;
@@ -24982,26 +25193,26 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
     __pyx_t_1 = __Pyx_PyObject_FastCallMethod((PyObject*)__pyx_mstate_global->__pyx_n_u_ravel, __pyx_callargs+__pyx_t_8, (1-__pyx_t_8) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 138, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 155, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __Pyx_DECREF_SET(__pyx_v_query, __pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "cylon_armada/context_table.pyx":139
+  /* "cylon_armada/context_table.pyx":156
  *         """
  *         query = np.ascontiguousarray(query, dtype=np.float32).ravel()
  *         if query.ndim != 1:             # <<<<<<<<<<<<<<
  *             raise ValueError("query must be a 1-D array")
  *         cdef int dim = len(query)
 */
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_query, __pyx_mstate_global->__pyx_n_u_ndim); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_query, __pyx_mstate_global->__pyx_n_u_ndim); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 156, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_9 = (__Pyx_PyLong_BoolNeObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0)); if (unlikely((__pyx_t_9 < 0))) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_9 = (__Pyx_PyLong_BoolNeObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0)); if (unlikely((__pyx_t_9 < 0))) __PYX_ERR(0, 156, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   if (unlikely(__pyx_t_9)) {
 
-    /* "cylon_armada/context_table.pyx":140
+    /* "cylon_armada/context_table.pyx":157
  *         query = np.ascontiguousarray(query, dtype=np.float32).ravel()
  *         if query.ndim != 1:
  *             raise ValueError("query must be a 1-D array")             # <<<<<<<<<<<<<<
@@ -25014,14 +25225,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
       PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_query_must_be_a_1_D_array};
       __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 140, __pyx_L1_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 157, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
     __Pyx_Raise(__pyx_t_1, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 140, __pyx_L1_error)
+    __PYX_ERR(0, 157, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":139
+    /* "cylon_armada/context_table.pyx":156
  *         """
  *         query = np.ascontiguousarray(query, dtype=np.float32).ravel()
  *         if query.ndim != 1:             # <<<<<<<<<<<<<<
@@ -25030,33 +25241,33 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
 */
   }
 
-  /* "cylon_armada/context_table.pyx":141
+  /* "cylon_armada/context_table.pyx":158
  *         if query.ndim != 1:
  *             raise ValueError("query must be a 1-D array")
  *         cdef int dim = len(query)             # <<<<<<<<<<<<<<
  *         cdef const float* q_ptr = <const float*> (<unsigned long long> query.ctypes.data)
  *         cdef string wf = workflow_id.encode()
 */
-  __pyx_t_10 = PyObject_Length(__pyx_v_query); if (unlikely(__pyx_t_10 == ((Py_ssize_t)-1))) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_10 = PyObject_Length(__pyx_v_query); if (unlikely(__pyx_t_10 == ((Py_ssize_t)-1))) __PYX_ERR(0, 158, __pyx_L1_error)
   __pyx_v_dim = __pyx_t_10;
 
-  /* "cylon_armada/context_table.pyx":142
+  /* "cylon_armada/context_table.pyx":159
  *             raise ValueError("query must be a 1-D array")
  *         cdef int dim = len(query)
  *         cdef const float* q_ptr = <const float*> (<unsigned long long> query.ctypes.data)             # <<<<<<<<<<<<<<
  *         cdef string wf = workflow_id.encode()
  * 
 */
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_query, __pyx_mstate_global->__pyx_n_u_ctypes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_query, __pyx_mstate_global->__pyx_n_u_ctypes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 159, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_data); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_data); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 159, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_11 = __Pyx_PyLong_As_unsigned_PY_LONG_LONG(__pyx_t_3); if (unlikely((__pyx_t_11 == (unsigned PY_LONG_LONG)-1) && PyErr_Occurred())) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_11 = __Pyx_PyLong_As_unsigned_PY_LONG_LONG(__pyx_t_3); if (unlikely((__pyx_t_11 == (unsigned PY_LONG_LONG)-1) && PyErr_Occurred())) __PYX_ERR(0, 159, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_v_q_ptr = ((float const *)((unsigned PY_LONG_LONG)__pyx_t_11));
 
-  /* "cylon_armada/context_table.pyx":143
+  /* "cylon_armada/context_table.pyx":160
  *         cdef int dim = len(query)
  *         cdef const float* q_ptr = <const float*> (<unsigned long long> query.ctypes.data)
  *         cdef string wf = workflow_id.encode()             # <<<<<<<<<<<<<<
@@ -25065,15 +25276,15 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
 */
   if (unlikely(__pyx_v_workflow_id == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 143, __pyx_L1_error)
+    __PYX_ERR(0, 160, __pyx_L1_error)
   }
-  __pyx_t_3 = PyUnicode_AsEncodedString(__pyx_v_workflow_id, NULL, NULL); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_3 = PyUnicode_AsEncodedString(__pyx_v_workflow_id, NULL, NULL); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 160, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_12 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_3); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_12 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_3); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 160, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_v_wf = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_12);
 
-  /* "cylon_armada/context_table.pyx":145
+  /* "cylon_armada/context_table.pyx":162
  *         cdef string wf = workflow_id.encode()
  * 
  *         cdef vector[CSearchResult] results = self.table_ptr.get().Search(             # <<<<<<<<<<<<<<
@@ -25082,7 +25293,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
 */
   __pyx_v_results = __pyx_v_self->table_ptr.get()->Search(__pyx_v_q_ptr, __pyx_v_dim, __pyx_v_threshold, __pyx_v_top_k, __pyx_v_wf);
 
-  /* "cylon_armada/context_table.pyx":149
+  /* "cylon_armada/context_table.pyx":166
  *             threshold, top_k, wf)
  * 
  *         return [{"index": r.index, "similarity": r.similarity} for r in results]             # <<<<<<<<<<<<<<
@@ -25091,23 +25302,23 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
 */
   __Pyx_XDECREF(__pyx_r);
   { /* enter inner scope */
-    __pyx_t_3 = PyList_New(0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 149, __pyx_L1_error)
+    __pyx_t_3 = PyList_New(0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 166, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __pyx_t_13 = __pyx_v_results.begin();
     for (; __pyx_t_13 != __pyx_v_results.end(); ++__pyx_t_13) {
       __pyx_t_14 = *__pyx_t_13;
       __pyx_7genexpr__pyx_v_r = __pyx_t_14;
-      __pyx_t_1 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L1_error)
+      __pyx_t_1 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 166, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
-      __pyx_t_2 = __Pyx_PyLong_From_int64_t(__pyx_7genexpr__pyx_v_r.index); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 149, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_PyLong_From_int64_t(__pyx_7genexpr__pyx_v_r.index); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 166, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_index, __pyx_t_2) < (0)) __PYX_ERR(0, 149, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_index, __pyx_t_2) < (0)) __PYX_ERR(0, 166, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_t_2 = PyFloat_FromDouble(__pyx_7genexpr__pyx_v_r.similarity); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 149, __pyx_L1_error)
+      __pyx_t_2 = PyFloat_FromDouble(__pyx_7genexpr__pyx_v_r.similarity); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 166, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_similarity, __pyx_t_2) < (0)) __PYX_ERR(0, 149, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_similarity, __pyx_t_2) < (0)) __PYX_ERR(0, 166, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      if (unlikely(__Pyx_ListComp_Append(__pyx_t_3, (PyObject*)__pyx_t_1))) __PYX_ERR(0, 149, __pyx_L1_error)
+      if (unlikely(__Pyx_ListComp_Append(__pyx_t_3, (PyObject*)__pyx_t_1))) __PYX_ERR(0, 166, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     }
   } /* exit inner scope */
@@ -25115,7 +25326,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
   __pyx_t_3 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":122
+  /* "cylon_armada/context_table.pyx":139
  *             raise KeyError(f"Remove failed: {status.get_msg().decode()}")
  * 
  *     def search(self, object query not None,             # <<<<<<<<<<<<<<
@@ -25141,7 +25352,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_8search(
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":151
+/* "cylon_armada/context_table.pyx":168
  *         return [{"index": r.index, "similarity": r.similarity} for r in results]
  * 
  *     def get_workflow(self, str workflow_id not None):             # <<<<<<<<<<<<<<
@@ -25189,32 +25400,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_workflow_id,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 151, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 168, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 151, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 168, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "get_workflow", 0) < (0)) __PYX_ERR(0, 151, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "get_workflow", 0) < (0)) __PYX_ERR(0, 168, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("get_workflow", 1, 1, 1, i); __PYX_ERR(0, 151, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("get_workflow", 1, 1, 1, i); __PYX_ERR(0, 168, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 151, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 168, __pyx_L3_error)
     }
     __pyx_v_workflow_id = ((PyObject*)values[0]);
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("get_workflow", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 151, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("get_workflow", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 168, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -25225,7 +25436,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_workflow_id), (&PyUnicode_Type), 0, "workflow_id", 1))) __PYX_ERR(0, 151, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_workflow_id), (&PyUnicode_Type), 0, "workflow_id", 1))) __PYX_ERR(0, 168, __pyx_L1_error)
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_workflow(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_workflow_id);
 
   /* function exit code */
@@ -25257,19 +25468,19 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_wo
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("get_workflow", 0);
 
-  /* "cylon_armada/context_table.pyx":161
+  /* "cylon_armada/context_table.pyx":178
  *         """
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().GetWorkflow(
  *             workflow_id.encode())             # <<<<<<<<<<<<<<
  *         if not batch.get():
  *             return None
 */
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_workflow_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_workflow_id, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 178, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 178, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "cylon_armada/context_table.pyx":160
+  /* "cylon_armada/context_table.pyx":177
  *             A pyarrow.RecordBatch with matching rows.
  *         """
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().GetWorkflow(             # <<<<<<<<<<<<<<
@@ -25278,7 +25489,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_wo
 */
   __pyx_v_batch = __pyx_v_self->table_ptr.get()->GetWorkflow(__pyx_t_2);
 
-  /* "cylon_armada/context_table.pyx":162
+  /* "cylon_armada/context_table.pyx":179
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().GetWorkflow(
  *             workflow_id.encode())
  *         if not batch.get():             # <<<<<<<<<<<<<<
@@ -25288,7 +25499,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_wo
   __pyx_t_3 = (!(__pyx_v_batch.get() != 0));
   if (__pyx_t_3) {
 
-    /* "cylon_armada/context_table.pyx":163
+    /* "cylon_armada/context_table.pyx":180
  *             workflow_id.encode())
  *         if not batch.get():
  *             return None             # <<<<<<<<<<<<<<
@@ -25299,7 +25510,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_wo
     __pyx_r = Py_None; __Pyx_INCREF(Py_None);
     goto __pyx_L0;
 
-    /* "cylon_armada/context_table.pyx":162
+    /* "cylon_armada/context_table.pyx":179
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().GetWorkflow(
  *             workflow_id.encode())
  *         if not batch.get():             # <<<<<<<<<<<<<<
@@ -25308,7 +25519,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_wo
 */
   }
 
-  /* "cylon_armada/context_table.pyx":164
+  /* "cylon_armada/context_table.pyx":181
  *         if not batch.get():
  *             return None
  *         return pyarrow_wrap_batch(batch)             # <<<<<<<<<<<<<<
@@ -25316,13 +25527,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_wo
  *     def compact(self):
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_batch(__pyx_v_batch); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 164, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_batch(__pyx_v_batch); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 181, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":151
+  /* "cylon_armada/context_table.pyx":168
  *         return [{"index": r.index, "similarity": r.similarity} for r in results]
  * 
  *     def get_workflow(self, str workflow_id not None):             # <<<<<<<<<<<<<<
@@ -25341,7 +25552,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10get_wo
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":166
+/* "cylon_armada/context_table.pyx":183
  *         return pyarrow_wrap_batch(batch)
  * 
  *     def compact(self):             # <<<<<<<<<<<<<<
@@ -25407,7 +25618,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_12compac
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("compact", 0);
 
-  /* "cylon_armada/context_table.pyx":168
+  /* "cylon_armada/context_table.pyx":185
  *     def compact(self):
  *         """Remove tombstoned rows and rebuild the batch. O(n)."""
  *         cdef CStatus status = self.table_ptr.get().Compact()             # <<<<<<<<<<<<<<
@@ -25416,7 +25627,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_12compac
 */
   __pyx_v_status = __pyx_v_self->table_ptr.get()->Compact();
 
-  /* "cylon_armada/context_table.pyx":169
+  /* "cylon_armada/context_table.pyx":186
  *         """Remove tombstoned rows and rebuild the batch. O(n)."""
  *         cdef CStatus status = self.table_ptr.get().Compact()
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -25426,7 +25637,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_12compac
   __pyx_t_1 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_1)) {
 
-    /* "cylon_armada/context_table.pyx":170
+    /* "cylon_armada/context_table.pyx":187
  *         cdef CStatus status = self.table_ptr.get().Compact()
  *         if not status.is_ok():
  *             raise Exception(f"Compact failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -25434,9 +25645,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_12compac
  *     def to_ipc(self):
 */
     __pyx_t_3 = NULL;
-    __pyx_t_4 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __pyx_t_4 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 187, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
-    __pyx_t_5 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Compact_failed, __pyx_t_4); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Compact_failed, __pyx_t_4); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 187, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
     __pyx_t_6 = 1;
@@ -25445,14 +25656,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_12compac
       __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 170, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 187, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_Raise(__pyx_t_2, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __PYX_ERR(0, 170, __pyx_L1_error)
+    __PYX_ERR(0, 187, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":169
+    /* "cylon_armada/context_table.pyx":186
  *         """Remove tombstoned rows and rebuild the batch. O(n)."""
  *         cdef CStatus status = self.table_ptr.get().Compact()
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -25461,7 +25672,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_12compac
 */
   }
 
-  /* "cylon_armada/context_table.pyx":166
+  /* "cylon_armada/context_table.pyx":183
  *         return pyarrow_wrap_batch(batch)
  * 
  *     def compact(self):             # <<<<<<<<<<<<<<
@@ -25485,7 +25696,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_12compac
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":172
+/* "cylon_armada/context_table.pyx":189
  *             raise Exception(f"Compact failed: {status.get_msg().decode()}")
  * 
  *     def to_ipc(self):             # <<<<<<<<<<<<<<
@@ -25552,7 +25763,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("to_ipc", 0);
 
-  /* "cylon_armada/context_table.pyx":182
+  /* "cylon_armada/context_table.pyx":199
  *         """
  *         cdef shared_ptr[CBuffer] buf
  *         cdef CStatus status = self.table_ptr.get().ToIpcBuffer(&buf)             # <<<<<<<<<<<<<<
@@ -25561,7 +25772,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
 */
   __pyx_v_status = __pyx_v_self->table_ptr.get()->ToIpcBuffer((&__pyx_v_buf));
 
-  /* "cylon_armada/context_table.pyx":183
+  /* "cylon_armada/context_table.pyx":200
  *         cdef shared_ptr[CBuffer] buf
  *         cdef CStatus status = self.table_ptr.get().ToIpcBuffer(&buf)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -25571,7 +25782,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
   __pyx_t_1 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_1)) {
 
-    /* "cylon_armada/context_table.pyx":184
+    /* "cylon_armada/context_table.pyx":201
  *         cdef CStatus status = self.table_ptr.get().ToIpcBuffer(&buf)
  *         if not status.is_ok():
  *             raise Exception(f"ToIpc failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -25579,9 +25790,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
  * 
 */
     __pyx_t_3 = NULL;
-    __pyx_t_4 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 184, __pyx_L1_error)
+    __pyx_t_4 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 201, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
-    __pyx_t_5 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_ToIpc_failed, __pyx_t_4); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 184, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_ToIpc_failed, __pyx_t_4); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 201, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
     __pyx_t_6 = 1;
@@ -25590,14 +25801,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
       __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 184, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 201, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_Raise(__pyx_t_2, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __PYX_ERR(0, 184, __pyx_L1_error)
+    __PYX_ERR(0, 201, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":183
+    /* "cylon_armada/context_table.pyx":200
  *         cdef shared_ptr[CBuffer] buf
  *         cdef CStatus status = self.table_ptr.get().ToIpcBuffer(&buf)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -25606,7 +25817,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
 */
   }
 
-  /* "cylon_armada/context_table.pyx":185
+  /* "cylon_armada/context_table.pyx":202
  *         if not status.is_ok():
  *             raise Exception(f"ToIpc failed: {status.get_msg().decode()}")
  *         return pyarrow_wrap_buffer(buf)             # <<<<<<<<<<<<<<
@@ -25614,13 +25825,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
  *     def to_ipc_into(self, scratch not None):
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_2 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_buffer(__pyx_v_buf); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 185, __pyx_L1_error)
+  __pyx_t_2 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_buffer(__pyx_v_buf); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 202, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_r = __pyx_t_2;
   __pyx_t_2 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":172
+  /* "cylon_armada/context_table.pyx":189
  *             raise Exception(f"Compact failed: {status.get_msg().decode()}")
  * 
  *     def to_ipc(self):             # <<<<<<<<<<<<<<
@@ -25642,7 +25853,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_14to_ipc
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":187
+/* "cylon_armada/context_table.pyx":204
  *         return pyarrow_wrap_buffer(buf)
  * 
  *     def to_ipc_into(self, scratch not None):             # <<<<<<<<<<<<<<
@@ -25690,32 +25901,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_scratch,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 187, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 204, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 187, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 204, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "to_ipc_into", 0) < (0)) __PYX_ERR(0, 187, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "to_ipc_into", 0) < (0)) __PYX_ERR(0, 204, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("to_ipc_into", 1, 1, 1, i); __PYX_ERR(0, 187, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("to_ipc_into", 1, 1, 1, i); __PYX_ERR(0, 204, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 187, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 204, __pyx_L3_error)
     }
     __pyx_v_scratch = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("to_ipc_into", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 187, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("to_ipc_into", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 204, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -25727,7 +25938,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return NULL;
   __pyx_L4_argument_unpacking_done:;
   if (unlikely(((PyObject *)__pyx_v_scratch) == Py_None)) {
-    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "scratch"); __PYX_ERR(0, 187, __pyx_L1_error)
+    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "scratch"); __PYX_ERR(0, 204, __pyx_L1_error)
   }
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc_into(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_scratch);
 
@@ -25766,17 +25977,17 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("to_ipc_into", 0);
 
-  /* "cylon_armada/context_table.pyx":199
+  /* "cylon_armada/context_table.pyx":216
  *         ContextTable analog of arrow_ipc's FixedSizeBufferWriter reuse.
  *         """
  *         cdef shared_ptr[CBuffer] cbuf = pyarrow_unwrap_buffer(scratch)             # <<<<<<<<<<<<<<
  *         cdef int64_t size = 0
  *         cdef CStatus status = self.table_ptr.get().ToIpcInto(cbuf, &size)
 */
-  __pyx_t_1 = __pyx_f_7pyarrow_3lib_pyarrow_unwrap_buffer(__pyx_v_scratch); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 199, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_7pyarrow_3lib_pyarrow_unwrap_buffer(__pyx_v_scratch); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 216, __pyx_L1_error)
   __pyx_v_cbuf = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_1);
 
-  /* "cylon_armada/context_table.pyx":200
+  /* "cylon_armada/context_table.pyx":217
  *         """
  *         cdef shared_ptr[CBuffer] cbuf = pyarrow_unwrap_buffer(scratch)
  *         cdef int64_t size = 0             # <<<<<<<<<<<<<<
@@ -25785,7 +25996,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
 */
   __pyx_v_size = 0;
 
-  /* "cylon_armada/context_table.pyx":201
+  /* "cylon_armada/context_table.pyx":218
  *         cdef shared_ptr[CBuffer] cbuf = pyarrow_unwrap_buffer(scratch)
  *         cdef int64_t size = 0
  *         cdef CStatus status = self.table_ptr.get().ToIpcInto(cbuf, &size)             # <<<<<<<<<<<<<<
@@ -25794,7 +26005,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
 */
   __pyx_v_status = __pyx_v_self->table_ptr.get()->ToIpcInto(__pyx_v_cbuf, (&__pyx_v_size));
 
-  /* "cylon_armada/context_table.pyx":202
+  /* "cylon_armada/context_table.pyx":219
  *         cdef int64_t size = 0
  *         cdef CStatus status = self.table_ptr.get().ToIpcInto(cbuf, &size)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -25804,7 +26015,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
   __pyx_t_2 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_2)) {
 
-    /* "cylon_armada/context_table.pyx":203
+    /* "cylon_armada/context_table.pyx":220
  *         cdef CStatus status = self.table_ptr.get().ToIpcInto(cbuf, &size)
  *         if not status.is_ok():
  *             raise Exception(f"ToIpcInto failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -25812,9 +26023,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
  * 
 */
     __pyx_t_4 = NULL;
-    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 203, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 220, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_ToIpcInto_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 203, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_ToIpcInto_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 220, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __pyx_t_7 = 1;
@@ -25823,14 +26034,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
       __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 203, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 220, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
     }
     __Pyx_Raise(__pyx_t_3, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __PYX_ERR(0, 203, __pyx_L1_error)
+    __PYX_ERR(0, 220, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":202
+    /* "cylon_armada/context_table.pyx":219
  *         cdef int64_t size = 0
  *         cdef CStatus status = self.table_ptr.get().ToIpcInto(cbuf, &size)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -25839,7 +26050,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
 */
   }
 
-  /* "cylon_armada/context_table.pyx":204
+  /* "cylon_armada/context_table.pyx":221
  *         if not status.is_ok():
  *             raise Exception(f"ToIpcInto failed: {status.get_msg().decode()}")
  *         return scratch             # <<<<<<<<<<<<<<
@@ -25851,7 +26062,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
   __pyx_r = __pyx_v_scratch;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":187
+  /* "cylon_armada/context_table.pyx":204
  *         return pyarrow_wrap_buffer(buf)
  * 
  *     def to_ipc_into(self, scratch not None):             # <<<<<<<<<<<<<<
@@ -25873,7 +26084,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_16to_ipc
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":206
+/* "cylon_armada/context_table.pyx":223
  *         return scratch
  * 
  *     @staticmethod             # <<<<<<<<<<<<<<
@@ -25921,32 +26132,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 206, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 223, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 206, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 223, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "from_ipc", 0) < (0)) __PYX_ERR(0, 206, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "from_ipc", 0) < (0)) __PYX_ERR(0, 223, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("from_ipc", 1, 1, 1, i); __PYX_ERR(0, 206, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("from_ipc", 1, 1, 1, i); __PYX_ERR(0, 223, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 206, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 223, __pyx_L3_error)
     }
     __pyx_v_data = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("from_ipc", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 206, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("from_ipc", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 223, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -25958,7 +26169,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return NULL;
   __pyx_L4_argument_unpacking_done:;
   if (unlikely(((PyObject *)__pyx_v_data) == Py_None)) {
-    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "data"); __PYX_ERR(0, 207, __pyx_L1_error)
+    PyErr_Format(PyExc_TypeError, "Argument '%.200s' must not be None", "data"); __PYX_ERR(0, 224, __pyx_L1_error)
   }
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_ipc(__pyx_v_data);
 
@@ -26003,33 +26214,33 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("from_ipc", 0);
 
-  /* "cylon_armada/context_table.pyx":223
+  /* "cylon_armada/context_table.pyx":240
  *         cdef int64_t size
  * 
  *         if isinstance(data, pa.Buffer):             # <<<<<<<<<<<<<<
  *             # Zero-copy: hold the Arrow buffer by reference (no defensive copy).
  *             # Safe because the ContextTable keeps it alive via Arrow's shared_ptr.
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_pa); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 223, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_pa); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 240, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_Buffer); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 223, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_Buffer); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 240, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_3 = PyObject_IsInstance(__pyx_v_data, __pyx_t_2); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 223, __pyx_L1_error)
+  __pyx_t_3 = PyObject_IsInstance(__pyx_v_data, __pyx_t_2); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 240, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   if (__pyx_t_3) {
 
-    /* "cylon_armada/context_table.pyx":226
+    /* "cylon_armada/context_table.pyx":243
  *             # Zero-copy: hold the Arrow buffer by reference (no defensive copy).
  *             # Safe because the ContextTable keeps it alive via Arrow's shared_ptr.
  *             cbuf = pyarrow_unwrap_buffer(data)             # <<<<<<<<<<<<<<
  *             status = CContextTable.MakeFromIpcBuffer(cbuf, &c_table)
  *         else:
 */
-    __pyx_t_4 = __pyx_f_7pyarrow_3lib_pyarrow_unwrap_buffer(__pyx_v_data); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 226, __pyx_L1_error)
+    __pyx_t_4 = __pyx_f_7pyarrow_3lib_pyarrow_unwrap_buffer(__pyx_v_data); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 243, __pyx_L1_error)
     __pyx_v_cbuf = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_4);
 
-    /* "cylon_armada/context_table.pyx":227
+    /* "cylon_armada/context_table.pyx":244
  *             # Safe because the ContextTable keeps it alive via Arrow's shared_ptr.
  *             cbuf = pyarrow_unwrap_buffer(data)
  *             status = CContextTable.MakeFromIpcBuffer(cbuf, &c_table)             # <<<<<<<<<<<<<<
@@ -26038,7 +26249,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
 */
     __pyx_v_status = cylon::context::ContextTable::MakeFromIpcBuffer(__pyx_v_cbuf, (&__pyx_v_c_table));
 
-    /* "cylon_armada/context_table.pyx":223
+    /* "cylon_armada/context_table.pyx":240
  *         cdef int64_t size
  * 
  *         if isinstance(data, pa.Buffer):             # <<<<<<<<<<<<<<
@@ -26048,7 +26259,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
     goto __pyx_L3;
   }
 
-  /* "cylon_armada/context_table.pyx":231
+  /* "cylon_armada/context_table.pyx":248
  *             # bytes / memoryview: the source may be freed, so MakeFromIpc copies.
  *             # Normalize to unsigned-char format so the typed memoryview matches.
  *             view = memoryview(data).cast('B')             # <<<<<<<<<<<<<<
@@ -26056,7 +26267,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
  *             if size == 0:
 */
   /*else*/ {
-    __pyx_t_5 = PyMemoryView_FromObject(__pyx_v_data); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 231, __pyx_L1_error)
+    __pyx_t_5 = PyMemoryView_FromObject(__pyx_v_data); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 248, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
     __pyx_t_1 = __pyx_t_5;
     __Pyx_INCREF(__pyx_t_1);
@@ -26066,16 +26277,16 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
       __pyx_t_2 = __Pyx_PyObject_FastCallMethod((PyObject*)__pyx_mstate_global->__pyx_n_u_cast, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 231, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 248, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
-    __pyx_t_7 = __Pyx_PyObject_to_MemoryviewSlice_ds_nn_uint8_t__const__(__pyx_t_2, 0); if (unlikely(!__pyx_t_7.memview)) __PYX_ERR(0, 231, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_PyObject_to_MemoryviewSlice_ds_nn_uint8_t__const__(__pyx_t_2, 0); if (unlikely(!__pyx_t_7.memview)) __PYX_ERR(0, 248, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __pyx_v_view = __pyx_t_7;
     __pyx_t_7.memview = NULL;
     __pyx_t_7.data = NULL;
 
-    /* "cylon_armada/context_table.pyx":232
+    /* "cylon_armada/context_table.pyx":249
  *             # Normalize to unsigned-char format so the typed memoryview matches.
  *             view = memoryview(data).cast('B')
  *             size = view.shape[0]             # <<<<<<<<<<<<<<
@@ -26084,7 +26295,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
 */
     __pyx_v_size = (__pyx_v_view.shape[0]);
 
-    /* "cylon_armada/context_table.pyx":233
+    /* "cylon_armada/context_table.pyx":250
  *             view = memoryview(data).cast('B')
  *             size = view.shape[0]
  *             if size == 0:             # <<<<<<<<<<<<<<
@@ -26094,7 +26305,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
     __pyx_t_3 = (__pyx_v_size == 0);
     if (unlikely(__pyx_t_3)) {
 
-      /* "cylon_armada/context_table.pyx":234
+      /* "cylon_armada/context_table.pyx":251
  *             size = view.shape[0]
  *             if size == 0:
  *                 raise Exception("FromIpc failed: empty buffer")             # <<<<<<<<<<<<<<
@@ -26107,14 +26318,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
         PyObject *__pyx_callargs[2] = {__pyx_t_5, __pyx_mstate_global->__pyx_kp_u_FromIpc_failed_empty_buffer};
         __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
         __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
-        if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 234, __pyx_L1_error)
+        if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 251, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_2);
       }
       __Pyx_Raise(__pyx_t_2, 0, 0, 0);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __PYX_ERR(0, 234, __pyx_L1_error)
+      __PYX_ERR(0, 251, __pyx_L1_error)
 
-      /* "cylon_armada/context_table.pyx":233
+      /* "cylon_armada/context_table.pyx":250
  *             view = memoryview(data).cast('B')
  *             size = view.shape[0]
  *             if size == 0:             # <<<<<<<<<<<<<<
@@ -26123,7 +26334,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
 */
     }
 
-    /* "cylon_armada/context_table.pyx":235
+    /* "cylon_armada/context_table.pyx":252
  *             if size == 0:
  *                 raise Exception("FromIpc failed: empty buffer")
  *             status = CContextTable.MakeFromIpc(&view[0], size, &c_table)             # <<<<<<<<<<<<<<
@@ -26138,13 +26349,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
     } else if (unlikely(__pyx_t_8 >= __pyx_v_view.shape[0])) __pyx_t_9 = 0;
     if (unlikely(__pyx_t_9 != -1)) {
       __Pyx_RaiseBufferIndexError(__pyx_t_9);
-      __PYX_ERR(0, 235, __pyx_L1_error)
+      __PYX_ERR(0, 252, __pyx_L1_error)
     }
     __pyx_v_status = cylon::context::ContextTable::MakeFromIpc((&(*((uint8_t const  *) ( /* dim=0 */ (__pyx_v_view.data + __pyx_t_8 * __pyx_v_view.strides[0]) )))), __pyx_v_size, (&__pyx_v_c_table));
   }
   __pyx_L3:;
 
-  /* "cylon_armada/context_table.pyx":236
+  /* "cylon_armada/context_table.pyx":253
  *                 raise Exception("FromIpc failed: empty buffer")
  *             status = CContextTable.MakeFromIpc(&view[0], size, &c_table)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -26154,7 +26365,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
   __pyx_t_3 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_3)) {
 
-    /* "cylon_armada/context_table.pyx":237
+    /* "cylon_armada/context_table.pyx":254
  *             status = CContextTable.MakeFromIpc(&view[0], size, &c_table)
  *         if not status.is_ok():
  *             raise Exception(f"FromIpc failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -26162,9 +26373,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
  *         cdef ContextTable table = ContextTable.__new__(
 */
     __pyx_t_5 = NULL;
-    __pyx_t_1 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 237, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 254, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_10 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_FromIpc_failed, __pyx_t_1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 237, __pyx_L1_error)
+    __pyx_t_10 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_FromIpc_failed, __pyx_t_1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 254, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_10);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     __pyx_t_6 = 1;
@@ -26173,14 +26384,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
       __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
       __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 237, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 254, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_Raise(__pyx_t_2, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __PYX_ERR(0, 237, __pyx_L1_error)
+    __PYX_ERR(0, 254, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":236
+    /* "cylon_armada/context_table.pyx":253
  *                 raise Exception("FromIpc failed: empty buffer")
  *             status = CContextTable.MakeFromIpc(&view[0], size, &c_table)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -26189,35 +26400,35 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
 */
   }
 
-  /* "cylon_armada/context_table.pyx":240
+  /* "cylon_armada/context_table.pyx":257
  * 
  *         cdef ContextTable table = ContextTable.__new__(
  *             ContextTable, c_table.get().EmbeddingDim())             # <<<<<<<<<<<<<<
  *         table.table_ptr = c_table
  *         return table
 */
-  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_v_c_table.get()->EmbeddingDim()); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 240, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_v_c_table.get()->EmbeddingDim()); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 257, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
 
-  /* "cylon_armada/context_table.pyx":239
+  /* "cylon_armada/context_table.pyx":256
  *             raise Exception(f"FromIpc failed: {status.get_msg().decode()}")
  * 
  *         cdef ContextTable table = ContextTable.__new__(             # <<<<<<<<<<<<<<
  *             ContextTable, c_table.get().EmbeddingDim())
  *         table.table_ptr = c_table
 */
-  __pyx_t_10 = PyTuple_New(1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 239, __pyx_L1_error)
+  __pyx_t_10 = PyTuple_New(1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 256, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_10);
   __Pyx_GIVEREF(__pyx_t_2);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 0, __pyx_t_2) != (0)) __PYX_ERR(0, 239, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 0, __pyx_t_2) != (0)) __PYX_ERR(0, 256, __pyx_L1_error);
   __pyx_t_2 = 0;
-  __pyx_t_2 = ((PyObject *)__pyx_tp_new_12cylon_armada_13context_table_ContextTable(((PyTypeObject *)__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable), __pyx_t_10, NULL)); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 239, __pyx_L1_error)
+  __pyx_t_2 = ((PyObject *)__pyx_tp_new_12cylon_armada_13context_table_ContextTable(((PyTypeObject *)__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable), __pyx_t_10, NULL)); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 256, __pyx_L1_error)
   __Pyx_GOTREF((PyObject *)__pyx_t_2);
   __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
   __pyx_v_table = ((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "cylon_armada/context_table.pyx":241
+  /* "cylon_armada/context_table.pyx":258
  *         cdef ContextTable table = ContextTable.__new__(
  *             ContextTable, c_table.get().EmbeddingDim())
  *         table.table_ptr = c_table             # <<<<<<<<<<<<<<
@@ -26226,7 +26437,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
 */
   __pyx_v_table->table_ptr = __pyx_v_c_table;
 
-  /* "cylon_armada/context_table.pyx":242
+  /* "cylon_armada/context_table.pyx":259
  *             ContextTable, c_table.get().EmbeddingDim())
  *         table.table_ptr = c_table
  *         return table             # <<<<<<<<<<<<<<
@@ -26238,7 +26449,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
   __pyx_r = ((PyObject *)__pyx_v_table);
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":206
+  /* "cylon_armada/context_table.pyx":223
  *         return scratch
  * 
  *     @staticmethod             # <<<<<<<<<<<<<<
@@ -26263,7 +26474,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_18from_i
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":244
+/* "cylon_armada/context_table.pyx":261
  *         return table
  * 
  *     def to_arrow(self):             # <<<<<<<<<<<<<<
@@ -26325,7 +26536,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_20to_arr
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("to_arrow", 0);
 
-  /* "cylon_armada/context_table.pyx":250
+  /* "cylon_armada/context_table.pyx":267
  *             pyarrow.RecordBatch (includes tombstoned rows).
  *         """
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().Batch()             # <<<<<<<<<<<<<<
@@ -26334,7 +26545,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_20to_arr
 */
   __pyx_v_batch = __pyx_v_self->table_ptr.get()->Batch();
 
-  /* "cylon_armada/context_table.pyx":251
+  /* "cylon_armada/context_table.pyx":268
  *         """
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().Batch()
  *         if not batch.get():             # <<<<<<<<<<<<<<
@@ -26344,7 +26555,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_20to_arr
   __pyx_t_1 = (!(__pyx_v_batch.get() != 0));
   if (__pyx_t_1) {
 
-    /* "cylon_armada/context_table.pyx":252
+    /* "cylon_armada/context_table.pyx":269
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().Batch()
  *         if not batch.get():
  *             return None             # <<<<<<<<<<<<<<
@@ -26355,7 +26566,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_20to_arr
     __pyx_r = Py_None; __Pyx_INCREF(Py_None);
     goto __pyx_L0;
 
-    /* "cylon_armada/context_table.pyx":251
+    /* "cylon_armada/context_table.pyx":268
  *         """
  *         cdef shared_ptr[CRecordBatch] batch = self.table_ptr.get().Batch()
  *         if not batch.get():             # <<<<<<<<<<<<<<
@@ -26364,7 +26575,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_20to_arr
 */
   }
 
-  /* "cylon_armada/context_table.pyx":253
+  /* "cylon_armada/context_table.pyx":270
  *         if not batch.get():
  *             return None
  *         return pyarrow_wrap_batch(batch)             # <<<<<<<<<<<<<<
@@ -26372,13 +26583,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_20to_arr
  *     @property
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_2 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_batch(__pyx_v_batch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 253, __pyx_L1_error)
+  __pyx_t_2 = __pyx_f_7pyarrow_3lib_pyarrow_wrap_batch(__pyx_v_batch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 270, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_r = __pyx_t_2;
   __pyx_t_2 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":244
+  /* "cylon_armada/context_table.pyx":261
  *         return table
  * 
  *     def to_arrow(self):             # <<<<<<<<<<<<<<
@@ -26397,7 +26608,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_20to_arr
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":255
+/* "cylon_armada/context_table.pyx":272
  *         return pyarrow_wrap_batch(batch)
  * 
  *     @property             # <<<<<<<<<<<<<<
@@ -26429,7 +26640,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4size___
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("__get__", 0);
 
-  /* "cylon_armada/context_table.pyx":258
+  /* "cylon_armada/context_table.pyx":275
  *     def size(self):
  *         """Number of active (non-deleted) rows."""
  *         return self.table_ptr.get().Size()             # <<<<<<<<<<<<<<
@@ -26437,13 +26648,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4size___
  *     @property
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = __Pyx_PyLong_From_int64_t(__pyx_v_self->table_ptr.get()->Size()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 258, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_From_int64_t(__pyx_v_self->table_ptr.get()->Size()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 275, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":255
+  /* "cylon_armada/context_table.pyx":272
  *         return pyarrow_wrap_batch(batch)
  * 
  *     @property             # <<<<<<<<<<<<<<
@@ -26462,7 +26673,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_4size___
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":260
+/* "cylon_armada/context_table.pyx":277
  *         return self.table_ptr.get().Size()
  * 
  *     @property             # <<<<<<<<<<<<<<
@@ -26494,7 +26705,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10total_
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("__get__", 0);
 
-  /* "cylon_armada/context_table.pyx":263
+  /* "cylon_armada/context_table.pyx":280
  *     def total_rows(self):
  *         """Total rows including tombstoned."""
  *         return self.table_ptr.get().TotalRows()             # <<<<<<<<<<<<<<
@@ -26502,13 +26713,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10total_
  *     @property
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = __Pyx_PyLong_From_int64_t(__pyx_v_self->table_ptr.get()->TotalRows()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 263, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_From_int64_t(__pyx_v_self->table_ptr.get()->TotalRows()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 280, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":260
+  /* "cylon_armada/context_table.pyx":277
  *         return self.table_ptr.get().Size()
  * 
  *     @property             # <<<<<<<<<<<<<<
@@ -26527,7 +26738,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_10total_
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":265
+/* "cylon_armada/context_table.pyx":282
  *         return self.table_ptr.get().TotalRows()
  * 
  *     @property             # <<<<<<<<<<<<<<
@@ -26559,7 +26770,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_13embedd
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("__get__", 0);
 
-  /* "cylon_armada/context_table.pyx":268
+  /* "cylon_armada/context_table.pyx":285
  *     def embedding_dim(self):
  *         """Embedding dimension."""
  *         return self.table_ptr.get().EmbeddingDim()             # <<<<<<<<<<<<<<
@@ -26567,13 +26778,13 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_13embedd
  *     def broadcast(self, CylonContext ctx not None, int root=0):
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = __Pyx_PyLong_From_int(__pyx_v_self->table_ptr.get()->EmbeddingDim()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 268, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_From_int(__pyx_v_self->table_ptr.get()->EmbeddingDim()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 285, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
   goto __pyx_L0;
 
-  /* "cylon_armada/context_table.pyx":265
+  /* "cylon_armada/context_table.pyx":282
  *         return self.table_ptr.get().TotalRows()
  * 
  *     @property             # <<<<<<<<<<<<<<
@@ -26592,7 +26803,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_13embedd
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":270
+/* "cylon_armada/context_table.pyx":287
  *         return self.table_ptr.get().EmbeddingDim()
  * 
  *     def broadcast(self, CylonContext ctx not None, int root=0):             # <<<<<<<<<<<<<<
@@ -26641,48 +26852,48 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_ctx,&__pyx_mstate_global->__pyx_n_u_root,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 270, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 287, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 270, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 287, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 270, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 287, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "broadcast", 0) < (0)) __PYX_ERR(0, 270, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "broadcast", 0) < (0)) __PYX_ERR(0, 287, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("broadcast", 0, 1, 2, i); __PYX_ERR(0, 270, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("broadcast", 0, 1, 2, i); __PYX_ERR(0, 287, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 270, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 287, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 270, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 287, __pyx_L3_error)
         break;
         default: goto __pyx_L5_argtuple_error;
       }
     }
     __pyx_v_ctx = ((struct __pyx_obj_7pycylon_3ctx_7context_CylonContext *)values[0]);
     if (values[1]) {
-      __pyx_v_root = __Pyx_PyLong_As_int(values[1]); if (unlikely((__pyx_v_root == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 270, __pyx_L3_error)
+      __pyx_v_root = __Pyx_PyLong_As_int(values[1]); if (unlikely((__pyx_v_root == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 287, __pyx_L3_error)
     } else {
       __pyx_v_root = ((int)0);
     }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("broadcast", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 270, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("broadcast", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 287, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -26693,7 +26904,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_ctx), __pyx_mstate_global->__pyx_ptype_7pycylon_3ctx_7context_CylonContext, 0, "ctx", 0))) __PYX_ERR(0, 270, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_ctx), __pyx_mstate_global->__pyx_ptype_7pycylon_3ctx_7context_CylonContext, 0, "ctx", 0))) __PYX_ERR(0, 287, __pyx_L1_error)
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadcast(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_ctx, __pyx_v_root);
 
   /* function exit code */
@@ -26730,17 +26941,17 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("broadcast", 0);
 
-  /* "cylon_armada/context_table.pyx":280
+  /* "cylon_armada/context_table.pyx":297
  *             root: Rank of the broadcasting process (default 0).
  *         """
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)             # <<<<<<<<<<<<<<
  *         cdef CStatus status = self.table_ptr.get().Broadcast(ctx_ptr, root)
  *         if not status.is_ok():
 */
-  __pyx_t_1 = __pyx_f_7pycylon_3api_3lib_pycylon_unwrap_context(((PyObject *)__pyx_v_ctx)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 280, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_7pycylon_3api_3lib_pycylon_unwrap_context(((PyObject *)__pyx_v_ctx)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 297, __pyx_L1_error)
   __pyx_v_ctx_ptr = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_1);
 
-  /* "cylon_armada/context_table.pyx":281
+  /* "cylon_armada/context_table.pyx":298
  *         """
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)
  *         cdef CStatus status = self.table_ptr.get().Broadcast(ctx_ptr, root)             # <<<<<<<<<<<<<<
@@ -26749,7 +26960,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
 */
   __pyx_v_status = __pyx_v_self->table_ptr.get()->Broadcast(__pyx_v_ctx_ptr, __pyx_v_root);
 
-  /* "cylon_armada/context_table.pyx":282
+  /* "cylon_armada/context_table.pyx":299
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)
  *         cdef CStatus status = self.table_ptr.get().Broadcast(ctx_ptr, root)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -26759,7 +26970,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
   __pyx_t_2 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_2)) {
 
-    /* "cylon_armada/context_table.pyx":283
+    /* "cylon_armada/context_table.pyx":300
  *         cdef CStatus status = self.table_ptr.get().Broadcast(ctx_ptr, root)
  *         if not status.is_ok():
  *             raise Exception(f"Broadcast failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -26767,9 +26978,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
  *     def all_gather(self, CylonContext ctx not None):
 */
     __pyx_t_4 = NULL;
-    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 283, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 300, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Broadcast_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 283, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Broadcast_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 300, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __pyx_t_7 = 1;
@@ -26778,14 +26989,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
       __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 283, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 300, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
     }
     __Pyx_Raise(__pyx_t_3, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __PYX_ERR(0, 283, __pyx_L1_error)
+    __PYX_ERR(0, 300, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":282
+    /* "cylon_armada/context_table.pyx":299
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)
  *         cdef CStatus status = self.table_ptr.get().Broadcast(ctx_ptr, root)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -26794,7 +27005,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
 */
   }
 
-  /* "cylon_armada/context_table.pyx":270
+  /* "cylon_armada/context_table.pyx":287
  *         return self.table_ptr.get().EmbeddingDim()
  * 
  *     def broadcast(self, CylonContext ctx not None, int root=0):             # <<<<<<<<<<<<<<
@@ -26818,7 +27029,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_22broadc
   return __pyx_r;
 }
 
-/* "cylon_armada/context_table.pyx":285
+/* "cylon_armada/context_table.pyx":302
  *             raise Exception(f"Broadcast failed: {status.get_msg().decode()}")
  * 
  *     def all_gather(self, CylonContext ctx not None):             # <<<<<<<<<<<<<<
@@ -26866,32 +27077,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_ctx,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 285, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 302, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 285, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 302, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "all_gather", 0) < (0)) __PYX_ERR(0, 285, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "all_gather", 0) < (0)) __PYX_ERR(0, 302, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("all_gather", 1, 1, 1, i); __PYX_ERR(0, 285, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("all_gather", 1, 1, 1, i); __PYX_ERR(0, 302, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 285, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 302, __pyx_L3_error)
     }
     __pyx_v_ctx = ((struct __pyx_obj_7pycylon_3ctx_7context_CylonContext *)values[0]);
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("all_gather", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 285, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("all_gather", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 302, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -26902,7 +27113,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_ctx), __pyx_mstate_global->__pyx_ptype_7pycylon_3ctx_7context_CylonContext, 0, "ctx", 0))) __PYX_ERR(0, 285, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_ctx), __pyx_mstate_global->__pyx_ptype_7pycylon_3ctx_7context_CylonContext, 0, "ctx", 0))) __PYX_ERR(0, 302, __pyx_L1_error)
   __pyx_r = __pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_gather(((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_v_self), __pyx_v_ctx);
 
   /* function exit code */
@@ -26939,17 +27150,17 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_ga
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("all_gather", 0);
 
-  /* "cylon_armada/context_table.pyx":293
+  /* "cylon_armada/context_table.pyx":310
  *             ctx: CylonContext with distributed communicator.
  *         """
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)             # <<<<<<<<<<<<<<
  *         cdef CStatus status = self.table_ptr.get().AllGather(ctx_ptr)
  *         if not status.is_ok():
 */
-  __pyx_t_1 = __pyx_f_7pycylon_3api_3lib_pycylon_unwrap_context(((PyObject *)__pyx_v_ctx)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 293, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_7pycylon_3api_3lib_pycylon_unwrap_context(((PyObject *)__pyx_v_ctx)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 310, __pyx_L1_error)
   __pyx_v_ctx_ptr = __PYX_STD_MOVE_IF_SUPPORTED(__pyx_t_1);
 
-  /* "cylon_armada/context_table.pyx":294
+  /* "cylon_armada/context_table.pyx":311
  *         """
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)
  *         cdef CStatus status = self.table_ptr.get().AllGather(ctx_ptr)             # <<<<<<<<<<<<<<
@@ -26958,7 +27169,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_ga
 */
   __pyx_v_status = __pyx_v_self->table_ptr.get()->AllGather(__pyx_v_ctx_ptr);
 
-  /* "cylon_armada/context_table.pyx":295
+  /* "cylon_armada/context_table.pyx":312
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)
  *         cdef CStatus status = self.table_ptr.get().AllGather(ctx_ptr)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -26968,7 +27179,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_ga
   __pyx_t_2 = (!(__pyx_v_status.is_ok() != 0));
   if (unlikely(__pyx_t_2)) {
 
-    /* "cylon_armada/context_table.pyx":296
+    /* "cylon_armada/context_table.pyx":313
  *         cdef CStatus status = self.table_ptr.get().AllGather(ctx_ptr)
  *         if not status.is_ok():
  *             raise Exception(f"AllGather failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
@@ -26976,9 +27187,9 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_ga
  * 
 */
     __pyx_t_4 = NULL;
-    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 296, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 313, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_AllGather_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 296, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_AllGather_failed, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 313, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __pyx_t_7 = 1;
@@ -26987,14 +27198,14 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_ga
       __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 296, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 313, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
     }
     __Pyx_Raise(__pyx_t_3, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __PYX_ERR(0, 296, __pyx_L1_error)
+    __PYX_ERR(0, 313, __pyx_L1_error)
 
-    /* "cylon_armada/context_table.pyx":295
+    /* "cylon_armada/context_table.pyx":312
  *         cdef shared_ptr[CCylonContext] ctx_ptr = pycylon_unwrap_context(ctx)
  *         cdef CStatus status = self.table_ptr.get().AllGather(ctx_ptr)
  *         if not status.is_ok():             # <<<<<<<<<<<<<<
@@ -27003,7 +27214,7 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_24all_ga
 */
   }
 
-  /* "cylon_armada/context_table.pyx":285
+  /* "cylon_armada/context_table.pyx":302
  *             raise Exception(f"Broadcast failed: {status.get_msg().decode()}")
  * 
  *     def all_gather(self, CylonContext ctx not None):             # <<<<<<<<<<<<<<
@@ -27230,1133 +27441,6 @@ static PyObject *__pyx_pf_12cylon_armada_13context_table_12ContextTable_28__sets
   __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
-
-/* "cylon_armada/context_table.pyx":304
- * 
- * IF CYTHON_REDIS:
- *     def save_context_to_redis(ContextTable table not None,             # <<<<<<<<<<<<<<
- *                               str key not None,
- *                               str redis_addr="tcp://localhost:6379",
-*/
-
-/* Python wrapper */
-static PyObject *__pyx_pw_12cylon_armada_13context_table_1save_context_to_redis(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-); /*proto*/
-PyDoc_STRVAR(__pyx_doc_12cylon_armada_13context_table_save_context_to_redis, "Save a ContextTable to Redis as Arrow IPC bytes.\n\n        Requires CYLON_SESSION_ID environment variable for key namespacing.\n\n        Args:\n            table: The ContextTable to persist.\n            key: Application-defined key (e.g., workflow_id).\n            redis_addr: Redis connection string.\n            ttl_seconds: TTL for the Redis key (default 3600).\n        ");
-static PyMethodDef __pyx_mdef_12cylon_armada_13context_table_1save_context_to_redis = {"save_context_to_redis", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_12cylon_armada_13context_table_1save_context_to_redis, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_12cylon_armada_13context_table_save_context_to_redis};
-static PyObject *__pyx_pw_12cylon_armada_13context_table_1save_context_to_redis(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-) {
-  struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table = 0;
-  PyObject *__pyx_v_key = 0;
-  PyObject *__pyx_v_redis_addr = 0;
-  int __pyx_v_ttl_seconds;
-  #if !CYTHON_METH_FASTCALL
-  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
-  #endif
-  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[4] = {0,0,0,0};
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  PyObject *__pyx_r = 0;
-  __Pyx_RefNannyDeclarations
-  __Pyx_RefNannySetupContext("save_context_to_redis (wrapper)", 0);
-  #if !CYTHON_METH_FASTCALL
-  #if CYTHON_ASSUME_SAFE_SIZE
-  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
-  #else
-  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
-  #endif
-  #endif
-  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
-  {
-    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_table,&__pyx_mstate_global->__pyx_n_u_key,&__pyx_mstate_global->__pyx_n_u_redis_addr,&__pyx_mstate_global->__pyx_n_u_ttl_seconds,0};
-    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 304, __pyx_L3_error)
-    if (__pyx_kwds_len > 0) {
-      switch (__pyx_nargs) {
-        case  4:
-        values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 304, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  3:
-        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 304, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  2:
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 304, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  1:
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 304, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  0: break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "save_context_to_redis", 0) < (0)) __PYX_ERR(0, 304, __pyx_L3_error)
-      if (!values[2]) values[2] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_tcp_localhost_6379)));
-      for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("save_context_to_redis", 0, 2, 4, i); __PYX_ERR(0, 304, __pyx_L3_error) }
-      }
-    } else {
-      switch (__pyx_nargs) {
-        case  4:
-        values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 304, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  3:
-        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 304, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  2:
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 304, __pyx_L3_error)
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 304, __pyx_L3_error)
-        break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      if (!values[2]) values[2] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_tcp_localhost_6379)));
-    }
-    __pyx_v_table = ((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)values[0]);
-    __pyx_v_key = ((PyObject*)values[1]);
-    __pyx_v_redis_addr = ((PyObject*)values[2]);
-    if (values[3]) {
-      __pyx_v_ttl_seconds = __Pyx_PyLong_As_int(values[3]); if (unlikely((__pyx_v_ttl_seconds == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 307, __pyx_L3_error)
-    } else {
-      __pyx_v_ttl_seconds = ((int)((int)0xE10));
-    }
-  }
-  goto __pyx_L6_skip;
-  __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("save_context_to_redis", 0, 2, 4, __pyx_nargs); __PYX_ERR(0, 304, __pyx_L3_error)
-  __pyx_L6_skip:;
-  goto __pyx_L4_argument_unpacking_done;
-  __pyx_L3_error:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __Pyx_AddTraceback("cylon_armada.context_table.save_context_to_redis", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __Pyx_RefNannyFinishContext();
-  return NULL;
-  __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_table), __pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, 0, "table", 0))) __PYX_ERR(0, 304, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_key), (&PyUnicode_Type), 0, "key", 1))) __PYX_ERR(0, 305, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_redis_addr), (&PyUnicode_Type), 1, "redis_addr", 1))) __PYX_ERR(0, 306, __pyx_L1_error)
-  __pyx_r = __pyx_pf_12cylon_armada_13context_table_save_context_to_redis(__pyx_self, __pyx_v_table, __pyx_v_key, __pyx_v_redis_addr, __pyx_v_ttl_seconds);
-
-  /* function exit code */
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __pyx_r = NULL;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  goto __pyx_L7_cleaned_up;
-  __pyx_L0:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __pyx_L7_cleaned_up:;
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
-
-static PyObject *__pyx_pf_12cylon_armada_13context_table_save_context_to_redis(CYTHON_UNUSED PyObject *__pyx_self, struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table, PyObject *__pyx_v_key, PyObject *__pyx_v_redis_addr, int __pyx_v_ttl_seconds) {
-  cylon::Status __pyx_v_status;
-  PyObject *__pyx_r = NULL;
-  __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  std::string __pyx_t_2;
-  std::string __pyx_t_3;
-  int __pyx_t_4;
-  PyObject *__pyx_t_5 = NULL;
-  PyObject *__pyx_t_6 = NULL;
-  PyObject *__pyx_t_7 = NULL;
-  size_t __pyx_t_8;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("save_context_to_redis", 0);
-
-  /* "cylon_armada/context_table.pyx":319
- *         """
- *         cdef CStatus status = CSaveToRedis(
- *             table.table_ptr, key.encode(), redis_addr.encode(), ttl_seconds)             # <<<<<<<<<<<<<<
- *         if not status.is_ok():
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")
-*/
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_key, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 319, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 319, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (unlikely(__pyx_v_redis_addr == Py_None)) {
-    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 319, __pyx_L1_error)
-  }
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_redis_addr, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 319, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_3 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 319, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-  /* "cylon_armada/context_table.pyx":318
- *             ttl_seconds: TTL for the Redis key (default 3600).
- *         """
- *         cdef CStatus status = CSaveToRedis(             # <<<<<<<<<<<<<<
- *             table.table_ptr, key.encode(), redis_addr.encode(), ttl_seconds)
- *         if not status.is_ok():
-*/
-  __pyx_v_status = cylon::context::SaveToRedis(__pyx_v_table->table_ptr, __pyx_t_2, __pyx_t_3, __pyx_v_ttl_seconds);
-
-  /* "cylon_armada/context_table.pyx":320
- *         cdef CStatus status = CSaveToRedis(
- *             table.table_ptr, key.encode(), redis_addr.encode(), ttl_seconds)
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")
- * 
-*/
-  __pyx_t_4 = (!(__pyx_v_status.is_ok() != 0));
-  if (unlikely(__pyx_t_4)) {
-
-    /* "cylon_armada/context_table.pyx":321
- *             table.table_ptr, key.encode(), redis_addr.encode(), ttl_seconds)
- *         if not status.is_ok():
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
- * 
- *     def load_context_from_redis(str key not None,
-*/
-    __pyx_t_5 = NULL;
-    __pyx_t_6 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 321, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_7 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_SaveToRedis_failed, __pyx_t_6); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 321, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_8 = 1;
-    {
-      PyObject *__pyx_callargs[2] = {__pyx_t_5, __pyx_t_7};
-      __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 321, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
-    }
-    __Pyx_Raise(__pyx_t_1, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 321, __pyx_L1_error)
-
-    /* "cylon_armada/context_table.pyx":320
- *         cdef CStatus status = CSaveToRedis(
- *             table.table_ptr, key.encode(), redis_addr.encode(), ttl_seconds)
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")
- * 
-*/
-  }
-
-  /* "cylon_armada/context_table.pyx":304
- * 
- * IF CYTHON_REDIS:
- *     def save_context_to_redis(ContextTable table not None,             # <<<<<<<<<<<<<<
- *                               str key not None,
- *                               str redis_addr="tcp://localhost:6379",
-*/
-
-  /* function exit code */
-  __pyx_r = Py_None; __Pyx_INCREF(Py_None);
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_5);
-  __Pyx_XDECREF(__pyx_t_6);
-  __Pyx_XDECREF(__pyx_t_7);
-  __Pyx_AddTraceback("cylon_armada.context_table.save_context_to_redis", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = NULL;
-  __pyx_L0:;
-  __Pyx_XGIVEREF(__pyx_r);
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
-
-/* "cylon_armada/context_table.pyx":323
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")
- * 
- *     def load_context_from_redis(str key not None,             # <<<<<<<<<<<<<<
- *                                 str redis_addr="tcp://localhost:6379"):
- *         """Load a ContextTable from Redis.
-*/
-
-/* Python wrapper */
-static PyObject *__pyx_pw_12cylon_armada_13context_table_3load_context_from_redis(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-); /*proto*/
-PyDoc_STRVAR(__pyx_doc_12cylon_armada_13context_table_2load_context_from_redis, "Load a ContextTable from Redis.\n\n        Args:\n            key: Application-defined key (same as used in save_context_to_redis).\n            redis_addr: Redis connection string.\n\n        Returns:\n            A new ContextTable, or None if key not found.\n        ");
-static PyMethodDef __pyx_mdef_12cylon_armada_13context_table_3load_context_from_redis = {"load_context_from_redis", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_12cylon_armada_13context_table_3load_context_from_redis, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_12cylon_armada_13context_table_2load_context_from_redis};
-static PyObject *__pyx_pw_12cylon_armada_13context_table_3load_context_from_redis(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-) {
-  PyObject *__pyx_v_key = 0;
-  PyObject *__pyx_v_redis_addr = 0;
-  #if !CYTHON_METH_FASTCALL
-  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
-  #endif
-  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[2] = {0,0};
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  PyObject *__pyx_r = 0;
-  __Pyx_RefNannyDeclarations
-  __Pyx_RefNannySetupContext("load_context_from_redis (wrapper)", 0);
-  #if !CYTHON_METH_FASTCALL
-  #if CYTHON_ASSUME_SAFE_SIZE
-  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
-  #else
-  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
-  #endif
-  #endif
-  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
-  {
-    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_key,&__pyx_mstate_global->__pyx_n_u_redis_addr,0};
-    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 323, __pyx_L3_error)
-    if (__pyx_kwds_len > 0) {
-      switch (__pyx_nargs) {
-        case  2:
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 323, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  1:
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 323, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  0: break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "load_context_from_redis", 0) < (0)) __PYX_ERR(0, 323, __pyx_L3_error)
-      if (!values[1]) values[1] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_tcp_localhost_6379)));
-      for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("load_context_from_redis", 0, 1, 2, i); __PYX_ERR(0, 323, __pyx_L3_error) }
-      }
-    } else {
-      switch (__pyx_nargs) {
-        case  2:
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 323, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  1:
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 323, __pyx_L3_error)
-        break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      if (!values[1]) values[1] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_tcp_localhost_6379)));
-    }
-    __pyx_v_key = ((PyObject*)values[0]);
-    __pyx_v_redis_addr = ((PyObject*)values[1]);
-  }
-  goto __pyx_L6_skip;
-  __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("load_context_from_redis", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 323, __pyx_L3_error)
-  __pyx_L6_skip:;
-  goto __pyx_L4_argument_unpacking_done;
-  __pyx_L3_error:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __Pyx_AddTraceback("cylon_armada.context_table.load_context_from_redis", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __Pyx_RefNannyFinishContext();
-  return NULL;
-  __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_key), (&PyUnicode_Type), 0, "key", 1))) __PYX_ERR(0, 323, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_redis_addr), (&PyUnicode_Type), 1, "redis_addr", 1))) __PYX_ERR(0, 324, __pyx_L1_error)
-  __pyx_r = __pyx_pf_12cylon_armada_13context_table_2load_context_from_redis(__pyx_self, __pyx_v_key, __pyx_v_redis_addr);
-
-  /* function exit code */
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __pyx_r = NULL;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  goto __pyx_L7_cleaned_up;
-  __pyx_L0:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __pyx_L7_cleaned_up:;
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
-
-static PyObject *__pyx_pf_12cylon_armada_13context_table_2load_context_from_redis(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_key, PyObject *__pyx_v_redis_addr) {
-  std::shared_ptr<cylon::context::ContextTable>  __pyx_v_c_table;
-  cylon::Status __pyx_v_status;
-  struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table = 0;
-  PyObject *__pyx_r = NULL;
-  __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  std::string __pyx_t_2;
-  std::string __pyx_t_3;
-  int __pyx_t_4;
-  PyObject *__pyx_t_5 = NULL;
-  PyObject *__pyx_t_6 = NULL;
-  PyObject *__pyx_t_7 = NULL;
-  size_t __pyx_t_8;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("load_context_from_redis", 0);
-
-  /* "cylon_armada/context_table.pyx":336
- *         cdef shared_ptr[CContextTable] c_table
- *         cdef CStatus status = CLoadFromRedis(
- *             key.encode(), redis_addr.encode(), &c_table)             # <<<<<<<<<<<<<<
- *         if not status.is_ok():
- *             raise Exception(f"LoadFromRedis failed: {status.get_msg().decode()}")
-*/
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_key, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 336, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 336, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (unlikely(__pyx_v_redis_addr == Py_None)) {
-    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 336, __pyx_L1_error)
-  }
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_redis_addr, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 336, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_3 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 336, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-  /* "cylon_armada/context_table.pyx":335
- *         """
- *         cdef shared_ptr[CContextTable] c_table
- *         cdef CStatus status = CLoadFromRedis(             # <<<<<<<<<<<<<<
- *             key.encode(), redis_addr.encode(), &c_table)
- *         if not status.is_ok():
-*/
-  __pyx_v_status = cylon::context::LoadFromRedis(__pyx_t_2, __pyx_t_3, (&__pyx_v_c_table));
-
-  /* "cylon_armada/context_table.pyx":337
- *         cdef CStatus status = CLoadFromRedis(
- *             key.encode(), redis_addr.encode(), &c_table)
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"LoadFromRedis failed: {status.get_msg().decode()}")
- *         if not c_table.get():
-*/
-  __pyx_t_4 = (!(__pyx_v_status.is_ok() != 0));
-  if (unlikely(__pyx_t_4)) {
-
-    /* "cylon_armada/context_table.pyx":338
- *             key.encode(), redis_addr.encode(), &c_table)
- *         if not status.is_ok():
- *             raise Exception(f"LoadFromRedis failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
- *         if not c_table.get():
- *             return None
-*/
-    __pyx_t_5 = NULL;
-    __pyx_t_6 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 338, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_7 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_LoadFromRedis_failed, __pyx_t_6); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 338, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_8 = 1;
-    {
-      PyObject *__pyx_callargs[2] = {__pyx_t_5, __pyx_t_7};
-      __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 338, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
-    }
-    __Pyx_Raise(__pyx_t_1, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 338, __pyx_L1_error)
-
-    /* "cylon_armada/context_table.pyx":337
- *         cdef CStatus status = CLoadFromRedis(
- *             key.encode(), redis_addr.encode(), &c_table)
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"LoadFromRedis failed: {status.get_msg().decode()}")
- *         if not c_table.get():
-*/
-  }
-
-  /* "cylon_armada/context_table.pyx":339
- *         if not status.is_ok():
- *             raise Exception(f"LoadFromRedis failed: {status.get_msg().decode()}")
- *         if not c_table.get():             # <<<<<<<<<<<<<<
- *             return None
- *         cdef ContextTable table = ContextTable.__new__(
-*/
-  __pyx_t_4 = (!(__pyx_v_c_table.get() != 0));
-  if (__pyx_t_4) {
-
-    /* "cylon_armada/context_table.pyx":340
- *             raise Exception(f"LoadFromRedis failed: {status.get_msg().decode()}")
- *         if not c_table.get():
- *             return None             # <<<<<<<<<<<<<<
- *         cdef ContextTable table = ContextTable.__new__(
- *             ContextTable, c_table.get().EmbeddingDim())
-*/
-    __Pyx_XDECREF(__pyx_r);
-    __pyx_r = Py_None; __Pyx_INCREF(Py_None);
-    goto __pyx_L0;
-
-    /* "cylon_armada/context_table.pyx":339
- *         if not status.is_ok():
- *             raise Exception(f"LoadFromRedis failed: {status.get_msg().decode()}")
- *         if not c_table.get():             # <<<<<<<<<<<<<<
- *             return None
- *         cdef ContextTable table = ContextTable.__new__(
-*/
-  }
-
-  /* "cylon_armada/context_table.pyx":342
- *             return None
- *         cdef ContextTable table = ContextTable.__new__(
- *             ContextTable, c_table.get().EmbeddingDim())             # <<<<<<<<<<<<<<
- *         table.table_ptr = c_table
- *         return table
-*/
-  __pyx_t_1 = __Pyx_PyLong_From_int(__pyx_v_c_table.get()->EmbeddingDim()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 342, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-
-  /* "cylon_armada/context_table.pyx":341
- *         if not c_table.get():
- *             return None
- *         cdef ContextTable table = ContextTable.__new__(             # <<<<<<<<<<<<<<
- *             ContextTable, c_table.get().EmbeddingDim())
- *         table.table_ptr = c_table
-*/
-  __pyx_t_7 = PyTuple_New(1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 341, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_7);
-  __Pyx_GIVEREF(__pyx_t_1);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 0, __pyx_t_1) != (0)) __PYX_ERR(0, 341, __pyx_L1_error);
-  __pyx_t_1 = 0;
-  __pyx_t_1 = ((PyObject *)__pyx_tp_new_12cylon_armada_13context_table_ContextTable(((PyTypeObject *)__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable), __pyx_t_7, NULL)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 341, __pyx_L1_error)
-  __Pyx_GOTREF((PyObject *)__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_v_table = ((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_t_1);
-  __pyx_t_1 = 0;
-
-  /* "cylon_armada/context_table.pyx":343
- *         cdef ContextTable table = ContextTable.__new__(
- *             ContextTable, c_table.get().EmbeddingDim())
- *         table.table_ptr = c_table             # <<<<<<<<<<<<<<
- *         return table
- * 
-*/
-  __pyx_v_table->table_ptr = __pyx_v_c_table;
-
-  /* "cylon_armada/context_table.pyx":344
- *             ContextTable, c_table.get().EmbeddingDim())
- *         table.table_ptr = c_table
- *         return table             # <<<<<<<<<<<<<<
- * 
- * IF CYTHON_FMI:
-*/
-  __Pyx_XDECREF(__pyx_r);
-  __Pyx_INCREF((PyObject *)__pyx_v_table);
-  __pyx_r = ((PyObject *)__pyx_v_table);
-  goto __pyx_L0;
-
-  /* "cylon_armada/context_table.pyx":323
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")
- * 
- *     def load_context_from_redis(str key not None,             # <<<<<<<<<<<<<<
- *                                 str redis_addr="tcp://localhost:6379"):
- *         """Load a ContextTable from Redis.
-*/
-
-  /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_5);
-  __Pyx_XDECREF(__pyx_t_6);
-  __Pyx_XDECREF(__pyx_t_7);
-  __Pyx_AddTraceback("cylon_armada.context_table.load_context_from_redis", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = NULL;
-  __pyx_L0:;
-  __Pyx_XDECREF((PyObject *)__pyx_v_table);
-  __Pyx_XGIVEREF(__pyx_r);
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
-
-/* "cylon_armada/context_table.pyx":347
- * 
- * IF CYTHON_FMI:
- *     def save_context_to_s3(ContextTable table not None,             # <<<<<<<<<<<<<<
- *                            str bucket not None,
- *                            str key not None,
-*/
-
-/* Python wrapper */
-static PyObject *__pyx_pw_12cylon_armada_13context_table_5save_context_to_s3(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-); /*proto*/
-PyDoc_STRVAR(__pyx_doc_12cylon_armada_13context_table_4save_context_to_s3, "Save a ContextTable to S3 as Arrow IPC bytes.\n\n        Args:\n            table: The ContextTable to persist.\n            bucket: S3 bucket name.\n            key: S3 object key.\n            region: AWS region (default \"us-east-1\").\n        ");
-static PyMethodDef __pyx_mdef_12cylon_armada_13context_table_5save_context_to_s3 = {"save_context_to_s3", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_12cylon_armada_13context_table_5save_context_to_s3, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_12cylon_armada_13context_table_4save_context_to_s3};
-static PyObject *__pyx_pw_12cylon_armada_13context_table_5save_context_to_s3(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-) {
-  struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table = 0;
-  PyObject *__pyx_v_bucket = 0;
-  PyObject *__pyx_v_key = 0;
-  PyObject *__pyx_v_region = 0;
-  #if !CYTHON_METH_FASTCALL
-  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
-  #endif
-  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[4] = {0,0,0,0};
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  PyObject *__pyx_r = 0;
-  __Pyx_RefNannyDeclarations
-  __Pyx_RefNannySetupContext("save_context_to_s3 (wrapper)", 0);
-  #if !CYTHON_METH_FASTCALL
-  #if CYTHON_ASSUME_SAFE_SIZE
-  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
-  #else
-  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
-  #endif
-  #endif
-  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
-  {
-    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_table,&__pyx_mstate_global->__pyx_n_u_bucket,&__pyx_mstate_global->__pyx_n_u_key,&__pyx_mstate_global->__pyx_n_u_region,0};
-    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 347, __pyx_L3_error)
-    if (__pyx_kwds_len > 0) {
-      switch (__pyx_nargs) {
-        case  4:
-        values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 347, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  3:
-        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 347, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  2:
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 347, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  1:
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 347, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  0: break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "save_context_to_s3", 0) < (0)) __PYX_ERR(0, 347, __pyx_L3_error)
-      if (!values[3]) values[3] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_us_east_1)));
-      for (Py_ssize_t i = __pyx_nargs; i < 3; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("save_context_to_s3", 0, 3, 4, i); __PYX_ERR(0, 347, __pyx_L3_error) }
-      }
-    } else {
-      switch (__pyx_nargs) {
-        case  4:
-        values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 347, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  3:
-        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 347, __pyx_L3_error)
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 347, __pyx_L3_error)
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 347, __pyx_L3_error)
-        break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      if (!values[3]) values[3] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_us_east_1)));
-    }
-    __pyx_v_table = ((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)values[0]);
-    __pyx_v_bucket = ((PyObject*)values[1]);
-    __pyx_v_key = ((PyObject*)values[2]);
-    __pyx_v_region = ((PyObject*)values[3]);
-  }
-  goto __pyx_L6_skip;
-  __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("save_context_to_s3", 0, 3, 4, __pyx_nargs); __PYX_ERR(0, 347, __pyx_L3_error)
-  __pyx_L6_skip:;
-  goto __pyx_L4_argument_unpacking_done;
-  __pyx_L3_error:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __Pyx_AddTraceback("cylon_armada.context_table.save_context_to_s3", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __Pyx_RefNannyFinishContext();
-  return NULL;
-  __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_table), __pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, 0, "table", 0))) __PYX_ERR(0, 347, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_bucket), (&PyUnicode_Type), 0, "bucket", 1))) __PYX_ERR(0, 348, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_key), (&PyUnicode_Type), 0, "key", 1))) __PYX_ERR(0, 349, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_region), (&PyUnicode_Type), 1, "region", 1))) __PYX_ERR(0, 350, __pyx_L1_error)
-  __pyx_r = __pyx_pf_12cylon_armada_13context_table_4save_context_to_s3(__pyx_self, __pyx_v_table, __pyx_v_bucket, __pyx_v_key, __pyx_v_region);
-
-  /* function exit code */
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __pyx_r = NULL;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  goto __pyx_L7_cleaned_up;
-  __pyx_L0:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __pyx_L7_cleaned_up:;
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
-
-static PyObject *__pyx_pf_12cylon_armada_13context_table_4save_context_to_s3(CYTHON_UNUSED PyObject *__pyx_self, struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table, PyObject *__pyx_v_bucket, PyObject *__pyx_v_key, PyObject *__pyx_v_region) {
-  cylon::Status __pyx_v_status;
-  PyObject *__pyx_r = NULL;
-  __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  std::string __pyx_t_2;
-  std::string __pyx_t_3;
-  std::string __pyx_t_4;
-  int __pyx_t_5;
-  PyObject *__pyx_t_6 = NULL;
-  PyObject *__pyx_t_7 = NULL;
-  PyObject *__pyx_t_8 = NULL;
-  size_t __pyx_t_9;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("save_context_to_s3", 0);
-
-  /* "cylon_armada/context_table.pyx":360
- *         """
- *         cdef CStatus status = CSaveToS3(
- *             table.table_ptr, bucket.encode(), key.encode(), region.encode())             # <<<<<<<<<<<<<<
- *         if not status.is_ok():
- *             raise Exception(f"SaveToS3 failed: {status.get_msg().decode()}")
-*/
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_bucket, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 360, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 360, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_key, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 360, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_3 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 360, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (unlikely(__pyx_v_region == Py_None)) {
-    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 360, __pyx_L1_error)
-  }
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_region, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 360, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_4 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 360, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-  /* "cylon_armada/context_table.pyx":359
- *             region: AWS region (default "us-east-1").
- *         """
- *         cdef CStatus status = CSaveToS3(             # <<<<<<<<<<<<<<
- *             table.table_ptr, bucket.encode(), key.encode(), region.encode())
- *         if not status.is_ok():
-*/
-  __pyx_v_status = cylon::context::SaveToS3(__pyx_v_table->table_ptr, __pyx_t_2, __pyx_t_3, __pyx_t_4);
-
-  /* "cylon_armada/context_table.pyx":361
- *         cdef CStatus status = CSaveToS3(
- *             table.table_ptr, bucket.encode(), key.encode(), region.encode())
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"SaveToS3 failed: {status.get_msg().decode()}")
- * 
-*/
-  __pyx_t_5 = (!(__pyx_v_status.is_ok() != 0));
-  if (unlikely(__pyx_t_5)) {
-
-    /* "cylon_armada/context_table.pyx":362
- *             table.table_ptr, bucket.encode(), key.encode(), region.encode())
- *         if not status.is_ok():
- *             raise Exception(f"SaveToS3 failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
- * 
- *     def load_context_from_s3(str bucket not None,
-*/
-    __pyx_t_6 = NULL;
-    __pyx_t_7 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 362, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __pyx_t_8 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_SaveToS3_failed, __pyx_t_7); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 362, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_t_9 = 1;
-    {
-      PyObject *__pyx_callargs[2] = {__pyx_t_6, __pyx_t_8};
-      __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_9, (2-__pyx_t_9) | (__pyx_t_9*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 362, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
-    }
-    __Pyx_Raise(__pyx_t_1, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 362, __pyx_L1_error)
-
-    /* "cylon_armada/context_table.pyx":361
- *         cdef CStatus status = CSaveToS3(
- *             table.table_ptr, bucket.encode(), key.encode(), region.encode())
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"SaveToS3 failed: {status.get_msg().decode()}")
- * 
-*/
-  }
-
-  /* "cylon_armada/context_table.pyx":347
- * 
- * IF CYTHON_FMI:
- *     def save_context_to_s3(ContextTable table not None,             # <<<<<<<<<<<<<<
- *                            str bucket not None,
- *                            str key not None,
-*/
-
-  /* function exit code */
-  __pyx_r = Py_None; __Pyx_INCREF(Py_None);
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_6);
-  __Pyx_XDECREF(__pyx_t_7);
-  __Pyx_XDECREF(__pyx_t_8);
-  __Pyx_AddTraceback("cylon_armada.context_table.save_context_to_s3", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = NULL;
-  __pyx_L0:;
-  __Pyx_XGIVEREF(__pyx_r);
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
-
-/* "cylon_armada/context_table.pyx":364
- *             raise Exception(f"SaveToS3 failed: {status.get_msg().decode()}")
- * 
- *     def load_context_from_s3(str bucket not None,             # <<<<<<<<<<<<<<
- *                              str key not None,
- *                              str region="us-east-1"):
-*/
-
-/* Python wrapper */
-static PyObject *__pyx_pw_12cylon_armada_13context_table_7load_context_from_s3(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-); /*proto*/
-PyDoc_STRVAR(__pyx_doc_12cylon_armada_13context_table_6load_context_from_s3, "Load a ContextTable from S3.\n\n        Args:\n            bucket: S3 bucket name.\n            key: S3 object key.\n            region: AWS region.\n\n        Returns:\n            A new ContextTable.\n        ");
-static PyMethodDef __pyx_mdef_12cylon_armada_13context_table_7load_context_from_s3 = {"load_context_from_s3", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_12cylon_armada_13context_table_7load_context_from_s3, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_12cylon_armada_13context_table_6load_context_from_s3};
-static PyObject *__pyx_pw_12cylon_armada_13context_table_7load_context_from_s3(PyObject *__pyx_self, 
-#if CYTHON_METH_FASTCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-) {
-  PyObject *__pyx_v_bucket = 0;
-  PyObject *__pyx_v_key = 0;
-  PyObject *__pyx_v_region = 0;
-  #if !CYTHON_METH_FASTCALL
-  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
-  #endif
-  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[3] = {0,0,0};
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  PyObject *__pyx_r = 0;
-  __Pyx_RefNannyDeclarations
-  __Pyx_RefNannySetupContext("load_context_from_s3 (wrapper)", 0);
-  #if !CYTHON_METH_FASTCALL
-  #if CYTHON_ASSUME_SAFE_SIZE
-  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
-  #else
-  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
-  #endif
-  #endif
-  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
-  {
-    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_bucket,&__pyx_mstate_global->__pyx_n_u_key,&__pyx_mstate_global->__pyx_n_u_region,0};
-    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 364, __pyx_L3_error)
-    if (__pyx_kwds_len > 0) {
-      switch (__pyx_nargs) {
-        case  3:
-        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 364, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  2:
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 364, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  1:
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 364, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  0: break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "load_context_from_s3", 0) < (0)) __PYX_ERR(0, 364, __pyx_L3_error)
-      if (!values[2]) values[2] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_us_east_1)));
-      for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("load_context_from_s3", 0, 2, 3, i); __PYX_ERR(0, 364, __pyx_L3_error) }
-      }
-    } else {
-      switch (__pyx_nargs) {
-        case  3:
-        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 364, __pyx_L3_error)
-        CYTHON_FALLTHROUGH;
-        case  2:
-        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 364, __pyx_L3_error)
-        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 364, __pyx_L3_error)
-        break;
-        default: goto __pyx_L5_argtuple_error;
-      }
-      if (!values[2]) values[2] = __Pyx_NewRef(((PyObject*)((PyObject*)__pyx_mstate_global->__pyx_kp_u_us_east_1)));
-    }
-    __pyx_v_bucket = ((PyObject*)values[0]);
-    __pyx_v_key = ((PyObject*)values[1]);
-    __pyx_v_region = ((PyObject*)values[2]);
-  }
-  goto __pyx_L6_skip;
-  __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("load_context_from_s3", 0, 2, 3, __pyx_nargs); __PYX_ERR(0, 364, __pyx_L3_error)
-  __pyx_L6_skip:;
-  goto __pyx_L4_argument_unpacking_done;
-  __pyx_L3_error:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __Pyx_AddTraceback("cylon_armada.context_table.load_context_from_s3", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __Pyx_RefNannyFinishContext();
-  return NULL;
-  __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_bucket), (&PyUnicode_Type), 0, "bucket", 1))) __PYX_ERR(0, 364, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_key), (&PyUnicode_Type), 0, "key", 1))) __PYX_ERR(0, 365, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_region), (&PyUnicode_Type), 1, "region", 1))) __PYX_ERR(0, 366, __pyx_L1_error)
-  __pyx_r = __pyx_pf_12cylon_armada_13context_table_6load_context_from_s3(__pyx_self, __pyx_v_bucket, __pyx_v_key, __pyx_v_region);
-
-  /* function exit code */
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __pyx_r = NULL;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  goto __pyx_L7_cleaned_up;
-  __pyx_L0:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __pyx_L7_cleaned_up:;
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
-
-static PyObject *__pyx_pf_12cylon_armada_13context_table_6load_context_from_s3(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_bucket, PyObject *__pyx_v_key, PyObject *__pyx_v_region) {
-  std::shared_ptr<cylon::context::ContextTable>  __pyx_v_c_table;
-  cylon::Status __pyx_v_status;
-  struct __pyx_obj_12cylon_armada_13context_table_ContextTable *__pyx_v_table = 0;
-  PyObject *__pyx_r = NULL;
-  __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  std::string __pyx_t_2;
-  std::string __pyx_t_3;
-  std::string __pyx_t_4;
-  int __pyx_t_5;
-  PyObject *__pyx_t_6 = NULL;
-  PyObject *__pyx_t_7 = NULL;
-  PyObject *__pyx_t_8 = NULL;
-  size_t __pyx_t_9;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("load_context_from_s3", 0);
-
-  /* "cylon_armada/context_table.pyx":379
- *         cdef shared_ptr[CContextTable] c_table
- *         cdef CStatus status = CLoadFromS3(
- *             bucket.encode(), key.encode(), region.encode(), &c_table)             # <<<<<<<<<<<<<<
- *         if not status.is_ok():
- *             raise Exception(f"LoadFromS3 failed: {status.get_msg().decode()}")
-*/
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_bucket, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 379, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 379, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_key, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 379, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_3 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 379, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (unlikely(__pyx_v_region == Py_None)) {
-    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "encode");
-    __PYX_ERR(0, 379, __pyx_L1_error)
-  }
-  __pyx_t_1 = PyUnicode_AsEncodedString(__pyx_v_region, NULL, NULL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 379, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_4 = __pyx_convert_string_from_py_6libcpp_6string_std__in_string(__pyx_t_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 379, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-  /* "cylon_armada/context_table.pyx":378
- *         """
- *         cdef shared_ptr[CContextTable] c_table
- *         cdef CStatus status = CLoadFromS3(             # <<<<<<<<<<<<<<
- *             bucket.encode(), key.encode(), region.encode(), &c_table)
- *         if not status.is_ok():
-*/
-  __pyx_v_status = cylon::context::LoadFromS3(__pyx_t_2, __pyx_t_3, __pyx_t_4, (&__pyx_v_c_table));
-
-  /* "cylon_armada/context_table.pyx":380
- *         cdef CStatus status = CLoadFromS3(
- *             bucket.encode(), key.encode(), region.encode(), &c_table)
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"LoadFromS3 failed: {status.get_msg().decode()}")
- *         cdef ContextTable table = ContextTable.__new__(
-*/
-  __pyx_t_5 = (!(__pyx_v_status.is_ok() != 0));
-  if (unlikely(__pyx_t_5)) {
-
-    /* "cylon_armada/context_table.pyx":381
- *             bucket.encode(), key.encode(), region.encode(), &c_table)
- *         if not status.is_ok():
- *             raise Exception(f"LoadFromS3 failed: {status.get_msg().decode()}")             # <<<<<<<<<<<<<<
- *         cdef ContextTable table = ContextTable.__new__(
- *             ContextTable, c_table.get().EmbeddingDim())
-*/
-    __pyx_t_6 = NULL;
-    __pyx_t_7 = __Pyx_decode_cpp_string(__pyx_v_status.get_msg(), 0, PY_SSIZE_T_MAX, NULL, NULL, NULL); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 381, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __pyx_t_8 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_LoadFromS3_failed, __pyx_t_7); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 381, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_t_9 = 1;
-    {
-      PyObject *__pyx_callargs[2] = {__pyx_t_6, __pyx_t_8};
-      __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_Exception)), __pyx_callargs+__pyx_t_9, (2-__pyx_t_9) | (__pyx_t_9*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 381, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
-    }
-    __Pyx_Raise(__pyx_t_1, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 381, __pyx_L1_error)
-
-    /* "cylon_armada/context_table.pyx":380
- *         cdef CStatus status = CLoadFromS3(
- *             bucket.encode(), key.encode(), region.encode(), &c_table)
- *         if not status.is_ok():             # <<<<<<<<<<<<<<
- *             raise Exception(f"LoadFromS3 failed: {status.get_msg().decode()}")
- *         cdef ContextTable table = ContextTable.__new__(
-*/
-  }
-
-  /* "cylon_armada/context_table.pyx":383
- *             raise Exception(f"LoadFromS3 failed: {status.get_msg().decode()}")
- *         cdef ContextTable table = ContextTable.__new__(
- *             ContextTable, c_table.get().EmbeddingDim())             # <<<<<<<<<<<<<<
- *         table.table_ptr = c_table
- *         return table
-*/
-  __pyx_t_1 = __Pyx_PyLong_From_int(__pyx_v_c_table.get()->EmbeddingDim()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 383, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-
-  /* "cylon_armada/context_table.pyx":382
- *         if not status.is_ok():
- *             raise Exception(f"LoadFromS3 failed: {status.get_msg().decode()}")
- *         cdef ContextTable table = ContextTable.__new__(             # <<<<<<<<<<<<<<
- *             ContextTable, c_table.get().EmbeddingDim())
- *         table.table_ptr = c_table
-*/
-  __pyx_t_8 = PyTuple_New(1); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 382, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-  __Pyx_GIVEREF(__pyx_t_1);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 0, __pyx_t_1) != (0)) __PYX_ERR(0, 382, __pyx_L1_error);
-  __pyx_t_1 = 0;
-  __pyx_t_1 = ((PyObject *)__pyx_tp_new_12cylon_armada_13context_table_ContextTable(((PyTypeObject *)__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable), __pyx_t_8, NULL)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 382, __pyx_L1_error)
-  __Pyx_GOTREF((PyObject *)__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  __pyx_v_table = ((struct __pyx_obj_12cylon_armada_13context_table_ContextTable *)__pyx_t_1);
-  __pyx_t_1 = 0;
-
-  /* "cylon_armada/context_table.pyx":384
- *         cdef ContextTable table = ContextTable.__new__(
- *             ContextTable, c_table.get().EmbeddingDim())
- *         table.table_ptr = c_table             # <<<<<<<<<<<<<<
- *         return table
-*/
-  __pyx_v_table->table_ptr = __pyx_v_c_table;
-
-  /* "cylon_armada/context_table.pyx":385
- *             ContextTable, c_table.get().EmbeddingDim())
- *         table.table_ptr = c_table
- *         return table             # <<<<<<<<<<<<<<
-*/
-  __Pyx_XDECREF(__pyx_r);
-  __Pyx_INCREF((PyObject *)__pyx_v_table);
-  __pyx_r = ((PyObject *)__pyx_v_table);
-  goto __pyx_L0;
-
-  /* "cylon_armada/context_table.pyx":364
- *             raise Exception(f"SaveToS3 failed: {status.get_msg().decode()}")
- * 
- *     def load_context_from_s3(str bucket not None,             # <<<<<<<<<<<<<<
- *                              str key not None,
- *                              str region="us-east-1"):
-*/
-
-  /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_6);
-  __Pyx_XDECREF(__pyx_t_7);
-  __Pyx_XDECREF(__pyx_t_8);
-  __Pyx_AddTraceback("cylon_armada.context_table.load_context_from_s3", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = NULL;
-  __pyx_L0:;
-  __Pyx_XDECREF((PyObject *)__pyx_v_table);
-  __Pyx_XGIVEREF(__pyx_r);
-  __Pyx_RefNannyFinishContext();
-  return __pyx_r;
-}
 /* #### Code section: module_exttypes ### */
 
 static PyObject *__pyx_tp_new_12cylon_armada_13context_table_ContextTable(PyTypeObject *t, PyObject *a, PyObject *k) {
@@ -28397,6 +27481,24 @@ static void __pyx_tp_dealloc_12cylon_armada_13context_table_ContextTable(PyObjec
   #endif
 }
 
+static PyObject *__pyx_getprop_12cylon_armada_13context_table_12ContextTable_capacity(PyObject *o, CYTHON_UNUSED void *x) {
+  return __pyx_pw_12cylon_armada_13context_table_12ContextTable_8capacity_1__get__(o);
+}
+
+static int __pyx_setprop_12cylon_armada_13context_table_12ContextTable_capacity(PyObject *o, PyObject *v, CYTHON_UNUSED void *x) {
+  if (v) {
+    return __pyx_pw_12cylon_armada_13context_table_12ContextTable_8capacity_3__set__(o, v);
+  }
+  else {
+    PyErr_SetString(PyExc_NotImplementedError, "__del__");
+    return -1;
+  }
+}
+
+static PyObject *__pyx_getprop_12cylon_armada_13context_table_12ContextTable_evictions(PyObject *o, CYTHON_UNUSED void *x) {
+  return __pyx_pw_12cylon_armada_13context_table_12ContextTable_9evictions_1__get__(o);
+}
+
 static PyObject *__pyx_getprop_12cylon_armada_13context_table_12ContextTable_size(PyObject *o, CYTHON_UNUSED void *x) {
   return __pyx_pw_12cylon_armada_13context_table_12ContextTable_4size_1__get__(o);
 }
@@ -28428,6 +27530,8 @@ static PyMethodDef __pyx_methods_12cylon_armada_13context_table_ContextTable[] =
 };
 
 static struct PyGetSetDef __pyx_getsets_12cylon_armada_13context_table_ContextTable[] = {
+  {"capacity", __pyx_getprop_12cylon_armada_13context_table_12ContextTable_capacity, __pyx_setprop_12cylon_armada_13context_table_12ContextTable_capacity, PyDoc_STR("Maximum live entries before least recently used eviction; 0 is unbounded."), 0},
+  {"evictions", __pyx_getprop_12cylon_armada_13context_table_12ContextTable_evictions, 0, PyDoc_STR("Number of entries evicted by the capacity bound."), 0},
   {"size", __pyx_getprop_12cylon_armada_13context_table_12ContextTable_size, 0, PyDoc_STR("Number of active (non-deleted) rows."), 0},
   {"total_rows", __pyx_getprop_12cylon_armada_13context_table_12ContextTable_total_rows, 0, PyDoc_STR("Total rows including tombstoned."), 0},
   {"embedding_dim", __pyx_getprop_12cylon_armada_13context_table_12ContextTable_embedding_dim, 0, PyDoc_STR("Embedding dimension."), 0},
@@ -30753,32 +29857,7 @@ static int __Pyx_modinit_type_import_code(__pyx_mstatetype *__pyx_mstate) {
   __Pyx_ImportType_CheckSize_Warn_3_2_4); if (!__pyx_mstate->__pyx_ptype_7pycylon_4data_6column_Column) __PYX_ERR(19, 60, __pyx_L1_error)
   __pyx_vtabptr_7pycylon_4data_6column_Column = (struct __pyx_vtabstruct_7pycylon_4data_6column_Column*)__Pyx_GetVtable(__pyx_mstate->__pyx_ptype_7pycylon_4data_6column_Column); if (unlikely(!__pyx_vtabptr_7pycylon_4data_6column_Column)) __PYX_ERR(19, 60, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyImport_ImportModule("pycylon.net.fmi_config"); if (unlikely(!__pyx_t_1)) __PYX_ERR(20, 64, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_mstate->__pyx_ptype_7pycylon_3net_10fmi_config_FMIConfig = __Pyx_ImportType_3_2_4(__pyx_t_1, "pycylon.net.fmi_config", "FMIConfig",
-  #if defined(PYPY_VERSION_NUM) && PYPY_VERSION_NUM < 0x050B0000
-  sizeof(struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig),
-  #elif CYTHON_COMPILING_IN_LIMITED_API
-  sizeof(struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig),
-  #else
-  sizeof(struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_3net_10fmi_config_FMIConfig),
-  #endif
-  __Pyx_ImportType_CheckSize_Warn_3_2_4); if (!__pyx_mstate->__pyx_ptype_7pycylon_3net_10fmi_config_FMIConfig) __PYX_ERR(20, 64, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyImport_ImportModule("pycylon.net.fmi_communicator"); if (unlikely(!__pyx_t_1)) __PYX_ERR(21, 36, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_mstate->__pyx_ptype_7pycylon_3net_16fmi_communicator_FMICommunicator = __Pyx_ImportType_3_2_4(__pyx_t_1, "pycylon.net.fmi_communicator", "FMICommunicator",
-  #if defined(PYPY_VERSION_NUM) && PYPY_VERSION_NUM < 0x050B0000
-  sizeof(struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator),
-  #elif CYTHON_COMPILING_IN_LIMITED_API
-  sizeof(struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator),
-  #else
-  sizeof(struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_3net_16fmi_communicator_FMICommunicator),
-  #endif
-  __Pyx_ImportType_CheckSize_Warn_3_2_4); if (!__pyx_mstate->__pyx_ptype_7pycylon_3net_16fmi_communicator_FMICommunicator) __PYX_ERR(21, 36, __pyx_L1_error)
-  __pyx_vtabptr_7pycylon_3net_16fmi_communicator_FMICommunicator = (struct __pyx_vtabstruct_7pycylon_3net_16fmi_communicator_FMICommunicator*)__Pyx_GetVtable(__pyx_mstate->__pyx_ptype_7pycylon_3net_16fmi_communicator_FMICommunicator); if (unlikely(!__pyx_vtabptr_7pycylon_3net_16fmi_communicator_FMICommunicator)) __PYX_ERR(21, 36, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyImport_ImportModule("pycylon.net.mpi_communicator"); if (unlikely(!__pyx_t_1)) __PYX_ERR(22, 37, __pyx_L1_error)
+  __pyx_t_1 = PyImport_ImportModule("pycylon.net.mpi_communicator"); if (unlikely(!__pyx_t_1)) __PYX_ERR(20, 37, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_mstate->__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator = __Pyx_ImportType_3_2_4(__pyx_t_1, "pycylon.net.mpi_communicator", "MPICommunicator",
   #if defined(PYPY_VERSION_NUM) && PYPY_VERSION_NUM < 0x050B0000
@@ -30788,10 +29867,10 @@ static int __Pyx_modinit_type_import_code(__pyx_mstatetype *__pyx_mstate) {
   #else
   sizeof(struct __pyx_obj_7pycylon_3net_16mpi_communicator_MPICommunicator), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_3net_16mpi_communicator_MPICommunicator),
   #endif
-  __Pyx_ImportType_CheckSize_Warn_3_2_4); if (!__pyx_mstate->__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator) __PYX_ERR(22, 37, __pyx_L1_error)
-  __pyx_vtabptr_7pycylon_3net_16mpi_communicator_MPICommunicator = (struct __pyx_vtabstruct_7pycylon_3net_16mpi_communicator_MPICommunicator*)__Pyx_GetVtable(__pyx_mstate->__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator); if (unlikely(!__pyx_vtabptr_7pycylon_3net_16mpi_communicator_MPICommunicator)) __PYX_ERR(22, 37, __pyx_L1_error)
+  __Pyx_ImportType_CheckSize_Warn_3_2_4); if (!__pyx_mstate->__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator) __PYX_ERR(20, 37, __pyx_L1_error)
+  __pyx_vtabptr_7pycylon_3net_16mpi_communicator_MPICommunicator = (struct __pyx_vtabstruct_7pycylon_3net_16mpi_communicator_MPICommunicator*)__Pyx_GetVtable(__pyx_mstate->__pyx_ptype_7pycylon_3net_16mpi_communicator_MPICommunicator); if (unlikely(!__pyx_vtabptr_7pycylon_3net_16mpi_communicator_MPICommunicator)) __PYX_ERR(20, 37, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyImport_ImportModule("pycylon.io.csv_read_config"); if (unlikely(!__pyx_t_1)) __PYX_ERR(23, 83, __pyx_L1_error)
+  __pyx_t_1 = PyImport_ImportModule("pycylon.io.csv_read_config"); if (unlikely(!__pyx_t_1)) __PYX_ERR(21, 83, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_mstate->__pyx_ptype_7pycylon_2io_15csv_read_config_CSVReadOptions = __Pyx_ImportType_3_2_4(__pyx_t_1, "pycylon.io.csv_read_config", "CSVReadOptions",
   #if defined(PYPY_VERSION_NUM) && PYPY_VERSION_NUM < 0x050B0000
@@ -30801,7 +29880,7 @@ static int __Pyx_modinit_type_import_code(__pyx_mstatetype *__pyx_mstate) {
   #else
   sizeof(struct __pyx_obj_7pycylon_2io_15csv_read_config_CSVReadOptions), __PYX_GET_STRUCT_ALIGNMENT_3_2_4(struct __pyx_obj_7pycylon_2io_15csv_read_config_CSVReadOptions),
   #endif
-  __Pyx_ImportType_CheckSize_Warn_3_2_4); if (!__pyx_mstate->__pyx_ptype_7pycylon_2io_15csv_read_config_CSVReadOptions) __PYX_ERR(23, 83, __pyx_L1_error)
+  __Pyx_ImportType_CheckSize_Warn_3_2_4); if (!__pyx_mstate->__pyx_ptype_7pycylon_2io_15csv_read_config_CSVReadOptions) __PYX_ERR(21, 83, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_RefNannyFinishContext();
   return 0;
@@ -31667,144 +30746,144 @@ __Pyx_RefNannySetupContext("PyInit_context_table", 0);
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pa, __pyx_t_4) < (0)) __PYX_ERR(0, 16, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":54
- *                 f"Failed to create ContextTable: {status.get_msg().decode()}")
+  /* "cylon_armada/context_table.pyx":71
+ *         return self.table_ptr.get().Evictions()
  * 
  *     def put(self, str context_id not None,             # <<<<<<<<<<<<<<
  *             object embedding not None,
  *             str workflow_id="",
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_3put, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_put, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 54, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_3put, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_put, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 71, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
   __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[1]);
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_put, __pyx_t_4) < (0)) __PYX_ERR(0, 54, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_put, __pyx_t_4) < (0)) __PYX_ERR(0, 71, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":94
+  /* "cylon_armada/context_table.pyx":111
  *             raise Exception(f"Put failed: {status.get_msg().decode()}")
  * 
  *     def get(self, str context_id not None):             # <<<<<<<<<<<<<<
  *         """Retrieve a single row by context_id. O(1) via hash index.
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_5get, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_get, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 94, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_5get, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_get, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 111, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_get, __pyx_t_4) < (0)) __PYX_ERR(0, 94, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_get, __pyx_t_4) < (0)) __PYX_ERR(0, 111, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":112
+  /* "cylon_armada/context_table.pyx":129
  *         return pyarrow_wrap_batch(out)
  * 
  *     def remove(self, str context_id not None):             # <<<<<<<<<<<<<<
  *         """Mark a row as deleted. O(1). Call compact() to reclaim space.
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_7remove, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_remove, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 112, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_7remove, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_remove, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 129, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_remove, __pyx_t_4) < (0)) __PYX_ERR(0, 112, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_remove, __pyx_t_4) < (0)) __PYX_ERR(0, 129, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":122
+  /* "cylon_armada/context_table.pyx":139
  *             raise KeyError(f"Remove failed: {status.get_msg().decode()}")
  * 
  *     def search(self, object query not None,             # <<<<<<<<<<<<<<
  *                float threshold=0.85,
  *                int top_k=5,
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_9search, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_search, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 122, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_9search, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_search, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 139, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
   __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[2]);
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_search, __pyx_t_4) < (0)) __PYX_ERR(0, 122, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_search, __pyx_t_4) < (0)) __PYX_ERR(0, 139, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":151
+  /* "cylon_armada/context_table.pyx":168
  *         return [{"index": r.index, "similarity": r.similarity} for r in results]
  * 
  *     def get_workflow(self, str workflow_id not None):             # <<<<<<<<<<<<<<
  *         """Retrieve all rows for a given workflow_id.
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_11get_workflow, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_get_workflow, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 151, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_11get_workflow, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_get_workflow, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 168, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_get_workflow, __pyx_t_4) < (0)) __PYX_ERR(0, 151, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_get_workflow, __pyx_t_4) < (0)) __PYX_ERR(0, 168, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":166
+  /* "cylon_armada/context_table.pyx":183
  *         return pyarrow_wrap_batch(batch)
  * 
  *     def compact(self):             # <<<<<<<<<<<<<<
  *         """Remove tombstoned rows and rebuild the batch. O(n)."""
  *         cdef CStatus status = self.table_ptr.get().Compact()
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_13compact, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_compact, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[5])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 166, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_13compact, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_compact, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[5])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 183, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_compact, __pyx_t_4) < (0)) __PYX_ERR(0, 166, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_compact, __pyx_t_4) < (0)) __PYX_ERR(0, 183, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":172
+  /* "cylon_armada/context_table.pyx":189
  *             raise Exception(f"Compact failed: {status.get_msg().decode()}")
  * 
  *     def to_ipc(self):             # <<<<<<<<<<<<<<
  *         """Serialize to Arrow IPC as a zero-copy ``pyarrow.Buffer``.
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_15to_ipc, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_to_ipc, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[6])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 172, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_15to_ipc, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_to_ipc, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[6])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 189, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_to_ipc, __pyx_t_4) < (0)) __PYX_ERR(0, 172, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_to_ipc, __pyx_t_4) < (0)) __PYX_ERR(0, 189, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":187
+  /* "cylon_armada/context_table.pyx":204
  *         return pyarrow_wrap_buffer(buf)
  * 
  *     def to_ipc_into(self, scratch not None):             # <<<<<<<<<<<<<<
  *         """Serialize into a pre-allocated, reusable ``pyarrow.Buffer`` (no alloc).
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_17to_ipc_into, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_to_ipc_into, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[7])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 187, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_17to_ipc_into, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_to_ipc_into, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[7])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 204, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_to_ipc_into, __pyx_t_4) < (0)) __PYX_ERR(0, 187, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_to_ipc_into, __pyx_t_4) < (0)) __PYX_ERR(0, 204, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":206
+  /* "cylon_armada/context_table.pyx":223
  *         return scratch
  * 
  *     @staticmethod             # <<<<<<<<<<<<<<
  *     def from_ipc(data not None):
  *         """Deserialize from Arrow IPC bytes.
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_19from_ipc, __Pyx_CYFUNCTION_STATICMETHOD | __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_from_ipc, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[8])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_19from_ipc, __Pyx_CYFUNCTION_STATICMETHOD | __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_from_ipc, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[8])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 223, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_from_ipc, __pyx_t_4) < (0)) __PYX_ERR(0, 206, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_from_ipc, __pyx_t_4) < (0)) __PYX_ERR(0, 223, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   __pyx_t_5 = NULL;
-  __Pyx_GetNameInClass(__pyx_t_9, (PyObject*)__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_from_ipc); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __Pyx_GetNameInClass(__pyx_t_9, (PyObject*)__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_from_ipc); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 223, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_9);
   __pyx_t_6 = 1;
   {
@@ -31812,56 +30891,56 @@ __Pyx_RefNannySetupContext("PyInit_context_table", 0);
     __pyx_t_4 = __Pyx_PyObject_FastCall((PyObject*)__pyx_builtin_staticmethod, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 206, __pyx_L1_error)
+    if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 223, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
   }
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_from_ipc, __pyx_t_4) < (0)) __PYX_ERR(0, 206, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_from_ipc, __pyx_t_4) < (0)) __PYX_ERR(0, 223, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":244
+  /* "cylon_armada/context_table.pyx":261
  *         return table
  * 
  *     def to_arrow(self):             # <<<<<<<<<<<<<<
  *         """Get the underlying RecordBatch as a pyarrow.RecordBatch.
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_21to_arrow, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_to_arrow, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[9])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 244, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_21to_arrow, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_to_arrow, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[9])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 261, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_to_arrow, __pyx_t_4) < (0)) __PYX_ERR(0, 244, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_to_arrow, __pyx_t_4) < (0)) __PYX_ERR(0, 261, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":270
+  /* "cylon_armada/context_table.pyx":287
  *         return self.table_ptr.get().EmbeddingDim()
  * 
  *     def broadcast(self, CylonContext ctx not None, int root=0):             # <<<<<<<<<<<<<<
  *         """Broadcast this ContextTable from root rank to all workers.
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_23broadcast, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_broadcast, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[10])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 270, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_23broadcast, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_broadcast, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[10])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 287, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
   __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[3]);
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_broadcast, __pyx_t_4) < (0)) __PYX_ERR(0, 270, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_broadcast, __pyx_t_4) < (0)) __PYX_ERR(0, 287, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "cylon_armada/context_table.pyx":285
+  /* "cylon_armada/context_table.pyx":302
  *             raise Exception(f"Broadcast failed: {status.get_msg().decode()}")
  * 
  *     def all_gather(self, CylonContext ctx not None):             # <<<<<<<<<<<<<<
  *         """AllGather: each worker contributes its ContextTable, all receive merged result.
  * 
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_25all_gather, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_all_gather, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[11])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 285, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_12ContextTable_25all_gather, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_ContextTable_all_gather, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[11])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 302, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_all_gather, __pyx_t_4) < (0)) __PYX_ERR(0, 285, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_12cylon_armada_13context_table_ContextTable, __pyx_mstate_global->__pyx_n_u_all_gather, __pyx_t_4) < (0)) __PYX_ERR(0, 302, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
   /* "(tree fragment)":1
@@ -31889,84 +30968,6 @@ __Pyx_RefNannySetupContext("PyInit_context_table", 0);
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_setstate_cython, __pyx_t_4) < (0)) __PYX_ERR(1, 3, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-
-  /* "cylon_armada/context_table.pyx":307
- *                               str key not None,
- *                               str redis_addr="tcp://localhost:6379",
- *                               int ttl_seconds=3600):             # <<<<<<<<<<<<<<
- *         """Save a ContextTable to Redis as Arrow IPC bytes.
- * 
-*/
-  __pyx_t_4 = __Pyx_PyLong_From_int(((int)0xE10)); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 307, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-
-  /* "cylon_armada/context_table.pyx":304
- * 
- * IF CYTHON_REDIS:
- *     def save_context_to_redis(ContextTable table not None,             # <<<<<<<<<<<<<<
- *                               str key not None,
- *                               str redis_addr="tcp://localhost:6379",
-*/
-  __pyx_t_9 = PyTuple_Pack(2, ((PyObject*)__pyx_mstate_global->__pyx_kp_u_tcp_localhost_6379), __pyx_t_4); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 304, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_1save_context_to_redis, 0, __pyx_mstate_global->__pyx_n_u_save_context_to_redis, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[14])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 304, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
-  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
-  #endif
-  __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_t_9);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_save_context_to_redis, __pyx_t_4) < (0)) __PYX_ERR(0, 304, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-
-  /* "cylon_armada/context_table.pyx":323
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")
- * 
- *     def load_context_from_redis(str key not None,             # <<<<<<<<<<<<<<
- *                                 str redis_addr="tcp://localhost:6379"):
- *         """Load a ContextTable from Redis.
-*/
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_3load_context_from_redis, 0, __pyx_mstate_global->__pyx_n_u_load_context_from_redis, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[15])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 323, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
-  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
-  #endif
-  __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[4]);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_load_context_from_redis, __pyx_t_4) < (0)) __PYX_ERR(0, 323, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-
-  /* "cylon_armada/context_table.pyx":347
- * 
- * IF CYTHON_FMI:
- *     def save_context_to_s3(ContextTable table not None,             # <<<<<<<<<<<<<<
- *                            str bucket not None,
- *                            str key not None,
-*/
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_5save_context_to_s3, 0, __pyx_mstate_global->__pyx_n_u_save_context_to_s3, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[16])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 347, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
-  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
-  #endif
-  __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[5]);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_save_context_to_s3, __pyx_t_4) < (0)) __PYX_ERR(0, 347, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-
-  /* "cylon_armada/context_table.pyx":364
- *             raise Exception(f"SaveToS3 failed: {status.get_msg().decode()}")
- * 
- *     def load_context_from_s3(str bucket not None,             # <<<<<<<<<<<<<<
- *                              str key not None,
- *                              str region="us-east-1"):
-*/
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_12cylon_armada_13context_table_7load_context_from_s3, 0, __pyx_mstate_global->__pyx_n_u_load_context_from_s3, NULL, __pyx_mstate_global->__pyx_n_u_cylon_armada_context_table, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[17])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 364, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
-  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
-  #endif
-  __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[5]);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_load_context_from_s3, __pyx_t_4) < (0)) __PYX_ERR(0, 364, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
   /* "cylon_armada/context_table.pyx":1
@@ -32017,7 +31018,7 @@ __Pyx_RefNannySetupContext("PyInit_context_table", 0);
 
 static int __Pyx_InitCachedBuiltins(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
-  __pyx_builtin_staticmethod = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_staticmethod); if (!__pyx_builtin_staticmethod) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_builtin_staticmethod = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_staticmethod); if (!__pyx_builtin_staticmethod) __PYX_ERR(0, 223, __pyx_L1_error)
   __pyx_builtin___import__ = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_import); if (!__pyx_builtin___import__) __PYX_ERR(1, 101, __pyx_L1_error)
   __pyx_builtin_enumerate = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_enumerate); if (!__pyx_builtin_enumerate) __PYX_ERR(1, 157, __pyx_L1_error)
   __pyx_builtin_Ellipsis = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_Ellipsis); if (!__pyx_builtin_Ellipsis) __PYX_ERR(1, 409, __pyx_L1_error)
@@ -32066,64 +31067,42 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_slice[0]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_slice[0]);
 
-  /* "cylon_armada/context_table.pyx":54
- *                 f"Failed to create ContextTable: {status.get_msg().decode()}")
+  /* "cylon_armada/context_table.pyx":71
+ *         return self.table_ptr.get().Evictions()
  * 
  *     def put(self, str context_id not None,             # <<<<<<<<<<<<<<
  *             object embedding not None,
  *             str workflow_id="",
 */
-  __pyx_mstate_global->__pyx_tuple[1] = PyTuple_Pack(6, __pyx_mstate_global->__pyx_kp_u__6, __pyx_mstate_global->__pyx_kp_u__6, __pyx_mstate_global->__pyx_kp_u__6, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_float_0_0); if (unlikely(!__pyx_mstate_global->__pyx_tuple[1])) __PYX_ERR(0, 54, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_tuple[1] = PyTuple_Pack(6, __pyx_mstate_global->__pyx_kp_u__6, __pyx_mstate_global->__pyx_kp_u__6, __pyx_mstate_global->__pyx_kp_u__6, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_float_0_0); if (unlikely(!__pyx_mstate_global->__pyx_tuple[1])) __PYX_ERR(0, 71, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[1]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[1]);
 
-  /* "cylon_armada/context_table.pyx":122
+  /* "cylon_armada/context_table.pyx":139
  *             raise KeyError(f"Remove failed: {status.get_msg().decode()}")
  * 
  *     def search(self, object query not None,             # <<<<<<<<<<<<<<
  *                float threshold=0.85,
  *                int top_k=5,
 */
-  __pyx_mstate_global->__pyx_tuple[2] = PyTuple_Pack(3, __pyx_mstate_global->__pyx_float_0_85, __pyx_mstate_global->__pyx_int_5, __pyx_mstate_global->__pyx_kp_u__6); if (unlikely(!__pyx_mstate_global->__pyx_tuple[2])) __PYX_ERR(0, 122, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_tuple[2] = PyTuple_Pack(3, __pyx_mstate_global->__pyx_float_0_85, __pyx_mstate_global->__pyx_int_5, __pyx_mstate_global->__pyx_kp_u__6); if (unlikely(!__pyx_mstate_global->__pyx_tuple[2])) __PYX_ERR(0, 139, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[2]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[2]);
 
-  /* "cylon_armada/context_table.pyx":270
+  /* "cylon_armada/context_table.pyx":287
  *         return self.table_ptr.get().EmbeddingDim()
  * 
  *     def broadcast(self, CylonContext ctx not None, int root=0):             # <<<<<<<<<<<<<<
  *         """Broadcast this ContextTable from root rank to all workers.
  * 
 */
-  __pyx_mstate_global->__pyx_tuple[3] = PyTuple_Pack(1, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_mstate_global->__pyx_tuple[3])) __PYX_ERR(0, 270, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_tuple[3] = PyTuple_Pack(1, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_mstate_global->__pyx_tuple[3])) __PYX_ERR(0, 287, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[3]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[3]);
-
-  /* "cylon_armada/context_table.pyx":323
- *             raise Exception(f"SaveToRedis failed: {status.get_msg().decode()}")
- * 
- *     def load_context_from_redis(str key not None,             # <<<<<<<<<<<<<<
- *                                 str redis_addr="tcp://localhost:6379"):
- *         """Load a ContextTable from Redis.
-*/
-  __pyx_mstate_global->__pyx_tuple[4] = PyTuple_Pack(1, ((PyObject*)__pyx_mstate_global->__pyx_kp_u_tcp_localhost_6379)); if (unlikely(!__pyx_mstate_global->__pyx_tuple[4])) __PYX_ERR(0, 323, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[4]);
-  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[4]);
-
-  /* "cylon_armada/context_table.pyx":347
- * 
- * IF CYTHON_FMI:
- *     def save_context_to_s3(ContextTable table not None,             # <<<<<<<<<<<<<<
- *                            str bucket not None,
- *                            str key not None,
-*/
-  __pyx_mstate_global->__pyx_tuple[5] = PyTuple_Pack(1, ((PyObject*)__pyx_mstate_global->__pyx_kp_u_us_east_1)); if (unlikely(!__pyx_mstate_global->__pyx_tuple[5])) __PYX_ERR(0, 347, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[5]);
-  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[5]);
   #if CYTHON_IMMORTAL_CONSTANTS
   {
     PyObject **table = __pyx_mstate->__pyx_tuple;
-    for (Py_ssize_t i=0; i<6; ++i) {
+    for (Py_ssize_t i=0; i<4; ++i) {
       #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
       #if PY_VERSION_HEX < 0x030E0000
       if (_Py_IsOwnedByCurrentThread(table[i]) && Py_REFCNT(table[i]) == 1)
@@ -32169,34 +31148,34 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 8; } index[] = {{2},{18},{68},{18},{35},{54},{37},{60},{24},{52},{16},{26},{34},{31},{16},{28},{12},{29},{33},{45},{22},{22},{19},{15},{179},{37},{12},{15},{20},{17},{30},{18},{14},{32},{1},{1},{1},{1},{0},{1},{8},{5},{6},{15},{23},{25},{30},{7},{29},{6},{2},{6},{35},{9},{30},{50},{8},{25},{20},{32},{22},{14},{20},{30},{37},{9},{5},{1},{6},{12},{30},{32},{23},{22},{20},{21},{16},{25},{16},{19},{19},{21},{19},{24},{8},{20},{8},{15},{3},{10},{15},{17},{18},{4},{5},{9},{6},{3},{1},{7},{4},{4},{9},{17},{18},{7},{10},{8},{5},{3},{7},{6},{26},{4},{8},{3},{5},{15},{7},{9},{13},{6},{9},{5},{5},{7},{6},{7},{8},{8},{3},{12},{12},{2},{10},{5},{12},{13},{5},{8},{3},{23},{20},{8},{7},{4},{4},{8},{10},{4},{8},{4},{7},{2},{5},{3},{3},{13},{2},{4},{3},{3},{7},{14},{11},{10},{19},{14},{5},{12},{5},{1},{5},{10},{10},{17},{13},{6},{8},{6},{8},{7},{4},{21},{18},{7},{6},{4},{12},{10},{12},{19},{5},{10},{4},{5},{12},{6},{4},{4},{6},{5},{8},{9},{8},{6},{11},{5},{11},{6},{6},{6},{4},{2},{11},{1},{217},{62},{67},{139},{206},{76},{175},{45},{48},{56},{52},{64},{86},{70},{102},{67},{112},{9},{73},{1}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (2496 bytes) */
-const char* const cstring = "BZh91AY&SYk\005\037\027\000\001\276\177\377\365\376\377\377\377\377\377\377\277\247\377\362\277\377\377\362@@@@@@@@@@@@@\000@\000`\tO\274\350\367\275^\306\360\343\257s\322\333\272\326e[\255\335\333Y\326o\001\356\022\210\212OeC\364\3253F2F\324\230\322{@\232\032)\344\321\352z\203j\032\006\203C@A\262\217MM\244\362\233\324\236\324\230\022H\230\2010 C&$54\304\000\r\032\000d\000\320\003 \0004\006A\352\000h&\"\247\351$\306\247\265OP4\031\000\000\r\006\206\200\000\000\310\001\220\0004\320\000\022\232!\000)\351\n{%4\331=(h\315 1\003!\240\000\030\200\000\0001\003A\246\232\020`\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\004\222\001\023E?MT\375Sx\204\311\224\362\032&\rM\030\032&j\003@\300\201\243\010\323\t\210`OD\364\324\247\025\036|\343\032\204\361\\l\347f\300T\363{7\3325\027\t\365E\344\\)\312\304\377\205\345c@q={[P\3326\310\276\2018M$\266\330\031\220\314\206a\252)\234\222\320\304\220L\251\230\013\304q\244\305\007v\3250v\034AJNE\341\205\271\031\340\241X]X\004\214\242\006\223w8WsD\346Q\315W\265\266\022 \264*\034\236-M\026Fu.r\252\313c\216\025\304E\025\326E\373\023\243\004t\034eK\270=#\354bo\320\375\217\334\352\024\337\346\023\353\256\255A\322]B\316\210(z\221\350(\255\372\330D\r\373\316\266\302\301\361\251\t{\020|'\272\325\347{\206\003\345\331\211\227^J\254\007\211K\365\261\362Y2\364\277\317\003g\327\235\235<`\322\260[o<\246K\243}\265\312\261\337\227nD\263t\377\325!l\223Y?c)\\I.&\rD\206\005\325\375\303\037\346\221q+3E\201-\022\232*\201#\204\206\226\022\304\354\253\337]\242Kz\211\247m6Q\254k.54\227/I\355\021\353v\222\343\354oy\376\274\313\227`}\350\004d9\231\374\\\351\005w\325\n\026D]B]\035\211\364\3426\367L\230.=@\342\314\320*FM\275\007\335\007a\251\361\364\022\3151\350\355\365_\304z\255Y\250\342\274)\251e\202\014r\343=\024NqDU?\035\003s\230Efdx\216\003\2338\036\222m:q\351B\226\033\337\350\311\372b)\331\303f\222\002\333j\263\336\2064\335\242u\257\030\320G\310\315\022o\212\256#\260\306\266\021\343i\334ni\202\360'\315\213\007\350\224\3136Z\271\312m^\365\273\n\354v""Z$\350\374\026`2a\035\244R\007*\272\3425\223\274\010\230\212\"\251\375D?\021\360\231\025ige\032M\223#\260ED\221f+\261\265\310q!d\025\214\266\264\236\004\364\323\321\202l\311\211<y\350\337\277\006QL\367\323\222\236\364\007F|-\331\307U\206\032\356\225S?\243A\314\271B\022\323;\362'\363\364\267\343\363\311\230\023g\260\3668\332X\261a\277\236\253#\036\375$}-Y`\003\356\361\311c\253\223M4Y\260\325TTdo\347\020C\230\307[\257\272\335\260\030g\252\030\210\344\2342\005(Z6\364\363\353\326p\325\301.m\261&\256\202q.B\271\3702\302wJ\330\214`\3369d\325y\263\342H\251\004\2179\354#\224)\241\343b&\264\031\336\223W;\250\305h\271M\303\263\207\3670-\265\301\337\010bv^\240A\224\222\305\342\020\363\025[\331\257\231\321_\252\0072L\016\265\245\226\333\321\201p^2\354]\207\341\234J<\231\277\303+\255-\366h\215\341\217\207\336\312t\014\340\361\034\214\260\014\243\005\370\023\226\347s\231?\234\r]:*\240%\205l\250}f\215\362\216\213UA@\325\2470\362:?=\204\026\371`\234L\266B\254yP\226\275[\rc,\330\325Tk\2533\033\235\033%3\t\241\210\231\267B0\210%\003n\275\034\r\\\023\r\216\366\325\273\205\301\312b\214\223lX\275W\303v\252s!\371g\254\304\036\031\242N'4\231\266\366\340F\215\235\357\345/\010+\234\347Q\220\033Nq&\321\211\273\225\006\311\000\226\003\270\350\333Y\343^\214-\350q\3572\r|\033X0\230\352\354'\035A\006c\214\330\206/\002\240\346\210\007.}\020\323\311\344\313vL\251c\272\202\340\301\0078r'Z\200\364\311\207\253\231:\020&\332\261\321dJ5a4\200\270\267\215\332\330\342\010\222\341\306$\373SJp\333\264\2254U@\r\345[;\242\203\350\036\270\201D\311\272Kf\233\205gA\332q\\c\034\336\320I\222a*\336\220\366\340\332g\245\014\257F`\373T+ \241[\221\201\365\322N\037\022-t/\265\264\0135'\033\217H\312\311\r4\312Wk\213l\261\214\021\275\303\033mx\242\240\010`\315\355\303\254\261\"\215P\330\260-\272m\276\204\267.\276-\357\254\334H\330\331\210\204\351\025\3573^\233\003}\033\204\317\34530\364\355\300<\254\367k\220\223\307\347Hd\031\033\033\252R<\276}\217\355\361\305x\\oC\313]\002pP0P\326\337R\001Q\257\272\254a\255\001\20732""\034\311bg\232\253[F&\350\365\370t\300\3059\r#\221\231\206b\025\316\033\260IpAT\310\215\031\224\362{\306A|\212^\260C\354r+\036\326\253[\216\2445\225\214T\026\216)\274\305\010\226zf\243Lg\337#\006z\321\273\230\224\355o\020\317\222r\261\243\205\341\032\267j\220S\226\264#G\033\225sI8+\274\326\270\256\\\361\345\355\207\006\376x5\250\240\207\252\345|\276\316\310\241u\216`iHxb16I\004\252\007\242/Jx\356|g9\270EJ.\316\307j\231L\252\216\220\2365DH\007L\221C\261B\3035(\315V\301\307\261\250\356\024,{\221:8\022gb\271\346\222\022\021J\205ULX\2235n\"\310J\250\221\276\331 FE\327eE\214\212\333\\\030\r\223\t$\326\226\341xo\355\243\224\267\252\013IN\306\016s\230\024\233\342\345\242\004B\234\3742LmH\2430\003\002\252\2704\363F\214sT\036Hq\201'\026C7\002f\031\205\301\275\217\r\244\266o\005\327\035\365\026\247\254\314\314\314\032\250\341\014\215l\225ukZ\006`\262\351\323\014s$\242I'\215\201j\315\354\262\270+\250\"\240\332\331v\303\340\000\316A\314O~\231\\3,}\271\321&;\265\320\242\346a\231\225\200\310n6s.X;S\032\322\321\250\214\372I,\372DH3\361# \331i^K\376\366\340\301\0219\255\261\320N\032\032\372F\2474\0307w\246&\rv\r`\230\024\201\355\210\004\231qx\201\266j\265\315B\n\335\352\332TFy9\310\357\003Hc\006\210\031\344\325\312F\260_\266\330\261+eF\221\200\277\260R^XY\026\220\2709K<\365S\0316.\261A\226\020\0318\301\240\346\211c,\260.\360\016K\357\317/)\220\235\313\373\313\242.\335\326Zk\t\031\356\2512i\010w\253fE;\210' \306\352\351\261PHl\351 @\036\021\316\220\305\006\004\005Q1;\333\353P3\221^\207U\005\375\356\231\004\346Q\t3S\027.!6\034\352\344\256\245\254\014\255\254\320\207\247\360%\027\304/\274}2k\250D\230\033ff!\307Pal\253ZQ\014J\236E.\351\245M\027Z\024M\275M\357*\037]\303\246~<\323\227\223\314\270\241\034\333\0352\272dj\203\0047\004\313\226\316=[\010\332\3465\003\335\314\214Bm(o\027F\033\031S\201\264\327\006\323T7\333\0044\317\324mU\335mH\\\316\344\255\025&\0313!\270\251\035#;\031\tRv\026\034R\rX\272\333A\364\273\301\240\023\014\334\366\227\026H\337x\210#R@\346\220\204\252\327\314M\271)""\350\265\232\265UCCYA\265\025.\006\340\353|\202q\357z\265\376\310\220\362\371\222\016\330x\303\366GQ\230\001\274\37368\307\335\000\356\213\3748\313\213\263\315\301\323A=\274z\005\337\3453~\246:\236#\274\231\376><\201v~\351\243\265\201\031\357\004\250n \213{\204\370\035j\344y<\226N^\336s\314Zt\327\273\376\361\212\n\342\206\256\237\021\3411\323vD\320O\212\322\001\200\357Z\227\r\216,\251\351G\016\023\031M\344\326\351\036[\311\177\213x\356J.\334 }\252zS\006F\370\304\327\356\264\316\327\001v\375\232I\307\260\245]o\267\002\211(\265\277\212\247&/\341%\263)S_\246G\274\227\357\246\311\203P\377\312\024mE?\"\341\331\360\215\226%$\337\254\321\310\260\306}\305\341\315\031^\365+\024\270\023:\326\261d\264^^\014\275\300\326-e\251\222I\253&T\213N8\357\340[\273\t^\332\330Z\002\330\037\235\314\305\203s2\356\351\351\n\035\255\256\335\001\013\006\247\212$\317\361\342\322\232\372\326\346\356\270\342\255\307mh+\2039\203L\221@\202f%a\221\037\347cz\030\207i\321\334\201\033\304\033\234\245$62\222\277c\346\361\272}\033\341-\313m\223\334\354\351\213\020U\207J.\233\377\342\356H\247\n\022\r`\243\342\340";
-    PyObject *data = __Pyx_DecompressString(cstring, 2496, 2);
+    const struct { const unsigned int length: 8; } index[] = {{2},{18},{68},{18},{35},{54},{37},{60},{24},{52},{16},{26},{34},{31},{16},{28},{12},{29},{33},{45},{22},{15},{179},{37},{12},{15},{30},{18},{14},{32},{1},{1},{1},{1},{0},{1},{8},{5},{6},{15},{23},{25},{30},{7},{29},{6},{2},{6},{35},{9},{30},{50},{8},{25},{20},{32},{22},{14},{30},{37},{5},{1},{6},{12},{30},{32},{23},{22},{20},{21},{16},{25},{16},{19},{19},{21},{19},{24},{8},{20},{8},{15},{3},{10},{15},{17},{18},{4},{5},{9},{3},{1},{7},{8},{4},{4},{9},{17},{18},{7},{10},{8},{5},{3},{7},{6},{26},{4},{8},{3},{5},{15},{7},{9},{13},{6},{9},{5},{5},{7},{6},{7},{8},{8},{3},{12},{12},{2},{10},{5},{12},{13},{5},{8},{8},{7},{4},{4},{8},{10},{4},{8},{4},{7},{2},{5},{3},{3},{13},{2},{4},{3},{3},{7},{14},{11},{10},{19},{14},{5},{12},{5},{1},{5},{10},{17},{13},{8},{6},{8},{7},{4},{7},{6},{4},{12},{10},{12},{19},{5},{10},{4},{5},{12},{6},{4},{4},{6},{5},{8},{9},{8},{6},{11},{5},{6},{6},{6},{4},{2},{11},{1},{217},{62},{67},{139},{206},{76},{175},{45},{48},{56},{52},{64},{86},{9},{73},{1}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (2246 bytes) */
+const char* const cstring = "BZh91AY&SY\222\250\\\222\000\001l\177\377\365\376\377\377\377\377\377\377\277\247\377\362\277\377\377\362@@@@@@@@@@@@@\000@\000`\010o\274\367\263\317 \306k\327\002*\025\005Iv\335\301\356\tDBeS\330\3222m\032\214G\240L\322M\244\365C\023O\0204\236\200\2006\210\032=#\365\032\217\322\t\351?S\3122\rS&\220M\243S\324\003F\230M\244\000\304\006F\004d`\020\320\000\032\006@\321\204\300\003D\217S\324P\362\200\365\000\000\000\003@\r\000\000\000\000\000\001\352\000\000\002SD\023D\323M!\244\322`\320\324\302\006@\0004\000\000\000\000\000\0004=M4 \300\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\t\024F\200\020S\315Sh\311\244\236\243\312z\232\r4\0316\243 \000\000\000\000\003@\000\320\026#\253:\221Q\224\250\271>u\317\307\365\306\321\250\271\314\250\277\362\347\0252\213\356f`\0343|>\016s\271A\t\304\217\371\203hm6:MI\032\363\211H\220\n\261\233\363\"C\277\022`\354\350)I\336\032?\3543u[\357f$;\261\r\314\302\317)\243z\366\272\244\214\302\3231i\347\256u\247E\260\313*ma1\256\301r\007bF\266\363\317\261\037\251\325\036\302 \2246\341=\017\265@\3238\203\311\244Lm\212c\034\332\356}[\003\315\035'\336\014\201L\020\223\017\035c\234\345\211\242P\027\202\245l\364\002\344A\225\257\005<\306\376ZT\210\221\304\215kW\016Z\013qsu\033z`\177R\373\251,\207~\235\264\222\324\351\377\252B\326Mi~\034\245\201%\031\351\300\221~\270\353Vk\206\325\305\360\271<T\226P\236 $\252\365\234\265En\321\2057W\234o\364SjT\354#X\326m\267\003\322\223%\277\264\373\033\336\203u\374_L\017\335\022\035{}\010\335\t\257\232\r\023\355&\366\370\036\373\035\026\334\204\3001@\014#\001\364\"\347\255\003\243\264\277\317\0214\243\027\207\246\375\373\317\213\213\005\027P\316\217>\002 i+4\206\351\237x\231c\242\"\345\203\334QH}J}\272\013\016\036g\277\355Q\260\025r\247\327\233&\027\023\234\270j(\327\327f--\323S\200x\000J\204\030\2222\365\346\256\262\233\373\234.\352\257K\254\3214\252\36098\216\021\330\212\250\343\215c8\021\305\021T\363\304?\021\346\231\027%\371\372\206\323kQ\336\"\246VW\325\332\215r\203\324\031>\331]\255$\002#\016""\314\370_}\037\177S\265:\266\331\373X\350X\376\346\222S\327ob\222\2544\357\336K\262T\202\255Pq\353F7\211\235\237\r\361\265\311\204\361k\250\3250\311\016\205w\314oo\272\360\002\307\006\2059]\323\330XP\036\036\234kB\301\244\366rr\324\244\004\335\030\232\203[)\201\300W\032\272:v:\217\310`\231e\306A\016\325\230\234K\240\257\350\362\362\306xK\010\2078\0174\222\256l\371\310 \352;\340)!\355\224Mfj\301&\272w\321\213\221\232\233\207[\037\356l\003\323\005\0022\222X\274B \326\326\204\263\223\321\277f\007L\310\037B\256\336\234S\031\031\231\267\341\265\370\354\021?c\3743i\274\277\322\252Y\0037\177\320\242\224\016\001\322\202+\317 \3160\313\250\250\303L \324x\301\335f6T\024Z\024\302\303\035E=7^\005C\265A\221%\217\343\276N\243\036\302OVLT/_\273\262\3263\004\277:\265\325\177GR6l\022\020\203\311gt#\007\201)\315\375\355X\333:c\346\357\255\272\340\034\346S\034\273\026\334\025\2732k\263B#\314\256\332J\036Sc\035P\246\246\334h\003\021\312\310\177!\016ID\227!'\216\005HB! )3\000\031\276B\004\031\245\347\276\354\327W\326\306\323\000\340\317j\032:\3708\020q\"d \"\340\305\312\031\270L\275\363\206\236\227\223oI\225,\356\240\3001\223\270\354R\366\221\014\231\031\311\340\257>\\\224\304\345nP\034\006\\\256\276\\a\022]\2261'\332\232S\206\342\322T\327Z\000rU\316\350\241h\314\213D\n&\222Z\347\260\260\232OH\307\270\353\2042L%W\234=\261m\223\330\2060\235B54\236\322c\030\265pr'5\252ZUC\016m%\250\352\211\260\221\304\271\245\256\376>\344\271heLQ\336\360\026\207\007BT\334\317\tq+i\340O\215Sf\321\270\372\322\335\303D_\332[u#S\273\247H\257\035\233\004\332\r\214\304\234\375\332A\r\374\241\325\321\206\271\010\211\035\t\r\005\2576\032\225\007[\222\370\361\347\317\337qE\0210\204\345\023)\257\244\350qS0Tu5\3261\344\001\220m\242\014\010\034{t\233g\367u\3439\231A\016\203\260\333\033'\262\220\333\225#T\352\306\211[m\256\254@\220h\221M\013\024>]\013\207\275\252\204\240k\2521@\263Nd\321\340\321\\j\306T\356\026\321'2\323\302\225.[I(+\236\\\205\014{\372\247\ns\326\2069;\035\255Va\302\306\234\013\351\342\020a\324p\306m""\320a\3324\032\023\354m\026HS\231\006fke\002\227\00418f\256\346Q:\326\2561f\233\351\263\265YL\255\035!<n\304H\007L\221C\206\205\215JQ\251\\\301\315\263Q\334(,\021)\270\027\263\261t\365$\204\204R\242\255B\3113\\\344\323\003Zr{\236\231\211\344e\346\242\306\212\237(\3052\302\362\374\"\265\347g#\336\240*&\236\246;\3674\024\233\342\345\342\004B\227\224@k\251r@\010\013_%]\341O>\342\232$\210\027\245\002;\227\246\306\305\311^\214\332\3125\342\030`wU^\242\271\215\266\303V\360\\\314$\254\257ui\033\013\262R\231\300\324*\204\320\247mz#L\255\266\313\243\274\225G\035\271\255}\350O$I\224\364a\325;\216N\241\323;s\222\254\215\215\265x41\265\316\010lf\362ZwIQ\211B\321\210\211\006e\244r\247E\235\235\305\263\212\016\372\3412\200\346\345\3408|\021\233,\240h6\324*\206\201\314\020\2561\006\323\335\336\r\243\237{\233\242.w\257%Q\347I4%8I\334\244\257\243\305\3473on\252\353Vh\322\030\366\221Q\361B\371:\005\253\234\264ST\362y\241x\263L5\0029\234\345\315g\231\227L\341\325\257<\274\006Bw4s\235\357\336\337,o\204\214\370\252L\232B\035\353\265\"\234h'\"i\347\316q\252\247G\220\300\262WZ\263\252*D\027\027nv\373\034\235\022\265\252\002\334b\023\314N\306\322\236\350\025\221j\336\2253:\345Z\020\353\244\312\210\250\352JQ\220d\310F\272\035(\223\007\263S&\341\254\313}\026,Q>b\310\222f\355Uo\266ZB\322\266N^g-\032\207\234K\177\016\246\222\3460P\330\3601\330\202\007'\223\n\t.\235\311\245z\014R\3107V\007Pu\266\223\352sz\2420\026D\226\023Q\332\253\244\263Gt\337V\341\205\210;.yj,Li\264>\n\310Phe\304\322\236\223a\003{K\255\304\037\023\274\032\30107Q\245\310\2229O\021\004o$\016q\002&\357\277\030\312i\246\345\\\"SU\004\321:\340)\300\247e\263\322g#P\365\336[\201\276\310\201\026\350\034\343}>\265TC',\330\274\250\207\225\0163\345L\276\335\337_U\003\311\223{\372K>\302\212\236\0032\\\344\244.\3777s\331\373\201d\373\320\027\255\306c7/\025#\366\312e\355\235}U\356\345\365\n\n\347\315\321\310QN\037\317\nz\027\262\003\007z\374r\344\333\323\317\356<\335;\246\362qZ-\001\357\257\302\234\276\201{L1\001[\307y3\2260\347D\260.""\266\321\353\352s\330\265`\302I\305\270\233\007\274\321\327\322\241B\351\322\3375\322\247\023\r,\324y\205\363\344\031g\025\252x\322\265\315\222\331p\357\2071l\252x\260TX\251uyW\npb\\\313@\"\264\021\232\307fp\344\003\013r\033\374@r\201\327\n\2074\216\236BX\004n\272q\214B\031\306j\240P\304\036)I\264L\351W\376\244\325\nM\330;h\2114D:\222\224[\313\367:^e\356l\265\244\367\273\246\n\334\377\370\273\222)\302\204\204\225B\344\220";
+    PyObject *data = __Pyx_DecompressString(cstring, 2246, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (2300 bytes) */
-const char* const cstring = "x\332\215VKO\334X\026\206(J\303\014Q\032\222!/\222\\h:\005L \341\221G\327\320\214\n\010\010\251\247\223\000C&#\215\254[\366\255*\017.\333\370^\003\325\322H\275d\351\245\227\265\254\245\227^\326\222e-k\311O\340'\364w\257]/ a\244*\373\372\370\234s\277\363\235\307u\226\344,k\223\212\022\363H\201\232\0263\262RB\014\263\314ln:6'\256\307tf\230v\261#$?\032\244\354sA\362\214\230\266\301\216\231A\250m\020\333\021\204[&\324W=\207\032:\205J\313\353\252_(`\223C\223\035\021\303a\\)\263c\327\341\214p\341\231\006\343k\324&\216mU\210\3561*\030\241$\237\030\211\022\025\304\344Dwla\026}\307\347\330\226\224Y\331\361*s\260\222\256(\347f\321&\302!06f\225\237DCn\231*\245\216\217<S\320\274\305R\205\004T\301s\312\337\262U\201\222#S\224\210\250\270\214dR\271\360\250\315U\030\035\223D\r\026&\310\023]l\2569e\227\352\035V\326\273)5\023R\022\243\367eWT\010/Ql%|\027`\013\216G\364\212(9\366\034\365<Z\331P>d\304iXk\240\207\035\213]\031Z\226l \236-Woou\361\231\251\r\022\2067Y\007\322\226\212\323\361\005q\n$\357\370\266\301\311\024=\006\270\037\215\351\255\313!%Y\367]\327\361\0043\266\354Cj\231(\017\307`/d~\241\014\220\031=C\000?\203\030$_\231\027\244\010\253\226r\022%R\252\266\371\005\245#\301n\243\352x\033VK\272\263\330\026-\377C\021\276'\t\007\326_\035p\240JeM\261$\3714\230e\346\231\007v\220RYf@\243\352\311&\037\337\177\234]z\267\244\n\327c\377\005N\2160\362\272\205JBy\312\340}\323\022@%\323\315\347\310V\201T\034\237\330,!\335\205^\267\001z\310&\034DbA2\2526\250\000A\032\314\321=\2314\257\346!\223\326\033\324\342l\356C\017\313\200\234\026<\325u\306[\264\177\364;\311\331F\304p\320z\334\241\207l\327\351%*\221u\321\264#\230K\312\264\242\022\205\216\375\215yN'\243\273\016\212b\313\006\244\226\276\222\264\237\376i\253N\221U\346\330\207\314C#\010V\226\317N^\2226\267\222\231\376;5\014\315\226\364K2\t2\360\352Xw,K\206\213\n\231\243y}\271\253w\245RB\306\312Eq\253eV\364\212\005\352\250W\246\006}\251'\205\255\251\246\235s+\307\210W.Y9\317\0145\232Z\323\210\222\371\331u\242\332\203)\340E\235L\311R+\252\306""\222\344Ju8c\266PS\2443\324L\236\230\0302@n\376\306\310\362\317\344\325\245\266\263\035TU\201\372\226 \232\3461\303\327\231\246\021\303W\034\331\216=\213*;4\251\205\267\272i\233\002/\023\246V\016|\206as\005\324\345d\000\032=\314\\\226\311\016j\023\324\363\276Wj\027\271\343{:[\021\272\233}\371\322rtj\225\034.\262o\026\337\376\344\267\363I-\371F&Mb \006\025t\356\212\267Is\312]\3221=\347\363Y\206\321>;\237\333Y\333\332ZM&{\367\360\351^\317\265IJH\324\264\013o\3212\034\235\362\225\367\200\241\025\325\371\324#\316\267\316\227\036\251\236L\327\036\231\034\353\232\351\352=\302\"\023\027\237\265#\307\333/X\316Q\317\013\327\357U\364T\377\365\2108\243\236^\352\021\t\007\225\353]p\005\341E\030\211H3\321}\357-\313t\271\3115\355c\345\030\377uL*\355Whn\263\302\016C\345\330:\223\203n\2563\363\320U\035vZ\351\322\222\tBy\247\261Tz)\257\330\272\351\200\"\017\243\335\264\031\317S\316\362T\350\2456\227y_\337g\270\026t=i5)\324\361\214J\226CN\323Z\013\360%\233D>\302\025\002\3200\325u\270\323\367\323\034\264Z\3264tT\236\346s\334}[\350\342\030?\315\025\236\256\246jw\233\317\365\264\271,GM3$\r\270\226\r\251\256.\032HJ\032\n\355/=\265\247@{\241\251\246\326q\0041\333/\253\361\317\220\017\257`\321\"G\216\251X\\@[\227\251H\317\243V\221hZ\301\267qE|\335%\241\004I\221\" \374\313\362\260\303]\036\225\246\215\"\321\204\263\2171\"\261\265\031N\306H:K\366\031\"\245\206\326\212Q\355\350\311\301}Y\314\0275\255LA\252\206/\n\3719Qf\202\312\003U\376-\205\000+\337\002\032\233\226;WD\215+\003\\\333E\334n\0054\001\n~\035\204.Ev\366]\307\205\310\255\250*\3254LTM/1}\237\373\345\344)\rV.\025\347j\345\333\256\251\357c\333\367vK\357P\345J\323\016d\"p\363\251\225\200Q\263\016\205w\310,\025\245\206#\302\353\314\313KC\241-`\307rY\304@\226W\216\343:\3519\217\341#\313\346\362\216\321\313=\307\021\034\336\333\314\241\227\324F\027\205|\221\353\236,\363\244O9\263\nj\346\244\244a\225N\363\256I\244]1\225\324\030\344f\331\264(\276\036+2\247P\360\224\226\251#C%\307\220k\237\003\263\313\205\203\277\347\353\"%H@\033\327\022""\340\227\034\313hM\210d\002t\315\001\330i\373BX\000\200 \014\016\316\221/\337E;0|,\371\214\313\2028*\264K\3234\216?V>\250~ 3S\\\030\331,\240\202\n\231\221e\242v\311f\223\031\275B\344!\216\343\347\371t\337\377a\264\r\010\236\261*\311\353\266\274v\217\251\216\357\351\276V\221\035y\324M\207\323\005\231\364\337\026\371v\227\342\357\271\363\357\373\006\027\032\363\233\365\203\323\376\346\300\323\320\250\316\324\326\243\033\321L\234\213?5\007\376|\262tr\030\354\205\363\315\241\221`:\234o\214\315G\243\321q\354\325\357\237\3667n.\307\271\363{_w\360\245N\257q\361{\256\371\2144\037>\302\365\374Q\337\340pp\24312Y\315U?\3276\242\211h+\336\253\317K\017\257\203[\201\036\016K\0173a.\004\260\373\001\017\307\341s`\2421\261\320X\330\254\373\247\233\215\235\335\346\300\303\360qu\2636\17760[\333\215\036\305K\311>\315\241\273\001\000\334\017\216Bz6p\347\304\013\036\302\374]u%\032\216fcQ\177-\241\234\215=\221P\360\033\237hN\374\320\034{r>\3267x\373\344C\370\267j\261\206M\207N~\t\007\252\337U\017z\227\215\241\2610\247\356O\302T\253\377l\340^\260\332\030\235\252\365\327\036G\033\361D\274U\337;U\261\374\024l\204?@\357\212X&\033\223K\215\245\255\323\207\215\355/\215/\377\356\246s2\242\315\241\321\240(\r\377\022\340r\3732\263\341\207\332\233\350A<\022\277\255\217#\263\017\372\006\247\033S?\307\237bdA!\354\315\016\270\255\347\256\311O\023\\\035\300\327D\337\340\320I6\370\024\024\302\325\220\236\337\352\273}\257qW\006\207\234 \003KQ.\332\213\347Q\r\003x\023d\303O!\253\276N^\337\r\226\202C\010\200\377\316\211\037\254\005\007\315\357G\0033<\250\"+\023\325\0275Z;\210n\302\301n<\032\037\324\373\257B\364\262v\030\375+\336\216\217\352\310\236\264)I:\036\205\231\352\275\352v\365\177\021\302\270}\362\237p\274\005w\250o\360e\315@\224\353\365\033\365\347\247\251O?X\017\323J\030\270\323\2703^\035\256\202\247\263.Z\246\342\361k\266O\234?k[d\342\341x\246\276\231\244\266\313n*\034o<\236\255\355E\357\342\205\370s=\007\273\221nP/NiZ\216\337\302&\233\253\263\327\213\230~\215\240\256\235\224\375Du\274:\177\321""\036X\223\032\332\225\336\277]?\311[\036L\006\3642\252[}h\215\021\351\332D\003\014\r\007c\341^\365mm\262\246G\367\343\233\361F=s:|\025\312W\321\255\250\024\347\353\337\325\221\244\263'Oe\211>\013\367k\252\2613\341\275p\007\035%\000Bz\371\312\374Y\210\236\307\003 Pmq})\234=}\326|\372\354|Tnd\325\306\023\260\3116\331\3503Rq%\235\213\321\233\370A}\244\376\366\024\3416\311xbo\327r\262\206\217\002#\234\301\214YB\335^i\375\032\275\360\256\276P\377|\232\266\227\264\030Oi\274\026r\177\363\346\237N\376\032|\272x\n\250/\271lvM\336\322\217\334\313GA\362\271\227\316\370\364\220\376\360\007Ma*L";
-    PyObject *data = __Pyx_DecompressString(cstring, 2300, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (2051 bytes) */
+const char* const cstring = "x\332\215V\315S\033\311\025\007\227k#\022\\^l\007\257m\234mXv\005\004\344\205\340\304QXR\002\014\245\252d\3710a\343T\245\246Z=-\251\303\250{\230\356\021\322V\245j\217\034\3478G\035u\324q\216:r\324QG\376\004\377\ty\3353\372\004\333\251\222fz\336\274\367\372\275\337\373\275\327\223E9\3079\300\252L=T\304\314\241vVK\220\315*\224K&\270D\256G\t\265\031/\r\204\350[\033U|\251P\201\"\306mZ\2436\302\334F\\($\035\006\352;\236\3006\301\240\322\363\272\343\027\213\260I\225\321Kd\013*\2152\255\271BR$\225\307l*w1G\202;uD<\212\025E\030\025b#U\306\n1\211\210\340\212\225|\341K\330\026UhEx\365\014XiWXJV\342H\t\004\306\366\232\361\023k\350-\023\245\304\361\245\307\024.84Q\210\203*z\242\362)[\223(\272d\252\214T\335\245(\235\310\225\207\2714i\014Lb5\260`\000\236\032BsWT\\L\006\250\354\rC\312bPb\243\267\025W\325\221,c\330J\371.\004[\024\036\"uU\026<\203=\017\327\367\215\017\235q\222\326.\300Ck\352T\247\226E\373\220O\336%\375\255\306\237\251\331 F\370\200\016B\312\233<\205\257\220(\242\202\360\271-\321\022\256Ap\337\332\313\371\333)\305U\367]Wx\212\332y^\305\016\003z\010\233\256\352\372\2022\004\231&i\004\341\247!\007\215Wz\025\225\300\252\247\034g\t%5\333l\375\335\340x\246q\204\020~\024\220\232a\300\256I^\303dS\207\025\250\007IC\2454{`\023C\023\216\216\336\036\255m\276\3314|\364\350\177`{\t\321\025\210\003\004\001\326\351\234|\346(\330LWQfP\276\210\352\302G\234\306X\272\2407l\000\255\301\221\004|`\201\322\246\344XA\336\026\230CS\244\223r\261*\325\326\373\330\2214s8\002\036\204\234\360\030\023Be\017\315#\177\200\371\td\014\016z\217\357\024uQ\005\327\r\264\320c?SO\014jp*\240\214y\016\273\365\364\215\244\377\364\017n\270\255y!x\225z@]E+\372Y\0244\036\231\355\364\362_\261m[\\#\253qB\000\356\3675\"\034Gg\0025\315\340\002\331\032\3526\255\024\347\271=.\356\221|\233\324\035@\005{\025l\343W$\246\242e\332,\343\326k6\223zI+\005j\233a\322\233\037\030\255\257\355!Chj\002/\021\264\244\311Q2\255\240q\323\352\340\214re\372~0\206\230\214Ml\235\240d?S\264\365\003\372\376V\243p\001\204)b\337Q\310\262<j""\373\204Z\026\262}\203\021\027|\r\010Te\330\201\267\204q\246\340e\214\324\366\205Oa<\334\021\352V<\262\354\021dn\3134\347\373\000\215\274\037\225\362\222\024\276G\350\266\337\257\035v\034A\314\024\324\373!\033+\234\271\343m\334:\332c2D3\271w\273\371\374N<n\207'\302\360:\323\307!\306\311\262\306\336\002\341%\360\374#\357aw\253d\016\215\021q\2417\364G\244$\036y#2=k-\346\222\021a\211\252\361g\353Rx\347EG\\\216\274p\375QE\317t\317\210HR\354\221\362\210H\t \2477\346\n\204\343a\304\"\213A\203\275u\034\346J&-\353\250^\203\377\036\314\031\353G\320<\241\305w\024\310\301\t\325c*3\230X\3208\003tzU\262\342\376\307r\320;\246\252X\3269a\002 \362`\3362Ne\001KZ\300\212\224\373X\202)!q\037\021\014@2U\327b\002r\240\253\036R\226\325[\000b\272\023\364#8\203\024,\030\266\004\034\222\363\244\n\275\276d6\021RY\276\204\273\317\025Q5\370Y\256\362\210\231\212\303\275\234\031\351e\315C\313\2625\020p\255\330Z\335\\,\200)\356\032\350q\355\251\337\352\375\205e:\227\300\311@\271_1\343\233BE\274\242\203K\022\252\214\325\0376\240w+X%\307D\217&\226U\3649\\!\277aR\030ALSH\010\376\025}\006\301]\237`\214\003M,%\316aV\350\330\372\030\307\263\"\031\030\226U\301\000\223\005G\267>\267+Ta}r\351\277c|\302\312w@\215\343\312\340\ny\300\225B\000\334\205L\334:$\016\316\3417\330\323\325\305:w\205\013\"\267n\230gY0\010-R\246\344\\\372\225\370)\t_/\r\212f\345s\227\221s\330\366-\357\351U\r\372\226u\241\241\205\233\217\2358\0303\242\200LU\010\270?\334n\265w_@kzYb\022\016\314\270o<\n_/\\\352;LH\351\t\241$\3614\007\343&\222\324)\232\201\220d\017\253d\232\016\215\t\353\216\221aF\223d\025\346`\370\336\252k\270A\3013Z\214\000\324ea\353\265/!\030W*\001\177\317'*\311T\2016\\\313\020WY8v\257}\343\366\034jR\260\263\316\0011@\333w\201\236\024\276)|*u9/\213}\2520\273vT?4\374D+KR\331\331,\304\007\240h<\267\220q\235\315\306Ss\033\351\223\023f\376w\313\023\377\207\321\t\005n\331;\032\261a\313\317\356\2614\360\275<\321\243\310\245\207\335d\\\214\311\264\377\276\310\347C\212\277\344>|91\265\321Y?h_\\OvS\277\013\355\306Js\257u\257""\265\022\345\242\343n\3527W\233W\325\340,\\\357N?\n\226\303\365\316\334zk\266U\213\274\366\323\353\311\316\375\255(\367\341\311\307\035\274o\343\317\270\370%\327\375\032u\237=\207\353\207\347\023S3\301\275\316\243\305F\256\361Ss\277\265\320\312Gg\355u\355\341u\360E@\302\031\355a%\314\205\020\330\323@\206\363\3403\265\320Y\330\350l\034\264\375\353\203\316\273\323n\352Y\370\242q\320\\\277I\2555O[\317\243\315x\237\356\364\343\000\002x\032\\\206\370&\365\360\312\013\236\201\371\233\306vk\246\265\026\251\366k\035\312\315\334K\035\n\374\346\027\272\013\337t\347^~\230\233\230zpu\030\376\245Qj\302\246\323W\177\013S\215_5.F\227\235\351\2710g\356/\303Dk\362&\365$\330\351\314.5'\233/Z\373\321B\224o\237]\233\\\376\034\354\207\337\200\336\035\271,v\0267;\233\371\353g\235\223\367\235\367\377\032\206s\261\205\273\323\263AI\033\3766\200\313\203\333\310\206\207\315?\266\276\212\036E\177j\317Ce\277\232\230Z\356,\375\020\035GP\005\023\341hu\000\333v\3563\365\351\002V\027\340kabj\372*\033\034\007\305p'\304\037\276\230x\360\244\363X'\0075\201\nl\266r\255\263h\035\330\220\2027A6<\016i\343u\374\372q\260\031TA\000\361?\274\362\203\335\340\242\373\345l\300\302\213\006Te\241\261\332\304\315\213\326}pp\032\315F\027\355\311\273\"z\325\254\266\376\031\235D\227m\250\236\266)k8\236\207\351\306\223\306I\343\277-H\343\301\325\277\303\371^\270\323\023S\257\2326d\271\327\276\327\376\356:\361\351\007{a\302\204\324\303\316\303\371\306L\003p\272\031\202e)\232\377\314\366\261\363\257\373\026\351h&Zi\037\304\245\035\262[\n\347;/\326\232g\2557\321F\364S;\007v\217\206\203Z\275\306\t\035?\025\233n\256\301^\253\021\376\030@C;\031\373\205\306|c}\334\036b\2159t\252\275\177\232?\361[\031,\006x<\252\311\356\375__\375>8\036\037S\346\350\317fw\365-\371.\272=\253\342\357\203d\010%\337\007\207\377\003\347GM\004";
+    PyObject *data = __Pyx_DecompressString(cstring, 2051, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (4740 bytes) */
-const char* const bytes = ": AllGather failed: All dimensions preceding dimension %d must be indexed and not slicedBroadcast failed: Buffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsCompact failed: Dimension %d is not directEmpty shape tuple for cython.arrayFailed to create ContextTable: FromIpc failed: FromIpc failed: empty bufferGet failed: Index out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis LoadFromRedis failed: LoadFromS3 failed: <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Put failed: Remove failed: SaveToRedis failed: SaveToS3 failed: Step may not be zero (axis %d)ToIpcInto failed: ToIpc failed: Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>cylon_armada/context_table.pyxdisableembedding must be a 1-D arrayenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__ object>query must be a 1-D array<strided and direct><strided and direct or indirect><strided and indirect><stringsource>tcp://localhost:6379unable to allocate array data.unable to allocate shape and strides.us-east-1ASCIIBBufferContextTableContextTable.__reduce_cython__ContextTable.__setstate_cython__ContextTable.all_gatherContextTable.broadcastContextTable.compactContextTable.from_ipcContextTable.getContextTable.get_workflowContextTable.putContextTable.removeContextTable.searchContextTable.to_arrowContextTable.to_ipcContextTable.to_ipc_intoEllipsis__Pyx_PyDict_NextRefSequenceView.MemoryViewabcall_gatherallocat""e_bufferascontiguousarrayasyncio.coroutinesbasebatchbroadcastbucketbufcc_tablecastcbuf__class____class_getitem__cline_in_tracebackcompactcontext_idcost_usdcountctxctx_ptrctypescylon_armada.context_tabledata__dict__dimdtypedtype_is_objectemb_ptrembeddingembedding_dimencodeenumerateerrorflagsfloat32formatfortranfrom_ipc__func__getget_workflow__getstate__id__import__indexinput_tokens_is_coroutineitemsitemsizekeyload_context_from_redisload_context_from_s3__main__memviewmetamodemodel_id__module__name__name__ndim__new__npnumpyobjoutoutput_tokenspapackpopputpyarrow__pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable__q_ptr__qualname__queryrravelredis_addr__reduce____reduce_cython____reduce_ex__regionregisterremoveresponseresultsrootsave_context_to_redissave_context_to_s3scratchsearchself__set_name__setdefault__setstate____setstate_cython__shapesimilaritysizestartstaticmethodstatusstepstopstructtable__test__thresholdto_arrowto_ipcto_ipc_intotop_kttl_secondsunpackupdatevaluesviewwfworkflow_idxPyObject *(std::shared_ptr< arrow::Buffer>  const &)\000PyObject *(std::shared_ptr< arrow::RecordBatch>  const &)\000std::shared_ptr< arrow::Buffer>  (PyObject *)\000pyarrow_wrap_buffer\000pyarrow_wrap_batch\000pyarrow_unwrap_buffer\200A\360\020\000\t2\3201G\300q\310\001\330\010\036\230d\240*\250D\260\002\260*\270A\270Q\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0341\260\026\260x\270r\300\027\310\001\320\004<\270A\360\024\000\t2\3201G\300q\310\001\330\010\036\230d\240*\250D\260\002\260*\270A\270Y\300a\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0341\260\026\260x\270r\300\027\310\001\200A\330\037 \330\031\032\330\037 \360\032\000\t\021\220\002\320\022$\240A\240W\250F\260\"\260I\270V\3001\330\010\013\2105\220\006\220c\230\021\330\014\022\220*\230A\230Q\330\010\027\220s\230!\2301\330\010\"\320\"2\3202G\300u\310G\320ST\330\010\031\230\033\240G\2501\340\010-\250T\260\032\2704\270r\300\027\310\001\330\014\023\2201\330\014\027\220w\230a\340\010\017""\210r\220\031\230!\2308\240>\260\021\260-\270t\3005\310\001\200A\340\034\035\330\031\032\330\031\032\330!\"\330\"#\330\034\035\360\034\000\t\r\210O\230;\240g\250Q\330\010\014\210L\230\010\240\007\240q\330\010\014\210L\230\010\240\007\240q\330\010\014\320\014\034\230A\330\010\014\320\014\035\230Q\330\010\014\210L\230\001\340\010\024\220B\320\026(\250\001\250\033\260F\270\"\270I\300V\3101\330\010\013\2109\220F\230#\230Q\330\014\022\220*\230A\230Q\330\010\027\220s\230!\2301\330\010$\320$4\3204I\310\031\320RY\320YZ\330\010\036\230d\240*\250D\260\002\260$\260a\330\014\026\220g\230Q\330\014\025\220Q\330\014\r\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\230O\2506\260\030\270\022\2707\300!\200A\360\030\000\t)\320(=\270Q\270a\330\010\034\230A\330\010\036\230d\240*\250D\260\002\260*\270A\270V\3001\300A\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0341\260\026\260x\270r\300\027\310\001\330\010\017\210q\200A\360\"\000\t\014\210:\220Q\220f\230B\230a\360\006\000\r\024\320\023(\250\001\250\021\330\014\"\320\"4\260A\260V\2701\270A\360\010\000\r\024\220:\230Q\230e\2405\250\001\250\021\330\014\023\2204\220v\230Q\230a\330\014\017\210u\220C\220q\330\020\026\220i\230q\240\001\330\014\"\240,\250a\250q\260\004\260A\260T\270\026\270q\300\001\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\034/\250v\260X\270R\270w\300a\340\010\"\240,\250h\260a\330\014\032\230'\240\024\240R\240}\260A\330\010\r\210]\230!\330\010\017\210q\200A\360\014\000\t/\250d\260*\270D\300\002\300&\310\001\330\010\013\2104\210u\220D\230\001\330\014\023\2201\330\010\017\320\017!\240\021\240!\200A\340\010\036\230d\240*\250D\260\002\260(\270!\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\034/\250v\260X\270R\270w\300a\200A\360\014\000\t\037\230d\240*\250D\260\002\260'\270\021\270*\300G\3101\330\010\013\2104\210v\220V\2301\330\014\022\220(\230!\320\033-\250V\2608\2702\270W\300A\200A\360\022\000\t/\250d\260*\270D\300\002\300,\310a\330\014\027\220w\230a\330\010\013\2104\210u\220D\230""\001\330\014\023\2201\330\010\017\320\017!\240\021\240!\200A\360\024\000\t\037\230d\240*\250D\260\002\260,\270a\270q\300\001\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\034-\250V\2608\2702\270W\300A\330\010\017\320\017\"\240!\2401\200A\360\024\000\t\037\230d\240*\250D\260\002\260'\270\021\330\014\026\220g\230T\240\021\240!\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\230O\2506\260\030\270\022\2707\300!\330\010\013\2104\210s\220$\220a\330\014\023\2201\330\010\017\320\017!\240\021\240!\200A\360\006\000\034\035\360\022\000\t\037\230i\240q\330\014\021\220\034\230V\2407\250$\250c\260\027\270\004\270F\300'\310\021\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0340\260\006\260h\270b\300\007\300q\200A\340\035\036\360\030\000\t\037\230k\250\021\330\014\022\220'\230\024\230S\240\007\240t\2506\260\027\270\004\270A\270Q\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0342\260&\270\010\300\002\300'\310\021\330\010\"\240,\250h\260a\330\014\032\230'\240\024\240R\240}\260A\330\010\r\210]\230!\330\010\017\210q\200A\340\036\037\330\036\037\360\026\000\t\037\230l\250!\330\014\021\220\034\230S\240\007\240t\250:\260W\270D\300\001\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0343\2606\270\030\300\022\3007\310!\200A\330 !\360\026\000\t\037\230n\250A\330\014\017\210w\220d\230*\240G\2504\250q\260\001\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0345\260V\2708\3002\300W\310A\330\010\013\2104\210w\220d\230!\330\014\023\2201\330\010\"\240,\250h\260a\330\014\032\230'\240\024\240R\240}\260A\330\010\r\210]\230!\330\010\017\210q\200\001\330\004\n\210+\220Qstd::shared_ptr<cylon::CylonContext>  (PyObject *)\000pycylon_unwrap_contextO";
+    #else /* compression: none (4172 bytes) */
+const char* const bytes = ": AllGather failed: All dimensions preceding dimension %d must be indexed and not slicedBroadcast failed: Buffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsCompact failed: Dimension %d is not directEmpty shape tuple for cython.arrayFailed to create ContextTable: FromIpc failed: FromIpc failed: empty bufferGet failed: Index out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Put failed: Remove failed: Step may not be zero (axis %d)ToIpcInto failed: ToIpc failed: Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>cylon_armada/context_table.pyxdisableembedding must be a 1-D arrayenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__ object>query must be a 1-D array<strided and direct><strided and direct or indirect><strided and indirect><stringsource>unable to allocate array data.unable to allocate shape and strides.ASCIIBBufferContextTableContextTable.__reduce_cython__ContextTable.__setstate_cython__ContextTable.all_gatherContextTable.broadcastContextTable.compactContextTable.from_ipcContextTable.getContextTable.get_workflowContextTable.putContextTable.removeContextTable.searchContextTable.to_arrowContextTable.to_ipcContextTable.to_ipc_intoEllipsis__Pyx_PyDict_NextRefSequenceView.MemoryViewabcall_gatherallocate_bufferascontiguousarrayasyncio.coroutinesbasebatchbroadcastbufcc_tablecapacitycastcbuf__class____class_ge""titem__cline_in_tracebackcompactcontext_idcost_usdcountctxctx_ptrctypescylon_armada.context_tabledata__dict__dimdtypedtype_is_objectemb_ptrembeddingembedding_dimencodeenumerateerrorflagsfloat32formatfortranfrom_ipc__func__getget_workflow__getstate__id__import__indexinput_tokens_is_coroutineitemsitemsize__main__memviewmetamodemodel_id__module__name__name__ndim__new__npnumpyobjoutoutput_tokenspapackpopputpyarrow__pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable__q_ptr__qualname__queryrravel__reduce____reduce_cython____reduce_ex__registerremoveresponseresultsrootscratchsearchself__set_name__setdefault__setstate____setstate_cython__shapesimilaritysizestartstaticmethodstatusstepstopstructtable__test__thresholdto_arrowto_ipcto_ipc_intotop_kunpackupdatevaluesviewwfworkflow_idxPyObject *(std::shared_ptr< arrow::Buffer>  const &)\000PyObject *(std::shared_ptr< arrow::RecordBatch>  const &)\000std::shared_ptr< arrow::Buffer>  (PyObject *)\000pyarrow_wrap_buffer\000pyarrow_wrap_batch\000pyarrow_unwrap_buffer\200A\360\020\000\t2\3201G\300q\310\001\330\010\036\230d\240*\250D\260\002\260*\270A\270Q\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0341\260\026\260x\270r\300\027\310\001\320\004<\270A\360\024\000\t2\3201G\300q\310\001\330\010\036\230d\240*\250D\260\002\260*\270A\270Y\300a\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0341\260\026\260x\270r\300\027\310\001\200A\330\037 \330\031\032\330\037 \360\032\000\t\021\220\002\320\022$\240A\240W\250F\260\"\260I\270V\3001\330\010\013\2105\220\006\220c\230\021\330\014\022\220*\230A\230Q\330\010\027\220s\230!\2301\330\010\"\320\"2\3202G\300u\310G\320ST\330\010\031\230\033\240G\2501\340\010-\250T\260\032\2704\270r\300\027\310\001\330\014\023\2201\330\014\027\220w\230a\340\010\017\210r\220\031\230!\2308\240>\260\021\260-\270t\3005\310\001\200A\340\034\035\330\031\032\330\031\032\330!\"\330\"#\330\034\035\360\034\000\t\r\210O\230;\240g\250Q\330\010\014\210L\230\010\240\007\240q\330\010\014\210L""\230\010\240\007\240q\330\010\014\320\014\034\230A\330\010\014\320\014\035\230Q\330\010\014\210L\230\001\340\010\024\220B\320\026(\250\001\250\033\260F\270\"\270I\300V\3101\330\010\013\2109\220F\230#\230Q\330\014\022\220*\230A\230Q\330\010\027\220s\230!\2301\330\010$\320$4\3204I\310\031\320RY\320YZ\330\010\036\230d\240*\250D\260\002\260$\260a\330\014\026\220g\230Q\330\014\025\220Q\330\014\r\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\230O\2506\260\030\270\022\2707\300!\200A\360\030\000\t)\320(=\270Q\270a\330\010\034\230A\330\010\036\230d\240*\250D\260\002\260*\270A\270V\3001\300A\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\0341\260\026\260x\270r\300\027\310\001\330\010\017\210q\200A\360\"\000\t\014\210:\220Q\220f\230B\230a\360\006\000\r\024\320\023(\250\001\250\021\330\014\"\320\"4\260A\260V\2701\270A\360\010\000\r\024\220:\230Q\230e\2405\250\001\250\021\330\014\023\2204\220v\230Q\230a\330\014\017\210u\220C\220q\330\020\026\220i\230q\240\001\330\014\"\240,\250a\250q\260\004\260A\260T\270\026\270q\300\001\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\034/\250v\260X\270R\270w\300a\340\010\"\240,\250h\260a\330\014\032\230'\240\024\240R\240}\260A\330\010\r\210]\230!\330\010\017\210q\200A\360\014\000\t/\250d\260*\270D\300\002\300&\310\001\330\010\013\2104\210u\220D\230\001\330\014\023\2201\330\010\017\320\017!\240\021\240!\200A\340\010\036\230d\240*\250D\260\002\260(\270!\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\034/\250v\260X\270R\270w\300a\200A\360\014\000\t\037\230d\240*\250D\260\002\260'\270\021\270*\300G\3101\330\010\013\2104\210v\220V\2301\330\014\022\220(\230!\320\033-\250V\2608\2702\270W\300A\200A\360\022\000\t/\250d\260*\270D\300\002\300,\310a\330\014\027\220w\230a\330\010\013\2104\210u\220D\230\001\330\014\023\2201\330\010\017\320\017!\240\021\240!\200A\360\024\000\t\037\230d\240*\250D\260\002\260,\270a\270q\300\001\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\320\034-\250V\2608\2702\270W\300A\330""\010\017\320\017\"\240!\2401\200A\360\024\000\t\037\230d\240*\250D\260\002\260'\270\021\330\014\026\220g\230T\240\021\240!\330\010\013\2104\210v\220V\2301\330\014\022\220)\2301\230O\2506\260\030\270\022\2707\300!\330\010\013\2104\210s\220$\220a\330\014\023\2201\330\010\017\320\017!\240\021\240!\200\001\330\004\n\210+\220Qstd::shared_ptr<cylon::CylonContext>  (PyObject *)\000pycylon_unwrap_contextO";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 216; i++) {
+    for (int i = 0; i < 202; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
-      if (likely(string) && i >= 66) PyUnicode_InternInPlace(&string);
+      if (likely(string) && i >= 60) PyUnicode_InternInPlace(&string);
       if (unlikely(!string)) {
         Py_XDECREF(data);
         __PYX_ERR(0, 1, __pyx_L1_error)
@@ -32204,7 +31183,7 @@ const char* const bytes = ": AllGather failed: All dimensions preceding dimensio
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 216; i < 236; i++) {
+    for (int i = 202; i < 218; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
@@ -32215,15 +31194,15 @@ const char* const bytes = ": AllGather failed: All dimensions preceding dimensio
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 236; i++) {
+    for (Py_ssize_t i = 0; i < 218; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 216;
-      for (Py_ssize_t i=0; i<20; ++i) {
+      PyObject **table = stringtab + 202;
+      for (Py_ssize_t i=0; i<16; ++i) {
         #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
         #if PY_VERSION_HEX < 0x030E0000
         if (_Py_IsOwnedByCurrentThread(table[i]) && Py_REFCNT(table[i]) == 1)
@@ -32304,62 +31283,62 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   PyObject* tuple_dedup_map = PyDict_New();
   if (unlikely(!tuple_dedup_map)) return -1;
   {
-    const __Pyx_PyCode_New_function_description descr = {9, 0, 0, 13, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 54};
+    const __Pyx_PyCode_New_function_description descr = {9, 0, 0, 13, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 71};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_context_id, __pyx_mstate->__pyx_n_u_embedding, __pyx_mstate->__pyx_n_u_workflow_id, __pyx_mstate->__pyx_n_u_response, __pyx_mstate->__pyx_n_u_model_id, __pyx_mstate->__pyx_n_u_input_tokens, __pyx_mstate->__pyx_n_u_output_tokens, __pyx_mstate->__pyx_n_u_cost_usd, __pyx_mstate->__pyx_n_u_meta, __pyx_mstate->__pyx_n_u_dim, __pyx_mstate->__pyx_n_u_emb_ptr, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_put, __pyx_mstate->__pyx_kp_b_iso88591_A_O_gQ_L_q_L_q_A_Q_L_B_F_IV1_9F, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 94};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 111};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_context_id, __pyx_mstate->__pyx_n_u_out, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_get, __pyx_mstate->__pyx_kp_b_iso88591_A_d_D_gT_4vV1_1O6_7_4s_a_1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 112};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 129};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_context_id, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_remove, __pyx_mstate->__pyx_kp_b_iso88591_A_d_D_G1_4vV1_V82WA, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {5, 0, 0, 10, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 122};
+    const __Pyx_PyCode_New_function_description descr = {5, 0, 0, 10, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 139};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_query, __pyx_mstate->__pyx_n_u_threshold, __pyx_mstate->__pyx_n_u_top_k, __pyx_mstate->__pyx_n_u_workflow_id, __pyx_mstate->__pyx_n_u_dim, __pyx_mstate->__pyx_n_u_q_ptr, __pyx_mstate->__pyx_n_u_wf, __pyx_mstate->__pyx_n_u_results, __pyx_mstate->__pyx_n_u_r};
     __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_search, __pyx_mstate->__pyx_kp_b_iso88591_A_AWF_IV1_5_c_AQ_s_1_22GuGST_G1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 151};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 168};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_workflow_id, __pyx_mstate->__pyx_n_u_batch};
     __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_get_workflow, __pyx_mstate->__pyx_kp_b_iso88591_A_d_D_a_wa_4uD_1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 166};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 183};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[5] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_compact, __pyx_mstate->__pyx_kp_b_iso88591_A_d_D_4vV1_1_vXRwa, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[5])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 172};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 189};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_buf, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[6] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_to_ipc, __pyx_mstate->__pyx_kp_b_iso88591_A_d_D_aq_4vV1_1_V82WA_1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[6])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 5, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 187};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 5, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 204};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_scratch, __pyx_mstate->__pyx_n_u_cbuf, __pyx_mstate->__pyx_n_u_size, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[7] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_to_ipc_into, __pyx_mstate->__pyx_kp_b_iso88591_A_Qa_A_d_D_AV1A_4vV1_1_1_xr_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[7])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 7, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 206};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 7, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 223};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_c_table, __pyx_mstate->__pyx_n_u_status, __pyx_mstate->__pyx_n_u_cbuf, __pyx_mstate->__pyx_n_u_view, __pyx_mstate->__pyx_n_u_size, __pyx_mstate->__pyx_n_u_table};
     __pyx_mstate_global->__pyx_codeobj_tab[8] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_from_ipc, __pyx_mstate->__pyx_kp_b_iso88591_A_QfBa_4AV1A_Qe5_4vQa_uCq_iq_aq, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[8])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 244};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 261};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_batch};
     __pyx_mstate_global->__pyx_codeobj_tab[9] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_to_arrow, __pyx_mstate->__pyx_kp_b_iso88591_A_d_D_4uD_1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[9])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {3, 0, 0, 5, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 270};
+    const __Pyx_PyCode_New_function_description descr = {3, 0, 0, 5, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 287};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_ctx, __pyx_mstate->__pyx_n_u_root, __pyx_mstate->__pyx_n_u_ctx_ptr, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[10] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_broadcast, __pyx_mstate->__pyx_kp_b_iso88591_A_21Gq_d_D_AYa_4vV1_1_1_xr, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[10])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 285};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 302};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_ctx, __pyx_mstate->__pyx_n_u_ctx_ptr, __pyx_mstate->__pyx_n_u_status};
     __pyx_mstate_global->__pyx_codeobj_tab[11] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_all_gather, __pyx_mstate->__pyx_kp_b_iso88591_A_21Gq_d_D_AQ_4vV1_1_1_xr, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[11])) goto bad;
   }
@@ -32372,26 +31351,6 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
     const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 3};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_pyx_state};
     __pyx_mstate_global->__pyx_codeobj_tab[13] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_stringsource, __pyx_mstate->__pyx_n_u_setstate_cython, __pyx_mstate->__pyx_kp_b_iso88591_Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[13])) goto bad;
-  }
-  {
-    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 5, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 304};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_table, __pyx_mstate->__pyx_n_u_key, __pyx_mstate->__pyx_n_u_redis_addr, __pyx_mstate->__pyx_n_u_ttl_seconds, __pyx_mstate->__pyx_n_u_status};
-    __pyx_mstate_global->__pyx_codeobj_tab[14] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_save_context_to_redis, __pyx_mstate->__pyx_kp_b_iso88591_A_l_S_t_WD_4vV1_1_36_7, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[14])) goto bad;
-  }
-  {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 5, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 323};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_key, __pyx_mstate->__pyx_n_u_redis_addr, __pyx_mstate->__pyx_n_u_c_table, __pyx_mstate->__pyx_n_u_status, __pyx_mstate->__pyx_n_u_table};
-    __pyx_mstate_global->__pyx_codeobj_tab[15] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_load_context_from_redis, __pyx_mstate->__pyx_kp_b_iso88591_A_nA_wd_G4q_4vV1_1_5V82WA_4wd_1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[15])) goto bad;
-  }
-  {
-    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 5, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 347};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_table, __pyx_mstate->__pyx_n_u_bucket, __pyx_mstate->__pyx_n_u_key, __pyx_mstate->__pyx_n_u_region, __pyx_mstate->__pyx_n_u_status};
-    __pyx_mstate_global->__pyx_codeobj_tab[16] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_save_context_to_s3, __pyx_mstate->__pyx_kp_b_iso88591_A_iq_V7_c_F_4vV1_1_0_hb_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[16])) goto bad;
-  }
-  {
-    const __Pyx_PyCode_New_function_description descr = {3, 0, 0, 6, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 364};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_bucket, __pyx_mstate->__pyx_n_u_key, __pyx_mstate->__pyx_n_u_region, __pyx_mstate->__pyx_n_u_c_table, __pyx_mstate->__pyx_n_u_status, __pyx_mstate->__pyx_n_u_table};
-    __pyx_mstate_global->__pyx_codeobj_tab[17] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_cylon_armada_context_table_pyx, __pyx_mstate->__pyx_n_u_load_context_from_s3, __pyx_mstate->__pyx_kp_b_iso88591_A_k_S_t6_AQ_4vV1_1_2_ha_R_A_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[17])) goto bad;
   }
   Py_DECREF(tuple_dedup_map);
   return 0;
@@ -35211,6 +34170,16 @@ static CYTHON_INLINE PyObject* __Pyx_decode_c_bytes(
         return PyUnicode_Decode(cstring, length, encoding, errors);
     }
 }
+
+/* PyObjectSetAttrStr */
+#if CYTHON_USE_TYPE_SLOTS
+static CYTHON_INLINE int __Pyx_PyObject_SetAttrStr(PyObject* obj, PyObject* attr_name, PyObject* value) {
+    PyTypeObject* tp = Py_TYPE(obj);
+    if (likely(tp->tp_setattro))
+        return tp->tp_setattro(obj, attr_name, value);
+    return PyObject_SetAttr(obj, attr_name, value);
+}
+#endif
 
 /* PyObjectVectorCallKwBuilder */
 #if CYTHON_VECTORCALL
@@ -39425,30 +38394,30 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
   }
   
 /* CIntToPy */
-  static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value) {
+  static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int64_t(int64_t value) {
   #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
   #pragma GCC diagnostic push
   #pragma GCC diagnostic ignored "-Wconversion"
   #endif
-      const int neg_one = (int) -1, const_zero = (int) 0;
+      const int64_t neg_one = (int64_t) -1, const_zero = (int64_t) 0;
   #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
   #pragma GCC diagnostic pop
   #endif
       const int is_unsigned = neg_one > const_zero;
       if (is_unsigned) {
-          if (sizeof(int) < sizeof(long)) {
+          if (sizeof(int64_t) < sizeof(long)) {
               return PyLong_FromLong((long) value);
-          } else if (sizeof(int) <= sizeof(unsigned long)) {
+          } else if (sizeof(int64_t) <= sizeof(unsigned long)) {
               return PyLong_FromUnsignedLong((unsigned long) value);
   #if !CYTHON_COMPILING_IN_PYPY
-          } else if (sizeof(int) <= sizeof(unsigned PY_LONG_LONG)) {
+          } else if (sizeof(int64_t) <= sizeof(unsigned PY_LONG_LONG)) {
               return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
   #endif
           }
       } else {
-          if (sizeof(int) <= sizeof(long)) {
+          if (sizeof(int64_t) <= sizeof(long)) {
               return PyLong_FromLong((long) value);
-          } else if (sizeof(int) <= sizeof(PY_LONG_LONG)) {
+          } else if (sizeof(int64_t) <= sizeof(PY_LONG_LONG)) {
               return PyLong_FromLongLong((PY_LONG_LONG) value);
           }
       }
@@ -39462,7 +38431,7 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
           }
   #elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
           int one = 1; int little = (int)*(unsigned char *)&one;
-          return _PyLong_FromByteArray(bytes, sizeof(int),
+          return _PyLong_FromByteArray(bytes, sizeof(int64_t),
                                        little, !is_unsigned);
   #else
           int one = 1; int little = (int)*(unsigned char *)&one;
@@ -39470,7 +38439,7 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
           PyObject *py_bytes = NULL, *order_str = NULL;
           from_bytes = PyObject_GetAttrString((PyObject*)&PyLong_Type, "from_bytes");
           if (!from_bytes) return NULL;
-          py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(int));
+          py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(int64_t));
           if (!py_bytes) goto limited_bad;
           order_str = PyUnicode_FromString(little ? "little" : "big");
           if (!order_str) goto limited_bad;
@@ -39744,30 +38713,30 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
   }
   
 /* CIntToPy */
-  static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int64_t(int64_t value) {
+  static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value) {
   #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
   #pragma GCC diagnostic push
   #pragma GCC diagnostic ignored "-Wconversion"
   #endif
-      const int64_t neg_one = (int64_t) -1, const_zero = (int64_t) 0;
+      const int neg_one = (int) -1, const_zero = (int) 0;
   #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
   #pragma GCC diagnostic pop
   #endif
       const int is_unsigned = neg_one > const_zero;
       if (is_unsigned) {
-          if (sizeof(int64_t) < sizeof(long)) {
+          if (sizeof(int) < sizeof(long)) {
               return PyLong_FromLong((long) value);
-          } else if (sizeof(int64_t) <= sizeof(unsigned long)) {
+          } else if (sizeof(int) <= sizeof(unsigned long)) {
               return PyLong_FromUnsignedLong((unsigned long) value);
   #if !CYTHON_COMPILING_IN_PYPY
-          } else if (sizeof(int64_t) <= sizeof(unsigned PY_LONG_LONG)) {
+          } else if (sizeof(int) <= sizeof(unsigned PY_LONG_LONG)) {
               return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
   #endif
           }
       } else {
-          if (sizeof(int64_t) <= sizeof(long)) {
+          if (sizeof(int) <= sizeof(long)) {
               return PyLong_FromLong((long) value);
-          } else if (sizeof(int64_t) <= sizeof(PY_LONG_LONG)) {
+          } else if (sizeof(int) <= sizeof(PY_LONG_LONG)) {
               return PyLong_FromLongLong((PY_LONG_LONG) value);
           }
       }
@@ -39781,7 +38750,7 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
           }
   #elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
           int one = 1; int little = (int)*(unsigned char *)&one;
-          return _PyLong_FromByteArray(bytes, sizeof(int64_t),
+          return _PyLong_FromByteArray(bytes, sizeof(int),
                                        little, !is_unsigned);
   #else
           int one = 1; int little = (int)*(unsigned char *)&one;
@@ -39789,7 +38758,7 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
           PyObject *py_bytes = NULL, *order_str = NULL;
           from_bytes = PyObject_GetAttrString((PyObject*)&PyLong_Type, "from_bytes");
           if (!from_bytes) return NULL;
-          py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(int64_t));
+          py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(int));
           if (!py_bytes) goto limited_bad;
           order_str = PyUnicode_FromString(little ? "little" : "big");
           if (!order_str) goto limited_bad;

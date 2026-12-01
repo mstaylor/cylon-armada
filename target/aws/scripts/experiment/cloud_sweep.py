@@ -2,12 +2,13 @@
 """Phase 1 cloud sweep — fires Step Functions per (arch, scenario, world_size, run).
 
 Each execution is fully isolated: unique workflow_id, unique experiment_name,
-results written to s3://staylor.dev2/results/{arch}/{scenario}/. Failures on
+results written to s3://<--results-bucket>/results/{arch}/{scenario}/. Failures on
 any single execution do not affect others.
 
 Usage:
     # Single architecture, all scenarios, 4 runs
-    python cloud_sweep.py --arch lambda-python --scenario all --runs 4
+    python cloud_sweep.py --arch lambda-python --scenario all --runs 4 \
+        --account-id <id> --region <region> --results-bucket <bucket>
 
     # Specific scenario, vary world_size
     python cloud_sweep.py --arch ecs-fargate --scenario hydrology \
@@ -40,39 +41,37 @@ logger = logging.getLogger(__name__)
 # Constants
 # ---------------------------------------------------------------------------
 
-ACCOUNT_ID   = "448324707516"
-REGION       = "us-east-1"
-RESULTS_BUCKET = "staylor.dev2"
 S3_SCRIPTS_BUCKET = "staylor.dev2"
 S3_SCRIPTS_PREFIX = "cylon-armada/scripts/"
 
-WORKFLOW_ARNS = {
-    "lambda-python": f"arn:aws:states:{REGION}:{ACCOUNT_ID}:stateMachine:cylon-armada-python-workflow",
-    "lambda-nodejs": f"arn:aws:states:{REGION}:{ACCOUNT_ID}:stateMachine:cylon-armada-nodejs-workflow",
-    "ecs-fargate":   f"arn:aws:states:{REGION}:{ACCOUNT_ID}:stateMachine:cylon-armada-ecs-fargate-workflow",
-    "ecs-ec2-cpu":   f"arn:aws:states:{REGION}:{ACCOUNT_ID}:stateMachine:cylon-armada-ecs-ec2-cpu-workflow",
-    "ecs-ec2-gpu":   f"arn:aws:states:{REGION}:{ACCOUNT_ID}:stateMachine:cylon-armada-ecs-ec2-gpu-workflow",
+WORKFLOW_NAMES = {
+    "lambda-python": "cylon-armada-python-workflow",
+    "lambda-nodejs": "cylon-armada-nodejs-workflow",
+    "ecs-fargate":   "cylon-armada-ecs-fargate-workflow",
+    "ecs-ec2-cpu":   "cylon-armada-ecs-ec2-cpu-workflow",
+    "ecs-ec2-gpu":   "cylon-armada-ecs-ec2-gpu-workflow",
 }
 
-ALL_ARCHITECTURES = list(WORKFLOW_ARNS.keys())
+ALL_ARCHITECTURES = list(WORKFLOW_NAMES.keys())
 ALL_SCENARIOS     = ["hydrology", "epidemiology", "seismology", "mixed_scientific"]
 
 # Experiment A / A2 zero-copy benchmark: a single-node state machine with a
 # different input schema (no scenarios / world_size / scaling). Kept separate
-# from WORKFLOW_ARNS so `--arch all` reuse sweeps never fire it by accident;
+# from WORKFLOW_NAMES so `--arch all` reuse sweeps never fire it by accident;
 # reached explicitly via `--arch benchmark`.
-BENCHMARK_WORKFLOW_ARN = (
-    f"arn:aws:states:{REGION}:{ACCOUNT_ID}:stateMachine:cylon-armada-benchmark-workflow"
-)
+BENCHMARK_WORKFLOW_NAME = "cylon-armada-benchmark-workflow"
 
 # Experiment B collective benchmark: a Map-over-N state machine that runs
 # exp_b_collectives.py per rank (redis OOB / FMI channel), one execution per world
 # size N. Reached explicitly via `--arch collectives`. The state machine itself is a
 # deployment follow-on (Map over world_size ranks); the sweep logic + payloads +
 # S3 keys here are verified with `--dry-run`.
-COLLECTIVES_WORKFLOW_ARN = (
-    f"arn:aws:states:{REGION}:{ACCOUNT_ID}:stateMachine:cylon-armada-collectives-workflow"
-)
+COLLECTIVES_WORKFLOW_NAME = "cylon-armada-collectives-workflow"
+
+
+def state_machine_arn(region, account_id, arch):
+    names = {**WORKFLOW_NAMES, "benchmark": BENCHMARK_WORKFLOW_NAME, "collectives": COLLECTIVES_WORKFLOW_NAME}
+    return f"arn:aws:states:{region}:{account_id}:stateMachine:{names[arch]}"
 
 SCENARIOS_DIR = Path(__file__).parent.parent.parent.parent / "shared" / "scripts" / "experiment" / "scenarios"
 
@@ -233,13 +232,13 @@ def fire_execution(sfn_client, arn, execution_name, sfn_input):
     logger.info("  → fired %s", execution_name)
 
 
-def poll_s3_results(pending: dict, poll_interval: int = 20, timeout_seconds: int = 600):
+def poll_s3_results(pending: dict, region: str, bucket: str, poll_interval: int = 20, timeout_seconds: int = 600):
     """Poll S3 for _metrics.json completion files.
 
     pending: {execution_name: s3_key}
     Returns: {execution_name: "SUCCEEDED" | "FAILED"}
     """
-    s3 = boto3.client("s3", region_name=REGION)
+    s3 = boto3.client("s3", region_name=region)
     remaining = dict(pending)
     results = {}
     elapsed = 0
@@ -250,7 +249,7 @@ def poll_s3_results(pending: dict, poll_interval: int = 20, timeout_seconds: int
         done = []
         for name, key in remaining.items():
             try:
-                s3.head_object(Bucket=RESULTS_BUCKET, Key=key)
+                s3.head_object(Bucket=bucket, Key=key)
                 results[name] = "SUCCEEDED"
                 done.append(name)
                 logger.info("✓ %s — SUCCEEDED", name)
@@ -273,16 +272,16 @@ def poll_s3_results(pending: dict, poll_interval: int = 20, timeout_seconds: int
 # ---------------------------------------------------------------------------
 
 def run_sweep(args, sweep_tag=""):
-    sfn = boto3.client("stepfunctions", region_name=REGION)
+    sfn = None if args.dry_run else boto3.client("stepfunctions", region_name=args.region)
     tag = f"_{sweep_tag}" if sweep_tag else ""
 
     architectures = ALL_ARCHITECTURES if args.arch == "all" else [args.arch]
     scenarios     = ALL_SCENARIOS if args.scenario == "all" else [args.scenario]
 
     for arch in architectures:
-        arn = WORKFLOW_ARNS[arch]
+        arn = state_machine_arn(args.region, args.account_id, arch)
         logger.info("=" * 60)
-        logger.info("Architecture: %s", arch)
+        logger.info("Architecture: %s (%s)", arch, arn)
         logger.info("=" * 60)
 
         # Collect all configs for this architecture
@@ -323,7 +322,7 @@ def run_sweep(args, sweep_tag=""):
 
         if args.dry_run:
             for name, _, key in all_configs:
-                logger.info("  [dry-run] %s → s3://%s/%s", name, RESULTS_BUCKET, key)
+                logger.info("  [dry-run] %s → s3://%s/%s", name, args.results_bucket, key)
             continue
 
         # Fire in batches of max_parallel, then poll S3 for completion
@@ -341,6 +340,8 @@ def run_sweep(args, sweep_tag=""):
                     all_results[name] = "FAILED"
             batch_results = poll_s3_results(
                 pending,
+                args.region,
+                args.results_bucket,
                 poll_interval=getattr(args, "poll_interval", 20),
                 timeout_seconds=getattr(args, "timeout", 600),
             )
@@ -360,8 +361,8 @@ def run_benchmark_sweep(args, sweep_tag=""):
     """Fire the Experiment A/A2 benchmark state machine `--runs` times and poll
     S3 for each run's results CSV. No scenario/world_size/scaling loop — the
     data axis (N x D) is swept inside the Lambda."""
-    sfn = boto3.client("stepfunctions", region_name=REGION)
-    arn = BENCHMARK_WORKFLOW_ARN
+    sfn = None if args.dry_run else boto3.client("stepfunctions", region_name=args.region)
+    arn = state_machine_arn(args.region, args.account_id, "benchmark")
     tag = f"_{sweep_tag}" if sweep_tag else ""
     results_prefix = args.results_prefix.rstrip("/")
 
@@ -395,7 +396,7 @@ def run_benchmark_sweep(args, sweep_tag=""):
 
     if args.dry_run:
         for name, sfn_input, key in all_configs:
-            logger.info("  [dry-run] %s → s3://%s/%s", name, RESULTS_BUCKET, key)
+            logger.info("  [dry-run] %s → s3://%s/%s", name, args.results_bucket, key)
             logger.info("            input=%s", json.dumps(sfn_input))
         return
 
@@ -415,6 +416,8 @@ def run_benchmark_sweep(args, sweep_tag=""):
         # that long regardless of the shared --timeout default (600s).
         batch_results = poll_s3_results(
             pending,
+            args.region,
+            args.results_bucket,
             poll_interval=getattr(args, "poll_interval", 20),
             timeout_seconds=max(getattr(args, "timeout", 600), 900),
         )
@@ -429,8 +432,8 @@ def run_collectives_sweep(args, sweep_tag=""):
     """Fire the Experiment B collective benchmark once per world_size N, poll S3 for
     each run's results CSV. World size is the sweep axis; the warmed --runs passes
     happen inside each execution (run{n}_ keys), like the local launcher."""
-    sfn = boto3.client("stepfunctions", region_name=REGION)
-    arn = COLLECTIVES_WORKFLOW_ARN
+    sfn = None if args.dry_run else boto3.client("stepfunctions", region_name=args.region)
+    arn = state_machine_arn(args.region, args.account_id, "collectives")
     tag = f"_{sweep_tag}" if sweep_tag else ""
     results_prefix = args.collectives_prefix.rstrip("/")
 
@@ -466,7 +469,7 @@ def run_collectives_sweep(args, sweep_tag=""):
 
     if args.dry_run:
         for name, sfn_input, key in all_configs:
-            logger.info("  [dry-run] %s → s3://%s/%s", name, RESULTS_BUCKET, key)
+            logger.info("  [dry-run] %s → s3://%s/%s", name, args.results_bucket, key)
             logger.info("            input=%s", json.dumps(sfn_input))
         return
 
@@ -484,6 +487,8 @@ def run_collectives_sweep(args, sweep_tag=""):
                 all_results[name] = "FAILED"
         batch_results = poll_s3_results(
             pending,
+            args.region,
+            args.results_bucket,
             poll_interval=getattr(args, "poll_interval", 20),
             timeout_seconds=max(getattr(args, "timeout", 600), 900),
         )
@@ -498,8 +503,19 @@ def run_collectives_sweep(args, sweep_tag=""):
 # CLI
 # ---------------------------------------------------------------------------
 
-def main():
+def verify_account(region, account_id):
+    caller = boto3.client("sts", region_name=region).get_caller_identity()["Account"]
+    if caller != account_id:
+        raise SystemExit(f"credentials belong to account {caller}, not --account-id {account_id}")
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Phase 1 cloud experiment sweep")
+
+    parser.add_argument("--account-id", required=True,
+                        help="AWS account that owns the state machines; live runs stop if the credentials differ")
+    parser.add_argument("--region", required=True, help="AWS region of the state machines and results bucket")
+    parser.add_argument("--results-bucket", required=True, help="S3 bucket the workflows write results to")
 
     parser.add_argument("--arch", required=True,
                         choices=ALL_ARCHITECTURES + ["all", "benchmark", "collectives"],
@@ -572,7 +588,9 @@ def main():
     coll.add_argument("--collectives-prefix", default="results/collectives",
                       help="S3 prefix for collective result CSVs (default: results/collectives)")
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if not args.dry_run:
+        verify_account(args.region, args.account_id)
 
     # Unique sweep tag prevents ExecutionAlreadyExists on retries
     sweep_tag = datetime.utcnow().strftime("%m%d%H%M")

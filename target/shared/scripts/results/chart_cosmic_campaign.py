@@ -85,7 +85,7 @@ PANEL_STYLES = {"published": ("Published", "black", ":", "^"),
                 "cost_ratio": ("Cost of B over A", "#7b4ea3", "-", "o")}
 
 
-def partition_panels(rows, lines, ylabel, title, output_dir, name, chart_format, dpi):
+def partition_panels(rows, lines, ylabel, title, output_dir, name, chart_format, dpi, errorbars=True):
     """One panel per partition size against dataset size, the layout of the published Cosmic AI figures.
 
     `lines` holds (style key in PANEL_STYLES, mean column, std column or None); `rows` one row per
@@ -103,7 +103,8 @@ def partition_panels(rows, lines, ylabel, title, output_dir, name, chart_format,
             present = part[y].notna().tolist()
             xs = [x for x, keep in zip(positions, present) if keep]
             values = part[y][part[y].notna()]
-            err = ([float("nan") if pd.isna(e) else float(e) for e in part[yerr][part[y].notna()]] if yerr else [])
+            err = ([float("nan") if pd.isna(e) else float(e) for e in part[yerr][part[y].notna()]]
+                   if yerr and errorbars else [])
             ax.errorbar(xs, values.tolist(), yerr=err if any(e == e for e in err) else None, color=color,
                         linestyle=linestyle,
                         marker=marker, lw=2, capsize=CAPSIZE, label=label)
@@ -124,7 +125,7 @@ def partition_panels(rows, lines, ylabel, title, output_dir, name, chart_format,
     return _save(fig, output_dir, name, chart_format, dpi)
 
 
-def line_chart(series, xlabel, ylabel, title, output_dir, name, chart_format, dpi, legend_ncol=4):
+def line_chart(series, xlabel, ylabel, title, output_dir, name, chart_format, dpi, legend_ncol=4, errorbars=True):
     """One plot in the style of chart_collectives_compare: one errorbar line per series on a log2 x axis.
 
     Each series is a dict with label, color, marker, linestyle, x, y and yerr (the sample std across the
@@ -133,7 +134,7 @@ def line_chart(series, xlabel, ylabel, title, output_dir, name, chart_format, dp
     fig, ax = plt.subplots(figsize=(11, 7))
     for s in series:
         err = [0.0 if e is None or pd.isna(e) else float(e) for e in s["yerr"]]
-        ax.errorbar(list(s["x"]), list(s["y"]), yerr=err if any(err) else None, marker=s["marker"],
+        ax.errorbar(list(s["x"]), list(s["y"]), yerr=err if errorbars and any(err) else None, marker=s["marker"],
                     linestyle=s["linestyle"], color=s["color"], lw=2, capsize=CAPSIZE, label=s["label"])
     ax.set_xscale("log", base=2)
     ax.minorticks_off()

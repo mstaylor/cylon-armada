@@ -236,6 +236,56 @@ Status ContextTable::Put(const std::string& context_id,
   index_[context_id] = new_idx;
   ++builder_count_;
   dirty_ = true;
+  Touch(context_id);
+  return EnforceCapacity();
+}
+
+Status ContextTable::SetCapacity(int64_t capacity) {
+  if (capacity < 0) {
+    return {Code::Invalid, "capacity must be non-negative, got "
+                           + std::to_string(capacity)};
+  }
+  capacity_ = capacity;
+  return EnforceCapacity();
+}
+
+void ContextTable::Touch(const std::string& context_id) {
+  auto pos = recency_pos_.find(context_id);
+  if (pos != recency_pos_.end()) {
+    recency_.splice(recency_.end(), recency_, pos->second);
+    return;
+  }
+  recency_.push_back(context_id);
+  recency_pos_[context_id] = std::prev(recency_.end());
+}
+
+void ContextTable::Forget(const std::string& context_id) {
+  auto pos = recency_pos_.find(context_id);
+  if (pos == recency_pos_.end()) {
+    return;
+  }
+  recency_.erase(pos->second);
+  recency_pos_.erase(pos);
+}
+
+Status ContextTable::EnforceCapacity() {
+  if (capacity_ <= 0) {
+    return Status::OK();
+  }
+  EnsureIndex();
+  while (static_cast<int64_t>(index_.size()) > capacity_ && !recency_.empty()) {
+    const std::string victim = recency_.front();
+    auto it = index_.find(victim);
+    if (it != index_.end()) {
+      deleted_.insert(it->second);
+      index_.erase(it);
+      ++evictions_;
+    }
+    Forget(victim);
+  }
+  if (!deleted_.empty() && deleted_.size() >= index_.size()) {
+    return Compact();
+  }
   return Status::OK();
 }
 
@@ -248,6 +298,7 @@ std::optional<std::shared_ptr<arrow::RecordBatch>> ContextTable::Get(
   }
   auto s = MaterializeIfDirty();
   if (!s.is_ok()) return std::nullopt;
+  Touch(context_id);
   return batch_->Slice(it->second, 1);
 }
 
@@ -260,6 +311,7 @@ Status ContextTable::GetRow(const std::string& context_id,
     return Status::OK();
   }
   { auto s = MaterializeIfDirty(); if (!s.is_ok()) return s; }
+  Touch(context_id);
   *out = batch_->Slice(it->second, 1);
   return Status::OK();
 }
@@ -272,6 +324,7 @@ Status ContextTable::Remove(const std::string& context_id) {
   }
   deleted_.insert(it->second);
   index_.erase(it);
+  Forget(context_id);
   return Status::OK();
 }
 
@@ -336,8 +389,10 @@ std::vector<simd::SearchResult> ContextTable::Search(
 
   // Fast path: no deletions, no workflow filter
   if (deleted_.empty() && workflow_id.empty()) {
-    return simd::batch_cosine_search_arrow(query, dim, embedding_col,
-                                            threshold, top_k);
+    auto results = simd::batch_cosine_search_arrow(query, dim, embedding_col,
+                                                   threshold, top_k);
+    TouchTopResult(results);
+    return results;
   }
 
   auto values = std::static_pointer_cast<arrow::FloatArray>(
@@ -378,7 +433,21 @@ std::vector<simd::SearchResult> ContextTable::Search(
     results.push_back({idx, sim});
   }
   std::reverse(results.begin(), results.end());
+  TouchTopResult(results);
   return results;
+}
+
+void ContextTable::TouchTopResult(const std::vector<simd::SearchResult>& results) {
+  if (capacity_ <= 0 || results.empty()) {
+    return;
+  }
+  EnsureIndex();
+  auto id_array = std::static_pointer_cast<arrow::StringArray>(
+      batch_->column(kContextIdCol));
+  if (id_array->IsNull(results.front().index)) {
+    return;
+  }
+  Touch(id_array->GetString(results.front().index));
 }
 
 // ---------------------------------------------------------------------------
@@ -474,14 +543,18 @@ Status ContextTable::Compact() {
     return {Code::ExecutionError, take_result.status().ToString()};
   }
   batch_ = take_result->record_batch();
-  RebuildIndex();
+  RebuildIndex(false);
   return Status::OK();
 }
 
-void ContextTable::RebuildIndex() {
+void ContextTable::RebuildIndex(bool reset_recency) {
   index_.clear();
   deleted_.clear();
   index_valid_ = true;
+  if (reset_recency) {
+    recency_.clear();
+    recency_pos_.clear();
+  }
   if (!batch_ || batch_->num_rows() == 0) {
     return;
   }
@@ -495,6 +568,9 @@ void ContextTable::RebuildIndex() {
         deleted_.insert(it->second);
       }
       index_[key] = i;
+      if (reset_recency) {
+        Touch(key);
+      }
     }
   }
 }
@@ -703,7 +779,7 @@ Status ContextTable::Broadcast(const std::shared_ptr<CylonContext>& ctx,
   }
   batch_ = std::move(*combined);
   RebuildIndex();
-  return Status::OK();
+  return EnforceCapacity();
 }
 
 Status ContextTable::AllGather(const std::shared_ptr<CylonContext>& ctx) {
@@ -772,7 +848,7 @@ Status ContextTable::AllGather(const std::shared_ptr<CylonContext>& ctx) {
   }
   batch_ = arrow::RecordBatch::Make(schema_, total_rows, std::move(merged_columns));
   RebuildIndex();
-  return Status::OK();
+  return EnforceCapacity();
 }
 
 }  // namespace context

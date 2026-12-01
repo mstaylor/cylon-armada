@@ -73,6 +73,42 @@ variable "summarize_memory_mb" {
   default     = 128
 }
 
+variable "summarizer_fetch_threads" {
+  description = "Threads the Arm A summarizer uses to fetch worker results from S3; 1 reproduces the published sequential loop"
+  type        = number
+  default     = 1
+  validation {
+    condition     = var.summarizer_fetch_threads >= 1 && floor(var.summarizer_fetch_threads) == var.summarizer_fetch_threads
+    error_message = "summarizer_fetch_threads must be a positive integer."
+  }
+}
+
+variable "summarizer_max_pool_connections" {
+  description = "boto3 connection pool size for the Arm A summarizer; must be at least summarizer_fetch_threads"
+  type        = number
+  default     = 1
+  validation {
+    condition     = var.summarizer_max_pool_connections >= 1 && floor(var.summarizer_max_pool_connections) == var.summarizer_max_pool_connections
+    error_message = "summarizer_max_pool_connections must be a positive integer."
+  }
+}
+
+variable "summarizer_replay_cells" {
+  description = "Summarizer copies for the concurrent S3 collection replay, one per memory size, thread count and pool size; empty creates none"
+  type = list(object({
+    memory_mb            = number
+    fetch_threads        = number
+    max_pool_connections = number
+  }))
+  default = []
+  validation {
+    condition = alltrue([for c in var.summarizer_replay_cells :
+      c.memory_mb >= 128 && c.fetch_threads >= 1 && c.max_pool_connections >= c.fetch_threads
+    ])
+    error_message = "Each replay cell needs memory_mb >= 128, fetch_threads >= 1 and max_pool_connections >= fetch_threads."
+  }
+}
+
 variable "init_timeout" {
   description = "Timeout in seconds for the init and summarize Lambdas"
   type        = number

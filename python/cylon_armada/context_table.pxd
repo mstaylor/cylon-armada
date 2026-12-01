@@ -62,6 +62,10 @@ cdef extern from "cylon_armada/context/context_table.hpp" namespace "cylon::cont
         int64_t TotalRows() const
         int EmbeddingDim() const
 
+        CStatus SetCapacity(int64_t capacity)
+        int64_t Capacity() const
+        int64_t Evictions() const
+
         CStatus Remove(const string& context_id)
         CStatus Compact()
 

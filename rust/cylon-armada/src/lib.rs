@@ -10,10 +10,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! Cylon Armada — context-based cost optimization for multi-agent LLM workflows.
+//! Cylon Armada: an agentic data orchestration runtime that compiles
+//! fixed-topology agentic workflow DAGs into collective-communication
+//! schedules over zero-copy Apache Arrow.
 //!
-//! This crate provides the Arrow-native ContextTable for embedding storage,
-//! SIMD similarity search, and distributed context sharing. It depends on
-//! the core `cylon` crate for SIMD primitives and communication.
+//! This crate provides the Arrow-native `ContextTable`: embedding storage,
+//! cosine similarity search, and `broadcast` / `all_gather` over a Cylon
+//! communicator. Communicator backends are opt-in crate features
+//! (`fmi`, `ucx`, `mpi`), as is `parquet`; with none enabled, distributed
+//! operations need a communicator injected into the `CylonContext`.
 
 pub mod context;
+pub mod dag;
+pub mod schema_json;

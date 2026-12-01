@@ -103,6 +103,20 @@ def _env_flag(name, default):
     )
 
 
+def _env_capacity(name):
+    """Resolve a non-negative integer capacity from the environment; unset is 0 (unbounded)."""
+    raw = os.environ.get(name)
+    if raw is None or raw.strip() == "":
+        return 0
+    try:
+        value = int(raw.strip())
+    except ValueError:
+        raise ValueError(f"{name}={raw!r} is not an integer") from None
+    if value < 0:
+        raise ValueError(f"{name}={raw!r} must be non-negative")
+    return value
+
+
 class ContextManager:
     """Store and retrieve contexts with embeddings.
 
@@ -123,6 +137,10 @@ class ContextManager:
         whole ContextTable to Redis. ``None`` (default) resolves from
         ``CONTEXT_TABLE_SNAPSHOT``, itself defaulting to enabled so no existing
         caller changes. See ``_store_cylon`` for why a timed run turns it off.
+    context_table_capacity:
+        Live-entry bound for the cylon ContextTable, enforced by least recently
+        used eviction. ``None`` (default) resolves from ``CONTEXT_TABLE_CAPACITY``;
+        unset or 0 means unbounded.
     """
 
     def __init__(
@@ -137,6 +155,7 @@ class ContextManager:
         embedding_dim: int = 1024,
         backend: str = "cylon",
         snapshot_context_table: Optional[bool] = None,
+        context_table_capacity: Optional[int] = None,
     ):
         if backend not in _VALID_BACKENDS:
             raise ValueError(
@@ -150,6 +169,10 @@ class ContextManager:
         self._snapshot_context_table = (
             _env_flag("CONTEXT_TABLE_SNAPSHOT", True)
             if snapshot_context_table is None else snapshot_context_table
+        )
+        self._context_table_capacity = (
+            _env_capacity("CONTEXT_TABLE_CAPACITY")
+            if context_table_capacity is None else context_table_capacity
         )
 
         # DynamoDB — optional, disabled by default
@@ -172,6 +195,7 @@ class ContextManager:
         if backend == "cylon":
             redis_addr = f"tcp://{redis_host}:{redis_port}"
             self._cylon = _create_cylon_backend(embedding_dim, redis_addr, redis_ttl)
+            self._apply_capacity(self._cylon["table"])
             self._redis = None
             logger.info(
                 "ContextManager: backend=cylon, dim=%d, persist_to_redis=%s, dynamo=%s",
@@ -607,6 +631,12 @@ class ContextManager:
     # Cylon ContextTable access
     # ------------------------------------------------------------------
 
+    def _apply_capacity(self, table):
+        """Bound the table only when a capacity is configured, so images built
+        before the binding gained ``capacity`` keep working when unset."""
+        if self._context_table_capacity:
+            table.capacity = self._context_table_capacity
+
     def get_context_table(self):
         """Get the underlying Cylon ContextTable (None if redis backend)."""
         return self._cylon["table"] if self._cylon else None
@@ -621,6 +651,7 @@ class ContextManager:
                 redis_addr=self._cylon["redis_addr"],
             )
             if table is not None:
+                self._apply_capacity(table)
                 self._cylon["table"] = table
                 logger.info("Loaded ContextTable from Redis: %d entries", table.size)
                 return True
@@ -633,7 +664,9 @@ class ContextManager:
         if self._cylon is None:
             raise RuntimeError("load_from_ipc requires context_backend='cylon'")
         from cylon_armada.context_table import ContextTable as CylonContextTable
-        self._cylon["table"] = CylonContextTable.from_ipc(ipc_data)
+        table = CylonContextTable.from_ipc(ipc_data)
+        self._apply_capacity(table)
+        self._cylon["table"] = table
         logger.info("Loaded ContextTable from IPC: %d entries", self._cylon["table"].size)
 
     def to_ipc(self):

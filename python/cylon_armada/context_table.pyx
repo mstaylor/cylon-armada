@@ -44,12 +44,29 @@ cdef class ContextTable:
         >>> row = table.get("ctx-1")
     """
 
-    def __cinit__(self, int embedding_dim):
+    def __cinit__(self, int embedding_dim, int64_t capacity=0):
         cdef CStatus status = CContextTable.MakeEmpty(
             embedding_dim, &self.table_ptr)
         if not status.is_ok():
             raise ValueError(
                 f"Failed to create ContextTable: {status.get_msg().decode()}")
+        self.capacity = capacity
+
+    @property
+    def capacity(self):
+        """Maximum live entries before least recently used eviction; 0 is unbounded."""
+        return self.table_ptr.get().Capacity()
+
+    @capacity.setter
+    def capacity(self, int64_t value):
+        cdef CStatus status = self.table_ptr.get().SetCapacity(value)
+        if not status.is_ok():
+            raise ValueError(status.get_msg().decode())
+
+    @property
+    def evictions(self):
+        """Number of entries evicted by the capacity bound."""
+        return self.table_ptr.get().Evictions()
 
     def put(self, str context_id not None,
             object embedding not None,

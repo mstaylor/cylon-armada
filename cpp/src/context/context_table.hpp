@@ -16,6 +16,7 @@
 #define CYLON_CONTEXT_TABLE_HPP
 
 #include <cstdint>
+#include <list>
 #include <memory>
 #include <optional>
 #include <string>
@@ -123,6 +124,13 @@ class ContextTable {
   std::shared_ptr<arrow::Schema> GetSchema() const;
   int EmbeddingDim() const { return embedding_dim_; }
 
+  /// Bound the number of live entries; 0 means unbounded. Shrinking evicts
+  /// least recently used entries immediately. Put, Get and the top result of
+  /// a Search mark an entry as used.
+  Status SetCapacity(int64_t capacity);
+  int64_t Capacity() const { return capacity_; }
+  int64_t Evictions() const { return evictions_; }
+
   Status Compact();
   Status ToIpc(std::vector<uint8_t>* data);
   // Zero-copy variant: hands back the Arrow IPC buffer directly (no copy into a
@@ -152,7 +160,11 @@ class ContextTable {
   ContextTable() = default;
 
   static std::shared_ptr<arrow::Schema> MakeSchema(int embedding_dim);
-  void RebuildIndex();
+  void RebuildIndex(bool reset_recency = true);
+  void Touch(const std::string& context_id);
+  void Forget(const std::string& context_id);
+  void TouchTopResult(const std::vector<simd::SearchResult>& results);
+  Status EnforceCapacity();
   /// Build the context_id index if it was deferred by a bulk load (from_ipc).
   /// Keyed operations (Put/Get/Remove) call this before touching index_.
   void EnsureIndex();
@@ -171,6 +183,10 @@ class ContextTable {
   std::shared_ptr<arrow::Schema> schema_;
   std::unordered_map<std::string, int64_t> index_;
   std::unordered_set<int64_t> deleted_;
+  std::list<std::string> recency_;
+  std::unordered_map<std::string, std::list<std::string>::iterator> recency_pos_;
+  int64_t capacity_ = 0;
+  int64_t evictions_ = 0;
   int embedding_dim_ = 0;
 };
 

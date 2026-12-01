@@ -2,17 +2,21 @@
 name = "cylon-armada"
 version = "0.1.0"
 edition = "2021"
-description = "Arrow-native context store for embedding-based LLM cost optimization"
+description = "Agentic data orchestration runtime that compiles fixed-topology agentic workflow DAGs into collective-communication schedules over zero-copy Apache Arrow"
 license = "Apache-2.0"
 
+[features]
+default = []
+fmi = ["cylon/fmi"]
+ucx = ["cylon/ucx"]
+mpi = ["cylon/mpi"]
+parquet = ["cylon/parquet"]
+
 [dependencies]
-# Core Cylon for SIMD primitives, CylonContext, Table, error types
-# For local dev, set CYLON_RUST_PATH env or use: cargo build --config 'patch.crates-io.cylon.path="../../cylon/rust"'
 cylon = { path = "../../../cylon/rust", default-features = false }
+arrow.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
-# Arrow (matching cylon's version)
-arrow = { version = "57.1.0", default-features = false, features = ["ipc"] }
-arrow-array = { version = "57.1.0", default-features = false }
-arrow-schema = { version = "57.1.0", default-features = false }
-
-[dev-dependencies]
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"

@@ -4,11 +4,11 @@ Per scaling mode: the end-to-end comparable time against N, one line per arm;
 each arm's framework setup (the last rank to arrive), which is kept out of the
 comparable time and so has to be shown on its own; and the time to result,
 the two added. Mean with sample-std error bars across the measured runs, in
-the quals notebook style.
+the quals notebook style; --no-errorbars plots the means only.
 
 Usage:
     python -m results.chart_exp_e_scaling --summary <dir>/exp_e_scaling_summary.csv \
-        --output <dir>/charts [--format png] [--dpi 300]
+        --output <dir>/charts [--format png] [--dpi 300] [--no-errorbars]
 """
 
 import argparse
@@ -113,7 +113,7 @@ def _style(arm):
 
 
 def _line_chart(rows, metric, ylabel, title, name, output_dir, chart_format, chart_dpi,
-                comparable_labels=False):
+                comparable_labels=False, errorbars=True):
     """One line per arm against N, linear time axis from zero."""
     fig, ax = plt.subplots(figsize=(10, 6))
     world_sizes = sorted({row["world_size"] for row in rows})
@@ -125,7 +125,7 @@ def _line_chart(rows, metric, ylabel, title, name, output_dir, chart_format, cha
         label = style["label"]
         if comparable_labels and arm in COMPARABLE_LABEL:
             label = f"{label}, {COMPARABLE_LABEL[arm]}"
-        ax.errorbar(xs, ys, yerr=errs if any(errs) else None, marker=style["marker"],
+        ax.errorbar(xs, ys, yerr=errs if errorbars and any(errs) else None, marker=style["marker"],
                     linestyle=style.get("linestyle", "-"), color=style["color"],
                     ecolor=style["color"], lw=2, capsize=5, label=label)
     _log2_world_size_axis(ax, world_sizes)
@@ -137,20 +137,20 @@ def _line_chart(rows, metric, ylabel, title, name, output_dir, chart_format, cha
     return _save(fig, output_dir, name, chart_format, chart_dpi)
 
 
-def chart_comparable_time(rows, scaling, output_dir, chart_format, chart_dpi):
+def chart_comparable_time(rows, scaling, output_dir, chart_format, chart_dpi, errorbars=True):
     """End-to-end comparable time against N, one line per arm."""
     return _line_chart(rows, "comparable_s", "End-to-end time, slowest rank (s)",
                        f"Experiment E end-to-end time vs N ({scaling} scaling)",
                        f"exp_e_{scaling}_comparable_time", output_dir, chart_format,
-                       chart_dpi, comparable_labels=True)
+                       chart_dpi, comparable_labels=True, errorbars=errorbars)
 
 
-def chart_time_to_result(rows, scaling, output_dir, chart_format, chart_dpi):
+def chart_time_to_result(rows, scaling, output_dir, chart_format, chart_dpi, errorbars=True):
     """Framework setup plus end-to-end time against N, one line per arm."""
     return _line_chart(rows, "time_to_result_s", "Framework setup + end-to-end time (s)",
                        f"Experiment E time to result vs N ({scaling} scaling)",
                        f"exp_e_{scaling}_time_to_result", output_dir, chart_format,
-                       chart_dpi, comparable_labels=True)
+                       chart_dpi, comparable_labels=True, errorbars=errorbars)
 
 
 def chart_framework_setup(rows, scaling, output_dir, chart_format, chart_dpi):
@@ -182,16 +182,19 @@ def chart_framework_setup(rows, scaling, output_dir, chart_format, chart_dpi):
     return _save(fig, output_dir, f"exp_e_{scaling}_framework_setup", chart_format, chart_dpi)
 
 
-def generate_exp_e_scaling_charts(summary_csv, output_dir, chart_format="png", chart_dpi=300):
+def generate_exp_e_scaling_charts(summary_csv, output_dir, chart_format="png", chart_dpi=300,
+                                  errorbars=True):
     rows = load_summary(summary_csv)
     paths = []
     for scaling in sorted({row["scaling"] for row in rows}):
         subset = [row for row in rows if row["scaling"] == scaling]
-        paths.append(chart_comparable_time(subset, scaling, output_dir, chart_format, chart_dpi))
+        paths.append(chart_comparable_time(subset, scaling, output_dir, chart_format, chart_dpi,
+                                           errorbars))
         setup = chart_framework_setup(subset, scaling, output_dir, chart_format, chart_dpi)
         if setup:
             paths.append(setup)
-        paths.append(chart_time_to_result(subset, scaling, output_dir, chart_format, chart_dpi))
+        paths.append(chart_time_to_result(subset, scaling, output_dir, chart_format, chart_dpi,
+                                          errorbars))
     return paths
 
 
@@ -202,9 +205,11 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--format", default="png")
     parser.add_argument("--dpi", type=int, default=300)
+    parser.add_argument("--no-errorbars", dest="errorbars", action="store_false",
+                        help="plot the means only, without the sample-std error bars on the line charts")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
-    generate_exp_e_scaling_charts(args.summary, args.output, args.format, args.dpi)
+    generate_exp_e_scaling_charts(args.summary, args.output, args.format, args.dpi, args.errorbars)
 
 
 if __name__ == "__main__":

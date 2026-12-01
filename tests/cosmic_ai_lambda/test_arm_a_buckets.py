@@ -33,7 +33,9 @@ def test_summarizer_reads_and_writes_the_executions_data_bucket(monkeypatch):
         ("cosmicai", "res/run1/1.json"): json.dumps({"rank": 1}).encode(),
         ("cosmicai-data-cylon", "res/run1/9.json"): json.dumps({"rank": 9}).encode(),
     })
-    monkeypatch.setattr(summarizer.boto3, "client", lambda name: s3)
+    monkeypatch.setattr(summarizer.boto3, "client", lambda name, **kwargs: s3)
+    monkeypatch.setenv("SUMMARIZER_FETCH_THREADS", "1")
+    monkeypatch.setenv("SUMMARIZER_MAX_POOL_CONNECTIONS", "1")
 
     response = summarizer.lambda_handler(
         {"body": {"S3_BUCKET": "cosmicai", "S3_KEY": "temp-results/items.json"}}, None)

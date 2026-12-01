@@ -4,8 +4,8 @@ import pytest
 
 from results.cosmic_rerun_merge import RerunMergeError, account_of, merge_reruns
 
-CYLON_ARN = "arn:aws:states:us-east-1:448324707516:execution:wf:{}"
-COSMICAI_ARN = "arn:aws:states:us-east-1:881908115028:execution:wf:{}"
+CYLON_ARN = "arn:aws:states:us-east-1:000000000001:execution:wf:{}"
+COSMICAI_ARN = "arn:aws:states:us-east-1:000000000002:execution:wf:{}"
 
 
 def _row(experiment, phase, run, duration, series="scaling", batch=512, workers=41, arn=CYLON_ARN):
@@ -78,4 +78,4 @@ def test_two_accepted_reruns_for_one_slot_fail():
 
 
 def test_the_account_of_a_row_comes_from_its_execution_arn():
-    assert account_of(_row("exp2", "measured", 1, 1.0, arn=COSMICAI_ARN)) == "881908115028"
+    assert account_of(_row("exp2", "measured", 1, 1.0, arn=COSMICAI_ARN)) == "000000000002"

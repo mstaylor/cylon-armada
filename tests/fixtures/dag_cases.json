@@ -1,0 +1,1038 @@
+{
+ "cases": [
+  {
+   "name": "empty_dag_compiles",
+   "operators": [],
+   "edges": [],
+   "expect_check": [],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {},
+    "edge_modes": []
+   }
+  },
+  {
+   "name": "names_differ_is_zero_copy",
+   "operators": [
+    {
+     "name": "Embed",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "chunked",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Retrieve",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "query_embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "ranked",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "Embed",
+     "Retrieve"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "Embed",
+     "consumer": "Retrieve",
+     "mode": "zero_copy",
+     "note_prefix": ""
+    }
+   ],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "Embed": "scatter_gather",
+     "Retrieve": "reduce"
+    },
+    "edge_modes": [
+     "zero_copy"
+    ]
+   }
+  },
+  {
+   "name": "type_mismatch_is_convert_and_rejected",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "point_to_point",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": "int32"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "out",
+       "nullable": true,
+       "type": "large_utf8"
+      }
+     ]
+    },
+    {
+     "name": "B",
+     "pattern": "broadcast",
+     "schema_in": [
+      {
+       "name": "needs_embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "ack",
+       "nullable": true,
+       "type": "bool"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "convert",
+     "note_prefix": "type mismatch at field 0: "
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field 0: "
+   }
+  },
+  {
+   "name": "appended_nullable_column_tolerated",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      },
+      {
+       "name": "provenance",
+       "nullable": true,
+       "type": "large_utf8"
+      }
+     ]
+    },
+    {
+     "name": "B",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "zero_copy",
+     "note_prefix": ""
+    }
+   ],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "A": "scatter_gather",
+     "B": "reduce"
+    },
+    "edge_modes": [
+     "zero_copy"
+    ]
+   }
+  },
+  {
+   "name": "appended_non_nullable_column_rejected",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      },
+      {
+       "name": "required_extra",
+       "nullable": false,
+       "type": "int32"
+      }
+     ]
+    },
+    {
+     "name": "B",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "convert",
+     "note_prefix": "extra non-nullable producer field: required_extra"
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge A -> B: extra non-nullable producer field: required_extra"
+   }
+  },
+  {
+   "name": "plan_records_collective_pattern_per_operator",
+   "operators": [
+    {
+     "name": "Embed",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Retrieve",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "Embed",
+     "Retrieve"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "Embed",
+     "consumer": "Retrieve",
+     "mode": "zero_copy",
+     "note_prefix": ""
+    }
+   ],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "Embed": "scatter_gather",
+     "Retrieve": "reduce"
+    },
+    "edge_modes": [
+     "zero_copy"
+    ]
+   }
+  },
+  {
+   "name": "missing_required_field_rejected",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "scatter",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": "int32"
+      }
+     ],
+     "schema_out": []
+    },
+    {
+     "name": "B",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "needs",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "convert",
+     "note_prefix": "producer supplies 0 fields but consumer requires 1"
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge A -> B: producer supplies 0 fields but consumer requires 1"
+   }
+  },
+  {
+   "name": "single_operator_no_edges_compiles",
+   "operators": [
+    {
+     "name": "Solo",
+     "pattern": "broadcast",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "edges": [],
+   "expect_check": [],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "Solo": "broadcast"
+    },
+    "edge_modes": []
+   }
+  },
+  {
+   "name": "check_edges_reports_all_without_throwing",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "point_to_point",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": "int32"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "out",
+       "nullable": true,
+       "type": "large_utf8"
+      }
+     ]
+    },
+    {
+     "name": "B",
+     "pattern": "broadcast",
+     "schema_in": [
+      {
+       "name": "needs",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "ack",
+       "nullable": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "name": "C",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "needs",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "z",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "convert",
+     "note_prefix": "type mismatch at field 0: "
+    },
+    {
+     "producer": "B",
+     "consumer": "C",
+     "mode": "convert",
+     "note_prefix": "type mismatch at field 0: "
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field 0: "
+   }
+  },
+  {
+   "name": "allgather_pattern_round_trips",
+   "operators": [
+    {
+     "name": "MemoryUpsert",
+     "pattern": "all_gather",
+     "schema_in": [
+      {
+       "name": "kv_pairs",
+       "nullable": true,
+       "type": "large_utf8"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "ack",
+       "nullable": true,
+       "type": "bool"
+      }
+     ]
+    }
+   ],
+   "edges": [],
+   "expect_check": [],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "MemoryUpsert": "all_gather"
+    },
+    "edge_modes": []
+   }
+  },
+  {
+   "name": "allgather_is_distinct_from_broadcast",
+   "operators": [
+    {
+     "name": "Gathered",
+     "pattern": "all_gather",
+     "schema_in": [
+      {
+       "name": "kv",
+       "nullable": true,
+       "type": "large_utf8"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "ack",
+       "nullable": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "name": "Broadcasted",
+     "pattern": "broadcast",
+     "schema_in": [
+      {
+       "name": "kv",
+       "nullable": true,
+       "type": "large_utf8"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "ack",
+       "nullable": true,
+       "type": "bool"
+      }
+     ]
+    }
+   ],
+   "edges": [],
+   "expect_check": [],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "Gathered": "all_gather",
+     "Broadcasted": "broadcast"
+    },
+    "edge_modes": []
+   }
+  },
+  {
+   "name": "unknown_operator_in_check_and_compile",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "scatter",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": "int32"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "int32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "Ghost"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "Ghost",
+     "mode": "convert",
+     "note_prefix": "edge references unknown operator"
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "edge A -> Ghost references unknown operator"
+   }
+  },
+  {
+   "name": "producer_has_fewer_fields",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "scatter",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": "int32"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "a",
+       "nullable": true,
+       "type": "int32"
+      }
+     ]
+    },
+    {
+     "name": "B",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "a",
+       "nullable": true,
+       "type": "int32"
+      },
+      {
+       "name": "b",
+       "nullable": true,
+       "type": "int32"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "convert",
+     "note_prefix": "producer supplies 1 fields but consumer requires 2"
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge A -> B: producer supplies 1 fields but consumer requires 2"
+   }
+  },
+  {
+   "name": "fixed_size_list_dimension_differs",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "B",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 16,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "convert",
+     "note_prefix": "type mismatch at field 0: "
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field 0: "
+   }
+  },
+  {
+   "name": "fixed_size_list_child_name_differs",
+   "operators": [
+    {
+     "name": "A",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "B",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "element",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "A",
+     "consumer": "B",
+     "mode": "zero_copy",
+     "note_prefix": ""
+    }
+   ],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "A": "scatter_gather",
+     "B": "reduce"
+    },
+    "edge_modes": [
+     "zero_copy"
+    ]
+   }
+  }
+ ]
+}
