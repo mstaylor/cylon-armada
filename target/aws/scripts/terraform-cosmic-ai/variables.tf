@@ -100,7 +100,16 @@ variable "summarizer_replay_cells" {
     fetch_threads        = number
     max_pool_connections = number
   }))
-  default = []
+  default = [
+    { memory_mb = 128, fetch_threads = 1, max_pool_connections = 1 },
+    { memory_mb = 128, fetch_threads = 32, max_pool_connections = 32 },
+    { memory_mb = 1769, fetch_threads = 1, max_pool_connections = 1 },
+    { memory_mb = 1769, fetch_threads = 8, max_pool_connections = 8 },
+    { memory_mb = 1769, fetch_threads = 32, max_pool_connections = 32 },
+    { memory_mb = 1769, fetch_threads = 128, max_pool_connections = 128 },
+    { memory_mb = 3008, fetch_threads = 32, max_pool_connections = 32 },
+    { memory_mb = 3008, fetch_threads = 512, max_pool_connections = 512 },
+  ]
   validation {
     condition = alltrue([for c in var.summarizer_replay_cells :
       c.memory_mb >= 128 && c.fetch_threads >= 1 && c.max_pool_connections >= c.fetch_threads
