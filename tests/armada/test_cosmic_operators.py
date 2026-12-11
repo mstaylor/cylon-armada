@@ -140,7 +140,7 @@ def test_retrieve_returns_best_match_per_row():
     query = pa.FixedSizeListArray.from_arrays(
         pa.array(np.zeros(D, dtype=np.float32)), D
     ).cast(list_type)
-    table = pa.table({"query_embedding": query}, schema=op.schema_in)
+    table = pa.table({"embedding": query}, schema=op.schema_in)
     result = op.fn(table)
 
     # ranked_docs (canonical) is column 0; query_embedding is self-forwarded
@@ -171,7 +171,7 @@ def test_retrieve_concatenates_a_list_of_gathered_tables():
 
     def one_row(v):
         arr = pa.FixedSizeListArray.from_arrays(pa.array(np.full(D, v, dtype=np.float32)), D).cast(list_type)
-        return pa.table({"query_embedding": arr}, schema=op.schema_in)
+        return pa.table({"embedding": arr}, schema=op.schema_in)
 
     result = op.fn([one_row(1.0), one_row(2.0), one_row(3.0)])
 
@@ -188,7 +188,7 @@ def test_retrieve_returns_empty_match_when_no_hits():
     query = pa.FixedSizeListArray.from_arrays(
         pa.array(np.zeros(D, dtype=np.float32)), D
     ).cast(list_type)
-    table = pa.table({"query_embedding": query}, schema=op.schema_in)
+    table = pa.table({"embedding": query}, schema=op.schema_in)
     result = op.fn(table)
 
     row = result.column("ranked_docs").to_pylist()[0]
@@ -216,7 +216,7 @@ def test_reason_puts_its_canonical_response_column_first():
 
     struct_type = op.schema_in.field(0).type
     ctx = pa.array([{"doc": "", "score": 0.0}], type=struct_type)
-    table = pa.table({"context": ctx}, schema=op.schema_in)
+    table = pa.table({"ranked_docs": ctx}, schema=op.schema_in)
     result = op.fn(table)
 
     assert result.schema.field(0) == op.schema_out.field(0)
@@ -232,7 +232,7 @@ def test_reason_carries_cost_metadata_forward_as_passthrough():
     op = build_reason_operator(chain_executor, dimensions=D)
     struct_type = op.schema_in.field(0).type
     ctx = pa.array([{"doc": "", "score": 0.0}], type=struct_type)
-    table = pa.table({"context": ctx}, schema=op.schema_in)
+    table = pa.table({"ranked_docs": ctx}, schema=op.schema_in)
     result = op.fn(table)
 
     cost = json.loads(result.column("cost_metadata_json").to_pylist()[0])
@@ -253,7 +253,7 @@ def test_reason_prices_a_real_call_when_pricing_is_injected():
 
     op = build_reason_operator(chain_executor, dimensions=D, pricing=pricing)
     struct_type = op.schema_in.field(0).type
-    table = pa.table({"context": pa.array([{"doc": "", "score": 0.0}], type=struct_type)},
+    table = pa.table({"ranked_docs": pa.array([{"doc": "", "score": 0.0}], type=struct_type)},
                      schema=op.schema_in)
     cost = json.loads(op.fn(table).column("cost_metadata_json").to_pylist()[0])
 
@@ -268,7 +268,7 @@ def test_reason_prices_a_reused_row_at_zero():
 
     op = build_reason_operator(chain_executor, dimensions=D, pricing=pricing)
     struct_type = op.schema_in.field(0).type
-    table = pa.table({"context": pa.array([{"doc": "cached", "score": 0.9}], type=struct_type)},
+    table = pa.table({"ranked_docs": pa.array([{"doc": "cached", "score": 0.9}], type=struct_type)},
                      schema=op.schema_in)
     cost = json.loads(op.fn(table).column("cost_metadata_json").to_pylist()[0])
 
@@ -534,7 +534,7 @@ def test_retrieve_resolves_a_match_to_its_stored_response_text():
     context_router.find_similar.return_value = [{"context_id": "c-1", "similarity": 0.97}]
 
     op = build_retrieve_operator(context_router, workflow_id="wf", dimensions=D)
-    table = pa.table({"query_embedding": pa.array(
+    table = pa.table({"embedding": pa.array(
         [np.ones(D, dtype=np.float32)], type=op.schema_in.field(0).type)},
         schema=op.schema_in)
 
@@ -554,7 +554,7 @@ def test_retrieve_on_a_miss_emits_an_empty_doc_and_zero_score():
     context_router.find_similar.return_value = []
 
     op = build_retrieve_operator(context_router, workflow_id="wf", dimensions=D)
-    table = pa.table({"query_embedding": pa.array(
+    table = pa.table({"embedding": pa.array(
         [np.ones(D, dtype=np.float32)], type=op.schema_in.field(0).type)},
         schema=op.schema_in)
 
@@ -578,7 +578,7 @@ def test_retrieve_treats_a_vanished_context_as_a_miss():
     context_router.find_similar.return_value = [{"context_id": "gone", "similarity": 0.97}]
 
     op = build_retrieve_operator(context_router, workflow_id="wf", dimensions=D)
-    table = pa.table({"query_embedding": pa.array(
+    table = pa.table({"embedding": pa.array(
         [np.ones(D, dtype=np.float32)], type=op.schema_in.field(0).type)},
         schema=op.schema_in)
 
@@ -604,7 +604,7 @@ def test_a_resolved_hit_is_what_counts_as_reuse():
     metrics = RunMetrics()
     op = build_retrieve_operator(context_router, workflow_id="wf", dimensions=D,
                                  metrics=metrics)
-    table = pa.table({"query_embedding": pa.array(
+    table = pa.table({"embedding": pa.array(
         [np.ones(D, dtype=np.float32)], type=op.schema_in.field(0).type)},
         schema=op.schema_in)
 
@@ -617,7 +617,7 @@ def test_a_resolved_hit_is_what_counts_as_reuse():
 def _reason_table(op, docs, scores, raw):
     ctx_type = op.schema_in.field(0).type
     return pa.table({
-        "context": pa.array([{"doc": d, "score": s} for d, s in zip(docs, scores)],
+        "ranked_docs": pa.array([{"doc": d, "score": s} for d, s in zip(docs, scores)],
                             type=ctx_type),
         "raw_text": pa.array(raw, type=pa.large_utf8()),
     })
@@ -698,7 +698,7 @@ def test_a_reused_row_reports_no_tokens():
 def _photometry_reason_table(op, docs, scores, raw, features):
     ctx_type = op.schema_in.field(0).type
     return pa.table({
-        "context": pa.array([{"doc": d, "score": s} for d, s in zip(docs, scores)],
+        "ranked_docs": pa.array([{"doc": d, "score": s} for d, s in zip(docs, scores)],
                             type=ctx_type),
         "raw_text": pa.array(raw, type=pa.large_utf8()),
         "photometry_features": pa.array(features, type=_PHOTOMETRY_FEATURES_TYPE),
@@ -828,7 +828,7 @@ def test_retrieve_and_reason_agree_on_what_a_hit_is_at_similarity_zero():
     metrics = RunMetrics()
     retrieve = build_retrieve_operator(context_router, workflow_id="wf", dimensions=D,
                                        metrics=metrics)
-    table = pa.table({"query_embedding": pa.array(
+    table = pa.table({"embedding": pa.array(
         [np.ones(D, dtype=np.float32)], type=retrieve.schema_in.field(0).type)},
         schema=retrieve.schema_in)
 
@@ -841,7 +841,7 @@ def test_retrieve_and_reason_agree_on_what_a_hit_is_at_similarity_zero():
                                            "model_id": "m"}
     reason = build_reason_operator(chain_executor, dimensions=D, metrics=metrics)
     out = reason.fn(pa.table({
-        "context": retrieved.column("ranked_docs"),
+        "ranked_docs": retrieved.column("ranked_docs"),
         "raw_text": pa.array(["a prompt"], type=pa.large_utf8()),
     }))
 
@@ -930,7 +930,7 @@ def _gated_router(candidates):
 
 
 def _query_table(op, reuse_key=None):
-    cols = {"query_embedding": pa.array([np.ones(D, dtype=np.float32)],
+    cols = {"embedding": pa.array([np.ones(D, dtype=np.float32)],
                                         type=op.schema_in.field(0).type)}
     if reuse_key is not None:
         cols["reuse_key"] = pa.array([reuse_key], type=pa.float64())
@@ -1071,7 +1071,7 @@ def test_the_reuse_key_survives_retrieve_and_reason():
 
     router = _gated_router([])
     retrieve = build_retrieve_operator(router, workflow_id="wf", dimensions=D)
-    table = pa.table({"query_embedding": pa.array(
+    table = pa.table({"embedding": pa.array(
         [np.ones(D, dtype=np.float32)], type=retrieve.schema_in.field(0).type),
         "raw_text": pa.array(["a galaxy"], type=pa.large_utf8()),
         "reuse_key": pa.array([0.42], type=pa.float64())})
@@ -1255,7 +1255,7 @@ def test_reason_hands_each_calls_server_latency_and_retries_to_the_metrics():
     op = build_reason_operator(chain_executor, dimensions=D, metrics=metrics)
     struct_type = op.schema_in.field(0).type
     ctx = pa.array([{"doc": "", "score": 0.0}], type=struct_type)
-    op.fn(pa.table({"context": ctx}, schema=op.schema_in))
+    op.fn(pa.table({"ranked_docs": ctx}, schema=op.schema_in))
 
     summary = metrics.summary()
     assert summary["llm_server_latencies_ms"] == [2800.0]

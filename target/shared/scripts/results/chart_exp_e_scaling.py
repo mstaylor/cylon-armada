@@ -42,7 +42,7 @@ ARM_STYLE = {
     "armada": {"label": "Armada (Cylon collectives)", "color": "#2ca02c", "marker": "o"},
     "armada-overlap": {"label": "Armada, overlapped epochs", "color": "#2ca02c", "marker": "o",
                        "linestyle": "--", "hatch": "//"},
-    "armada-async": {"label": "Armada, publish on completion", "color": "#2ca02c", "marker": "o",
+    "armada-async": {"label": "Armada, immediate context sharing", "color": "#2ca02c", "marker": "o",
                      "linestyle": ":", "hatch": "xx"},
     "ray-collective": {"label": "Ray collectives (Gloo)", "color": "#9467bd", "marker": "P"},
     "ray-collective-overlap": {"label": "Ray collectives (Gloo), overlapped epochs",

@@ -15,22 +15,26 @@ bool AgentDAGCompiler::EdgeCompatible(const AgentOperator& producer,
                                       std::string* reason) const {
   const std::shared_ptr<arrow::Schema>& P = producer.schema_out;
   const std::shared_ptr<arrow::Schema>& C = consumer.schema_in;
-  if (P->num_fields() < C->num_fields()) {
-    *reason = "producer supplies " + std::to_string(P->num_fields()) +
-              " fields but consumer requires " + std::to_string(C->num_fields());
-    return false;
-  }
-  for (int i = 0; i < C->num_fields(); ++i) {
-    if (!P->field(i)->type()->Equals(*C->field(i)->type())) {
-      *reason = "type mismatch at field " + std::to_string(i) + ": producer " +
-                P->field(i)->type()->ToString() + " vs consumer " +
-                C->field(i)->type()->ToString();
+  for (const auto& consumer_field : C->fields()) {
+    const std::string& name = consumer_field->name();
+    const std::vector<int> matches = P->GetAllFieldIndices(name);
+    if (matches.empty()) {
+      *reason = "missing consumer field: " + name;
       return false;
     }
-  }
-  for (int j = C->num_fields(); j < P->num_fields(); ++j) {
-    if (!P->field(j)->nullable()) {
-      *reason = "extra non-nullable producer field: " + P->field(j)->name();
+    if (matches.size() > 1) {
+      *reason = "ambiguous producer field: " + name;
+      return false;
+    }
+    const std::shared_ptr<arrow::Field>& producer_field = P->field(matches.front());
+    if (!producer_field->type()->Equals(*consumer_field->type())) {
+      *reason = "type mismatch at field " + name + ": producer " +
+                producer_field->type()->ToString() + " vs consumer " +
+                consumer_field->type()->ToString();
+      return false;
+    }
+    if (producer_field->nullable() && !consumer_field->nullable()) {
+      *reason = "nullable producer field feeds non-nullable consumer field: " + name;
       return false;
     }
   }

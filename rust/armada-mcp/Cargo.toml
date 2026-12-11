@@ -1,0 +1,36 @@
+[package]
+name = "armada-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "MCP server for Cylon-armada: DAG compilation, ContextTable, local collectives and gated experiment sweeps"
+license = "Apache-2.0"
+
+[features]
+test-bins = []
+
+[[bin]]
+name = "fake-rank"
+path = "testbins/fake_rank.rs"
+required-features = ["test-bins"]
+
+[dependencies]
+cylon-armada = { path = "../cylon-armada" }
+arrow = { workspace = true, features = ["json", "chrono-tz"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-std", "time", "sync"] }
+rmcp = { version = "=3.13.0", features = ["server", "transport-io", "macros"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+chrono = "0.4"
+async-trait = "0.1"
+rand = "=0.8.5"
+redis = "0.25"
+base64 = "0.22"
+
+[dev-dependencies]
+rmcp = { version = "=3.13.0", features = ["server", "client", "transport-io", "macros"] }
+tempfile = "3"
+armada-rank = { path = "../armada-rank" }

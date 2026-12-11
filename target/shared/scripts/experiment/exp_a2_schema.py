@@ -63,9 +63,9 @@ def canonical_operators(d=1024):
         AgentOperator("Embed", CollectivePattern.ScatterGather,
                       _text("chunked_text"), _embedding(d, "embedding")),
         AgentOperator("Retrieve", CollectivePattern.Reduce,
-                      _embedding(d, "query_embedding"), _struct("ranked_docs", list(docs))),
+                      _embedding(d, "embedding"), _struct("ranked_docs", list(docs))),
         AgentOperator("Reason", CollectivePattern.PointToPoint,
-                      _struct("context", list(ctx)), _text("response")),
+                      _struct("ranked_docs", list(ctx)), _text("response")),
         AgentOperator("MemoryUpsert", CollectivePattern.Broadcast,
                       _struct("kv_pairs", list(kv)), _bool("ack")),
     ]

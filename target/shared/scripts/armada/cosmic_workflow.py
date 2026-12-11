@@ -42,16 +42,12 @@ stop meaning the same thing on the two arms of Experiment E.
 
 Two things beyond the five canonical operators' own schema_in/schema_out:
 
-1. **Column access is by position (table.column(0)), not by the consumer's
-   declared field name.** compile_workflow()'s A2 check compares field
-   *types* between schema_out(producer) and schema_in(consumer), not field
-   *names* — e.g. Embed's schema_out names its column "embedding" while
-   Retrieve's schema_in names the same-typed column "query_embedding"; A2
-   accepts that edge as compatible (it is, by type), but a runtime table
-   only ever has the producer's column names. Reading by declared name
-   crashes the moment two operators are actually chained for real (confirmed
-   empirically — this bug existed, unexercised, before this fix). Reading by
-   position matches what A2 itself checks.
+1. **Column access is by position (table.column(0)).** compile_workflow()
+   matches each consumer field to the producer field of the same name, so
+   the canonical consumer names equal their producers' names, and column 0
+   is the declared field whenever a table arrives in canonical form. Reading
+   by position also accepts a standalone table whose first column carries
+   another name.
 2. **Passthrough columns carry task_description, the real embedding, and LLM
    cost metadata forward** through Retrieve and Reason — data those
    operators' own canonical single-field schemas don't declare, but which

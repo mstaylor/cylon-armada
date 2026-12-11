@@ -37,8 +37,7 @@ def test_agent_operator_rejects_non_schema_type():
                       "not_a_schema", _emb_schema(8, "y"))
 
 
-def test_check_edges_compatible_names_differ_is_zerocopy():
-    # Embed outputs "embedding"; Retrieve consumes "query_embedding": same type, different name.
+def test_check_edges_field_names_must_match():
     embed = _op("Embed", CollectivePattern.ScatterGather,
                 _emb_schema(8, "chunked"), _emb_schema(8, "embedding"))
     retrieve = _op("Retrieve", CollectivePattern.Reduce,
@@ -47,33 +46,44 @@ def test_check_edges_compatible_names_differ_is_zerocopy():
     dag = WorkflowDAG([embed, retrieve], [("Embed", "Retrieve")])
     edges = check_edges(dag)
     assert len(edges) == 1
-    assert edges[0].mode == TransferMode.ZeroCopy
+    assert edges[0].mode == TransferMode.Convert
+    assert edges[0].note == "missing consumer field: query_embedding"
+
+
+def test_check_edges_matches_reordered_fields_by_name():
+    embed = _op("Embed", CollectivePattern.ScatterGather, _emb_schema(8, "chunked"),
+                pa.schema([pa.field("score", pa.float32()),
+                           pa.field("embedding", pa.list_(pa.field("item", pa.float32()), 8))]))
+    retrieve = _op("Retrieve", CollectivePattern.Reduce, _emb_schema(8, "embedding"),
+                   pa.schema([pa.field("ranked", pa.float32())]))
+    dag = WorkflowDAG([embed, retrieve], [("Embed", "Retrieve")])
+    assert check_edges(dag)[0].mode == TransferMode.ZeroCopy
 
 
 def test_check_edges_type_mismatch_is_convert_with_reason():
     a = _op("A", CollectivePattern.PointToPoint,
             pa.schema([pa.field("x", pa.int32())]),
-            pa.schema([pa.field("out", pa.large_utf8())]))     # produces large_utf8
+            pa.schema([pa.field("needs_embedding", pa.large_utf8())]))
     b = _op("B", CollectivePattern.Broadcast,
-            _emb_schema(8, "needs_embedding"),                 # requires FixedSizeList
+            _emb_schema(8, "needs_embedding"),
             pa.schema([pa.field("ack", pa.bool_())]))
     dag = WorkflowDAG([a, b], [("A", "B")])
     edges = check_edges(dag)
     assert edges[0].mode == TransferMode.Convert
-    assert "type mismatch" in edges[0].note
+    assert edges[0].note.startswith("type mismatch at field needs_embedding: ")
 
 
 def test_compile_rejects_type_mismatch():
     a = _op("A", CollectivePattern.PointToPoint,
             pa.schema([pa.field("x", pa.int32())]),
-            pa.schema([pa.field("out", pa.large_utf8())]))
+            pa.schema([pa.field("needs_embedding", pa.large_utf8())]))
     b = _op("B", CollectivePattern.Broadcast,
             _emb_schema(8, "needs_embedding"),
             pa.schema([pa.field("ack", pa.bool_())]))
     dag = WorkflowDAG([a, b], [("A", "B")])
     with pytest.raises(SchemaMismatchError) as exc:
         compile_workflow(dag)
-    assert "A -> B" in str(exc.value)
+    assert "A -> B: type mismatch at field needs_embedding" in str(exc.value)
 
 
 def test_compile_tolerates_appended_nullable_column():
@@ -91,17 +101,28 @@ def test_compile_tolerates_appended_nullable_column():
     assert plan.edges[0].mode == TransferMode.ZeroCopy
 
 
-def test_compile_rejects_appended_non_nullable_column():
+def test_compile_tolerates_appended_non_nullable_column():
     prod_out = pa.schema([
         pa.field("embedding", pa.list_(pa.field("item", pa.float32()), 8)),
-        pa.field("required_extra", pa.int32(), nullable=False),   # appended non-nullable
+        pa.field("required_extra", pa.int32(), nullable=False),
     ])
     a = _op("A", CollectivePattern.ScatterGather, _emb_schema(8, "x"), prod_out)
     b = _op("B", CollectivePattern.Reduce, _emb_schema(8, "embedding"),
             pa.schema([pa.field("y", pa.float32())]))
     dag = WorkflowDAG([a, b], [("A", "B")])
-    with pytest.raises(SchemaMismatchError):
+    assert compile_workflow(dag).edges[0].mode == TransferMode.ZeroCopy
+
+
+def test_compile_rejects_nullable_producer_into_non_nullable_consumer():
+    a = _op("A", CollectivePattern.ScatterGather, _emb_schema(8, "x"), _emb_schema(8, "embedding"))
+    b = _op("B", CollectivePattern.Reduce,
+            pa.schema([pa.field("embedding", pa.list_(pa.field("item", pa.float32()), 8),
+                                nullable=False)]),
+            pa.schema([pa.field("y", pa.float32())]))
+    dag = WorkflowDAG([a, b], [("A", "B")])
+    with pytest.raises(SchemaMismatchError) as exc:
         compile_workflow(dag)
+    assert "nullable producer field feeds non-nullable consumer field: embedding" in str(exc.value)
 
 
 def test_plan_records_collective_pattern_per_operator():

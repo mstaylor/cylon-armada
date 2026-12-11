@@ -12,7 +12,7 @@
    }
   },
   {
-   "name": "names_differ_is_zero_copy",
+   "name": "names_differ_is_rejected",
    "operators": [
     {
      "name": "Embed",
@@ -88,19 +88,13 @@
     {
      "producer": "Embed",
      "consumer": "Retrieve",
-     "mode": "zero_copy",
-     "note_prefix": ""
+     "mode": "convert",
+     "note_prefix": "missing consumer field: query_embedding"
     }
    ],
    "expect_compile": {
-    "ok": true,
-    "assignments": {
-     "Embed": "scatter_gather",
-     "Retrieve": "reduce"
-    },
-    "edge_modes": [
-     "zero_copy"
-    ]
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge Embed -> Retrieve: missing consumer field: query_embedding"
    }
   },
   {
@@ -118,7 +112,7 @@
      ],
      "schema_out": [
       {
-       "name": "out",
+       "name": "needs_embedding",
        "nullable": true,
        "type": "large_utf8"
       }
@@ -163,12 +157,12 @@
      "producer": "A",
      "consumer": "B",
      "mode": "convert",
-     "note_prefix": "type mismatch at field 0: "
+     "note_prefix": "type mismatch at field needs_embedding: "
     }
    ],
    "expect_compile": {
     "ok": false,
-    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field 0: "
+    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field needs_embedding: "
    }
   },
   {
@@ -269,7 +263,7 @@
    }
   },
   {
-   "name": "appended_non_nullable_column_rejected",
+   "name": "appended_non_nullable_column_tolerated",
    "operators": [
     {
      "name": "A",
@@ -350,13 +344,19 @@
     {
      "producer": "A",
      "consumer": "B",
-     "mode": "convert",
-     "note_prefix": "extra non-nullable producer field: required_extra"
+     "mode": "zero_copy",
+     "note_prefix": ""
     }
    ],
    "expect_compile": {
-    "ok": false,
-    "error_prefix": "schema_mismatch on edge A -> B: extra non-nullable producer field: required_extra"
+    "ok": true,
+    "assignments": {
+     "A": "scatter_gather",
+     "B": "reduce"
+    },
+    "edge_modes": [
+     "zero_copy"
+    ]
    }
   },
   {
@@ -505,12 +505,12 @@
      "producer": "A",
      "consumer": "B",
      "mode": "convert",
-     "note_prefix": "producer supplies 0 fields but consumer requires 1"
+     "note_prefix": "missing consumer field: needs"
     }
    ],
    "expect_compile": {
     "ok": false,
-    "error_prefix": "schema_mismatch on edge A -> B: producer supplies 0 fields but consumer requires 1"
+    "error_prefix": "schema_mismatch on edge A -> B: missing consumer field: needs"
    }
   },
   {
@@ -578,7 +578,7 @@
      ],
      "schema_out": [
       {
-       "name": "out",
+       "name": "needs",
        "nullable": true,
        "type": "large_utf8"
       }
@@ -605,7 +605,7 @@
      ],
      "schema_out": [
       {
-       "name": "ack",
+       "name": "needs",
        "nullable": true,
        "type": "bool"
       }
@@ -654,18 +654,18 @@
      "producer": "A",
      "consumer": "B",
      "mode": "convert",
-     "note_prefix": "type mismatch at field 0: "
+     "note_prefix": "type mismatch at field needs: "
     },
     {
      "producer": "B",
      "consumer": "C",
      "mode": "convert",
-     "note_prefix": "type mismatch at field 0: "
+     "note_prefix": "type mismatch at field needs: "
     }
    ],
    "expect_compile": {
     "ok": false,
-    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field 0: "
+    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field needs: "
    }
   },
   {
@@ -793,7 +793,7 @@
    }
   },
   {
-   "name": "producer_has_fewer_fields",
+   "name": "producer_lacks_a_consumer_field",
    "operators": [
     {
      "name": "A",
@@ -848,12 +848,12 @@
      "producer": "A",
      "consumer": "B",
      "mode": "convert",
-     "note_prefix": "producer supplies 1 fields but consumer requires 2"
+     "note_prefix": "missing consumer field: b"
     }
    ],
    "expect_compile": {
     "ok": false,
-    "error_prefix": "schema_mismatch on edge A -> B: producer supplies 1 fields but consumer requires 2"
+    "error_prefix": "schema_mismatch on edge A -> B: missing consumer field: b"
    }
   },
   {
@@ -934,12 +934,12 @@
      "producer": "A",
      "consumer": "B",
      "mode": "convert",
-     "note_prefix": "type mismatch at field 0: "
+     "note_prefix": "type mismatch at field embedding: "
     }
    ],
    "expect_compile": {
     "ok": false,
-    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field 0: "
+    "error_prefix": "schema_mismatch on edge A -> B: type mismatch at field embedding: "
    }
   },
   {
@@ -1032,6 +1032,386 @@
     "edge_modes": [
      "zero_copy"
     ]
+   }
+  },
+  {
+   "name": "reordered_fields_matched_by_name",
+   "operators": [
+    {
+     "name": "Embed",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "score",
+       "nullable": true,
+       "type": "float32"
+      },
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Retrieve",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      },
+      {
+       "name": "score",
+       "nullable": true,
+       "type": "float32"
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "Embed",
+     "Retrieve"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "Embed",
+     "consumer": "Retrieve",
+     "mode": "zero_copy",
+     "note_prefix": ""
+    }
+   ],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "Embed": "scatter_gather",
+     "Retrieve": "reduce"
+    },
+    "edge_modes": [
+     "zero_copy"
+    ]
+   }
+  },
+  {
+   "name": "nullable_producer_into_non_nullable_consumer_rejected",
+   "operators": [
+    {
+     "name": "Embed",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Retrieve",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": false,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "Embed",
+     "Retrieve"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "Embed",
+     "consumer": "Retrieve",
+     "mode": "convert",
+     "note_prefix": "nullable producer field feeds non-nullable consumer field: embedding"
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge Embed -> Retrieve: nullable producer field feeds non-nullable consumer field: embedding"
+   }
+  },
+  {
+   "name": "non_nullable_producer_into_nullable_consumer_zero_copy",
+   "operators": [
+    {
+     "name": "Embed",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": false,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Retrieve",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "Embed",
+     "Retrieve"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "Embed",
+     "consumer": "Retrieve",
+     "mode": "zero_copy",
+     "note_prefix": ""
+    }
+   ],
+   "expect_compile": {
+    "ok": true,
+    "assignments": {
+     "Embed": "scatter_gather",
+     "Retrieve": "reduce"
+    },
+    "edge_modes": [
+     "zero_copy"
+    ]
+   }
+  },
+  {
+   "name": "duplicate_producer_field_is_ambiguous",
+   "operators": [
+    {
+     "name": "Embed",
+     "pattern": "scatter_gather",
+     "schema_in": [
+      {
+       "name": "x",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      },
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Retrieve",
+     "pattern": "reduce",
+     "schema_in": [
+      {
+       "name": "embedding",
+       "nullable": true,
+       "type": {
+        "fixed_size_list": {
+         "size": 8,
+         "item": {
+          "name": "item",
+          "nullable": true,
+          "type": "float32"
+         }
+        }
+       }
+      }
+     ],
+     "schema_out": [
+      {
+       "name": "y",
+       "nullable": true,
+       "type": "float32"
+      }
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "Embed",
+     "Retrieve"
+    ]
+   ],
+   "expect_check": [
+    {
+     "producer": "Embed",
+     "consumer": "Retrieve",
+     "mode": "convert",
+     "note_prefix": "ambiguous producer field: embedding"
+    }
+   ],
+   "expect_compile": {
+    "ok": false,
+    "error_prefix": "schema_mismatch on edge Embed -> Retrieve: ambiguous producer field: embedding"
    }
   }
  ]
